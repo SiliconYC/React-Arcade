@@ -1,4 +1,4 @@
-import { ControlsHint, GameActions, LevelTitle, GameIcon } from '@arcade/game-ui';
+import { ControlsHint, GameActions, GameDock, LevelTitle, GameIcon } from '@arcade/game-ui';
 import type { HudSnapshot } from '../game/types';
 import {
   NextPieceMiniPreview,
@@ -111,76 +111,14 @@ export function PlayingHud({
       </div>
 
       <div className="flex flex-col items-center gap-2 sm:items-start">
-        {/* Touch-friendly ergonomic controls for mobile & tablets */}
-        <div className="ui-dock tower-controls pointer-events-auto flex items-center gap-2 sm:hidden">
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="向左旋转圆塔"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onMoveLeft();
-            }}
-            className="flex items-center justify-center"
-          >
-            <GameIcon name="left" />
-          </button>
-
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="旋转方块"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onRotate();
-            }}
-            className="flex items-center justify-center"
-          >
-            <GameIcon name="rotate" />
-          </button>
-
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="加速下落"
-            onPointerDown={(e) => {
-              e.currentTarget.blur();
-              onSoftDropStart();
-            }}
-            onPointerUp={onSoftDropEnd}
-            onPointerLeave={onSoftDropEnd}
-            onPointerCancel={onSoftDropEnd}
-            className="flex items-center justify-center"
-          >
-            <GameIcon name="down" />
-          </button>
-
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="瞬间下落"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onHardDrop();
-            }}
-            className="ui-primary flex items-center justify-center"
-          >
-            <GameIcon name="drop" />
-          </button>
-
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="向右旋转圆塔"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onMoveRight();
-            }}
-            className="flex items-center justify-center"
-          >
-            <GameIcon name="right" />
-          </button>
-        </div>
+        <GameDock className="tower-controls" actions={[
+          { label: '向左旋转圆塔', icon: <GameIcon name="left" />, onClick: onMoveLeft },
+          { label: '旋转方块', icon: <GameIcon name="rotate" />, onClick: onRotate },
+          { label: '加速下落', icon: <GameIcon name="down" />,
+            onHoldChange: held => held ? onSoftDropStart() : onSoftDropEnd() },
+          { label: '瞬间下落', icon: <GameIcon name="drop" />, primary: true, onClick: onHardDrop },
+          { label: '向右旋转圆塔', icon: <GameIcon name="right" />, onClick: onMoveRight },
+        ]} />
 
         {/* Quiet desktop inline control hint over calm left cobalt sky */}
         <ControlsHint>← → 转塔 · ↑ 旋转 · ↓ 加速 · 空格瞬降 · C 暂存 · P 暂停</ControlsHint>

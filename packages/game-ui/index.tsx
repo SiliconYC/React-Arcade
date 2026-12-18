@@ -8,6 +8,8 @@ import './ui.css';
 import './play.css';
 import './glass.css';
 
+export { GameDock, type DockAction, type DockActions } from './GameDock';
+
 type Result = 'victory' | 'paused' | 'defeat';
 
 export function formatDuration(seconds: number) {

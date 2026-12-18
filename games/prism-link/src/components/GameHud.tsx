@@ -1,5 +1,5 @@
 import { Pencil, Orbit, Lightbulb } from 'lucide-react';
-import { GameActions, LevelTitle, GameIcon } from '@arcade/game-ui';
+import { GameActions, GameDock, LevelTitle, GameIcon } from '@arcade/game-ui';
 import { CourseDefinition, InteractionTool, PairColorId } from '../game/types';
 import { PairSymbolIcon } from './PairSymbolIcon';
 
@@ -68,13 +68,13 @@ export function GameHud({
       </div>
 
       {(!solved || victoryDismissed) && (
-        <div className="cube-dock ui-dock">
-          <button onClick={() => onToolChange('draw')} aria-pressed={tool === 'draw'} aria-label="连线" title="连线"><Pencil /></button>
-          <button onClick={() => onToolChange('orbit')} aria-pressed={tool === 'orbit'} aria-label="旋转" title="旋转"><Orbit /></button>
-          <button onClick={onUndo} disabled={!canUndo} aria-label="撤销" title="撤销"><GameIcon name="return" /></button>
-          <button onClick={onHint} disabled={solved} aria-label="提示" title="提示"><Lightbulb /></button>
-          <button onClick={onCenter} aria-label="回正" title="回正"><GameIcon name="target" /></button>
-        </div>
+        <GameDock className="cube-dock" actions={[
+          { label: '连线', icon: <Pencil />, pressed: tool === 'draw', onClick: () => onToolChange('draw') },
+          { label: '旋转', icon: <Orbit />, pressed: tool === 'orbit', onClick: () => onToolChange('orbit') },
+          { label: '撤销', icon: <GameIcon name="return" />, disabled: !canUndo, onClick: onUndo },
+          { label: '提示', icon: <Lightbulb />, disabled: solved, onClick: onHint },
+          { label: '回正', icon: <GameIcon name="target" />, onClick: onCenter },
+        ]} />
       )}
     </div>
   );

@@ -15,7 +15,7 @@
     padding: 0;
     overflow: hidden;
     font-family: var(--font-sans);
-    background: #175bb2;
+    background: #131a30;
     overscroll-behavior: none;
     user-select: none;
     -webkit-user-select: none;
@@ -31,16 +31,7 @@
 .cube-stage { grid-area: 2 / 1; }
 .cube-hud { display: contents; }
 .cube-info { grid-area: 1 / 1; }
-.cube-dock {
-  grid-area: 3 / 1;
-  display: flex;
-  margin: auto;
-}
-.cube-dock button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.cube-dock { grid-area: 3 / 1; margin: auto; }
 @media (max-width: 479px) {
   .cube-stage { margin-inline: -8px; }
   .cube-info .ui-tools { max-width: 140px; flex-wrap: wrap; justify-content: flex-end; }
@@ -59,5 +50,4 @@
   .cube-info .ui-score { max-width: min(24vw, 190px); }
   .cube-info .ui-tools { pointer-events: auto; }
   .cube-dock { grid-area: 1 / 1; flex-direction: row; margin: auto 0 0; pointer-events: none; }
-  .cube-dock button { pointer-events: auto; }
 }

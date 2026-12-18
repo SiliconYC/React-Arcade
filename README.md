@@ -22,6 +22,8 @@
 
 ## 新增游戏
 
+接入开始画面、暂停结算和底部五键栏时，参见 [公共组件 Skill](.agents/skills/arcade-game-ui/SKILL.md)。两款游戏共用 `GameDock`，新增游戏只需配置五个图标和操作。
+
 1. 在 `games/<game-id>/` 新建子目录，放该游戏的源码、素材和 `package.json`。只声明本游戏使用的依赖（如 `react`、`react-dom`）。在仓库根目录运行 `pnpm install`，共用根目录的 `pnpm-lock.yaml`，不为每个游戏另建锁文件。当前初始化以 Node.js 24 与 pnpm 11 验证。
 2. 只运行或构建需要的游戏，例如 `pnpm --filter ./games/<game-id> dev` 或 `pnpm --filter ./games/<game-id> build`；命令由各游戏的 `scripts` 定义。
 3. 将可独立打开的静态产物放进 `docs/games/<game-id>/`，入口为 `index.html`。用相对资源路径（Vite 可设置 `base: './'`），从项目站点子路径直接访问也应正常工作。

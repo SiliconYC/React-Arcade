@@ -8,6 +8,10 @@
   --action: #803c29;
 }
 main {
+  --accent: #ffdda4;
+  --shade: #af571e;
+  --mist: linear-gradient(135deg, #afc5ff, #d1ecff);
+  --action: #284585;
   --tint: #11213bca;
   --frost: #f7f9fff2;
   --edge: inset 0 1px 0 #ffffff38, inset 0 0 0 1px #ffffff26, 0 9px 30px -9px #030c2940;
@@ -37,8 +41,8 @@ main {
 .ui-tools svg { width: 20px; height: 20px; }
 .tower-tools { padding: 1px 4px; }
 .tower-tools .ui-preview { height: 40px; }
-.ui-dock { padding: 6px; border-radius: 28px; gap: 3px; }
-.ui-dock button { border-radius: 22px; }
+.ui-dock { display: flex; width: fit-content; max-width: 100%; pointer-events: none; padding: 6px; border-radius: 28px; gap: 3px; }
+.ui-dock button { display: grid; place-items: center; pointer-events: auto; border-radius: 22px; }
 .ui-dock svg { width: 26px; height: 26px; stroke-width: 2.2; }
 .ui-dock button[aria-pressed=true], .ui-dock .ui-primary, .ui-choices .advance {
   color: #102245;

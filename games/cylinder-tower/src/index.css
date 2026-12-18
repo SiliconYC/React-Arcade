@@ -32,12 +32,13 @@ button.ui-preview:enabled { cursor: pointer; }
 button.ui-preview:disabled { opacity: .65; }
 .ui-preview svg { width: 38px; }
 .tower-hud .ui-hint { align-self: center; }
+.tower-hud .tower-controls { display: none; }
 .level-content { overflow-y: auto; overflow-wrap: anywhere; padding: 4px; }
 .level-content textarea { font-size: 16px; }
 .brick-guide { margin-top: 12px; }
 @media (any-pointer: coarse), (max-width: 639px) {
   .tower-hud .ui-hint { display: none; }
-  .tower-controls { display: flex; align-self: center; }
+  .tower-hud .tower-controls { display: flex; align-self: center; }
   .tower-stage { --hud-bottom: 76px; }
 }
 @media (max-aspect-ratio: 7/5) {
