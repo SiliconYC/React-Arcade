@@ -89,15 +89,6 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
 }
 .ui-panel::backdrop { background: #0a102568; backdrop-filter: blur(6px); }
 .ui-panel h2 { font-weight: 750; font-size: 24px; }
-.ui-panel .ui-level { margin: 12px 0; }
-.ui-panel .ui-level svg { color: #5164d4; }
-.ui-tip { color: #5b6372; margin: 12px 0 18px; font-size: 14px; line-height: 1.7; }
-.ui-stats { display: flex; border-radius: 16px; background: #f5f6f9; padding: 14px 0; margin: 18px 0; }
-.ui-stats div { flex: 1; text-align: center; }
-.ui-stats dt { font-size: 12px; color: #626a7b; }
-.ui-stats dd { font-weight: bold; font-size: 18px; font-variant-numeric: tabular-nums; }
-.ui-tail { margin-top: 16px; font-size: 14px; color: #4e5666; }
-.ui-tail a { min-height: 40px; }
 .ui-panel.wide { width: min(760px, 94vw); }
 .ui-panel.wide[open] { display: flex; flex-direction: column; }
 .ui-tabs { display: flex; flex-wrap: wrap; margin: 12px 0; gap: 6px; }
@@ -131,7 +122,7 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
 
 .ui-tools button { display: grid; place-items: center; width: 44px; height: 44px; }
 .ui-dock button:disabled { opacity: .55; cursor: default; }
-.ui-score { padding: 12px 16px; min-width: 0; }
+.ui-score { min-width: 0; }
 .ui-score h1 { font-size: 17px; font-weight: 700; }
 .ui-score p { color: #dce3f5; font-size: 13px; margin-top: 4px; }
 .ui-hint { font-size: 12px; color: white; text-shadow: 0 1px 3px #152441; }
@@ -148,7 +139,7 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
   .ui-tabs button { padding: 5px 8px; font-size: 12px; }
   .ui-tools { gap: 4px; }
   .ui-tools button { width: 39px; height: 39px; border-radius: 12px; }
-  .ui-score { padding: 8px 10px; }
+
   .ui-score h1 { font-size: 14px; }
   .ui-score p { font-size: 12px; }
 }
@@ -175,15 +166,11 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
 @media (max-height: 440px) {
   .ui-panel { padding: 12px 18px; }
   .ui-panel h2 { font-size: 20px; }
-  .ui-panel .ui-level, .ui-tip, .ui-stats, .ui-tail { margin: 6px 0; }
-  .ui-tip { font-size: 12px; }
-  .ui-stats { padding: 5px 0; }
-  .ui-stats dd { font-size: 15px; }
+
 }
 @media (max-height: 360px) {
   .ui-copy { padding: 10px 12px; }
   .ui-copy ul { margin: 6px 0 10px; font-size: 12px; }
   .ui-copy li { line-height: 1.4; }
-  .ui-panel:has(.ui-stats) .ui-tip { display: none; }
-  .ui-panel .ui-tail { margin-bottom: 0; }
+
 }

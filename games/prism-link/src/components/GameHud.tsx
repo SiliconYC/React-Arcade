@@ -1,5 +1,5 @@
 import { Pencil, Orbit, Crosshair, Lightbulb, RotateCcw } from 'lucide-react';
-import { GameActions } from '@arcade/game-ui';
+import { GameActions, LevelTitle } from '@arcade/game-ui';
 import { CourseDefinition, InteractionTool, PairColorId } from '../game/types';
 import { PairSymbolIcon } from './PairSymbolIcon';
 
@@ -49,7 +49,7 @@ export function GameHud({
       {/* Top Bar: Course HUD Card (left) + Pause Button (right) */}
       <div className="cube-info flex items-start justify-between gap-2 w-full max-w-5xl mx-auto">
         <div className="ui-score">
-          <h1>第 {course.id} 关 · {course.nameZh}</h1>
+          <LevelTitle id={course.id} name={course.nameZh} />
           <p>已连 {linkedCount}/{totalPairs} · {moves} 步</p>
           <div className="sockets flex flex-wrap mt-1.5" aria-label="连线进度">
             {course.pairs.map((pair) => (

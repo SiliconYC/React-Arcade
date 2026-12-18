@@ -3,9 +3,10 @@ import {
   ArrowLeft, ArrowRight, BookOpen, Check, House, Grid2X2, Pause, Play,
   RotateCcw, Trophy, Volume2, VolumeX, X,
 } from 'lucide-react';
-import { Emblem, type Result } from './Emblem';
 import './ui.css';
 import './play.css';
+
+type Result = 'victory' | 'paused' | 'defeat';
 
 export function formatDuration(seconds: number) {
   const total = Math.max(0, Math.floor(seconds));
@@ -73,10 +74,10 @@ export function Panel({ title, onClose, children, result, wide = false }: {
   return (
     <dialog ref={ref} data-result={result} aria-label={title} className={wide ? 'ui-panel wide' : 'ui-panel'}
       onCancel={e => { e.preventDefault(); onClose?.(); }}>
-      {result && <Emblem state={result} />}
+      {result === 'victory' && <div aria-hidden="true" className="shards">{Array.from({ length: 16 }, (_, i) => <i key={i} />)}</div>}
       <div className="ui-heading">
         <h2>{title}</h2>
-        {onClose && <button className="ui-icon" aria-label="关闭" onClick={onClose}><X /></button>}
+        {onClose && !result && <button className="ui-icon" aria-label="关闭" onClick={onClose}><X /></button>}
       </div>
       {children}
     </dialog>
@@ -100,22 +101,25 @@ export function StatusPanel(props: StatusProps) {
   return (
     <Panel result={state} title={title} onClose={onResume}>
       <p className="ui-level">{props.level}</p>
-      <dl className="ui-stats">
-        {Object.entries(props.stats).map(([label, value]) =>
-          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-      </dl>
-      {props.tip && <p className="ui-tip">{props.tip}</p>}
-      <button className="ui-btn primary" onClick={paused ? onResume : onNext ?? onRestart}>
-        {paused ? <><Play fill="currentColor" />继续游戏</>
-          : onNext ? <>下一关<ArrowRight /></> : <><RotateCcw />重玩本关</>}
-      </button>
-      <div className="ui-row">
-        {(paused || onNext) && <button className="ui-btn" onClick={onRestart}><RotateCcw />重玩本关</button>}
-        <button className="ui-btn" onClick={onLevels}><Grid2X2 />选择关卡</button>
+      <div className="ui-finish">
+        <dl className="ui-stats">
+          {Object.entries(props.stats).map(([label, value]) =>
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+        {props.tip && <p className="ui-tip">{props.tip}</p>}
+        <div className="ui-choices">
+          <button onClick={onLevels}><Grid2X2 />选择关卡</button>
+          <button className="advance" onClick={paused ? onResume : onNext ?? onRestart}>
+            {paused ? <><Play fill="currentColor" />继续游戏</>
+              : onNext ? <>下一关<ArrowRight /></> : <><RotateCcw />重玩本关</>}
+          </button>
+          {(paused || onNext) && <button onClick={onRestart}><RotateCcw />重玩本关</button>}
+        </div>
       </div>
       <div className="ui-tail">
         <a href="../../"><House />返回大厅</a>
         <SoundButton {...props} />
+        {won && onResume && <button className="ui-icon" aria-label="查看魔方" onClick={onResume}><X /></button>}
       </div>
     </Panel>
   );
@@ -155,6 +159,10 @@ export function LevelPicker({ levels, onClose, children }: {
       {children}
     </Panel>
   );
+}
+
+export function LevelTitle({ id, name }: { id?: string | number; name: string }) {
+  return <h1>{id != null && <b>{String(id).padStart(2, '0')}</b>}{name}</h1>;
 }
 
 export function GameActions(props: AudioProps & { onPause: Action; onRestart: Action; onResult?: Action }) {

@@ -1,4 +1,4 @@
-import { ControlsHint, GameActions } from '@arcade/game-ui';
+import { ControlsHint, GameActions, LevelTitle } from '@arcade/game-ui';
 import type { HudSnapshot } from '../game/types';
 import {
   IconArrow,
@@ -47,7 +47,7 @@ export function PlayingHud({
     }} className="tower-hud pointer-events-none fixed inset-0 z-20 flex flex-col justify-between">
       <div className="tower-stats flex items-start justify-between gap-2">
         <div className="tower-score ui-score">
-          <h1>{hud.isCustomLevel ? '' : '第 ' + hud.levelId + ' 关 · '}{hud.levelName}</h1>
+          <LevelTitle id={hud.isCustomLevel ? undefined : hud.levelId} name={hud.levelName} />
           <p>已消 {hud.clearedRows}/{hud.targetRows} 圈 · 速度 {Math.round(hud.speed)}</p>
           <p>得分 {Math.round(hud.score)} · 红线余量 {hud.headroomToDeath} 格</p>
           <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/20">

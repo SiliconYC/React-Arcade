@@ -576,7 +576,7 @@ export default function App() {
     !isCustomLevel && selectedStageIdx >= 0 && selectedStageIdx + 1 < CAMPAIGN_LEVELS.length;
 
   return (
-    <main className="relative h-full w-full overflow-hidden bg-[#175bb2]">
+    <main className="tower-layout relative h-full w-full overflow-hidden bg-[#175bb2]">
       {/* Isolated WebGL Canvas Mount — never unmounts on HUD state updates */}
       <div
         ref={canvasMountRef}
