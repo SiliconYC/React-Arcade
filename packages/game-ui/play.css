@@ -1,10 +1,10 @@
 /* 同一套控制器，颜色来自场景。 */
 .cube-layout {
-  --accent: #81f5e6;
+  --accent: #70dfff;
   --shade: #207e9c;
   background: radial-gradient(ellipse at 50% 45%, #3b5186 0%, #1a2850 48%, #0b122b 96%);
 }
-.tower-layout { --accent: #ffda87; --shade: #af571e; }
+.tower-layout { --accent: #ffda54; --shade: #af571e; }
 .cube-layout::before {
   content: "";
   position: absolute;
@@ -20,12 +20,11 @@
   background: linear-gradient(#03133870, transparent 28%, transparent 80%, #06143255);
   pointer-events: none;
 }
-.ui-start .primary, .ui-panel .primary, .ui-tabs button[aria-pressed=true] {
+.ui-tabs button[aria-pressed=true] {
   background: #192340;
   color: white;
 }
 .ui-list button[aria-current=true] { border-color: #546ae3; background: #edf1ff; }
-.ui-start .ui-btn { border-radius: 16px; }
 .ui-score {
   position: relative;
   padding: 3px 6px;
@@ -92,61 +91,20 @@
 .sockets { gap: 4px; }
 .sockets svg { background: #091536a6; border-radius: 50%; }
 .sockets svg[aria-label$="已连通"] { filter: drop-shadow(0 0 5px #a4fff9); }
-.ui-tools, .ui-dock, .tower-tools {
-  padding: 5px;
-  background: linear-gradient(150deg, #243657dc, #0b1632ed);
+.tower-tools {
+  padding: 3px;
+  background: #0b1b3dbf;
   border: 1px solid #d6eaff33;
-  border-radius: 26px;
-  box-shadow: inset 0 1px #ffffff12, 0 8px 28px #040f323b;
-  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  color: white;
+  font-weight: 600;
 }
-.ui-tools, .tower-tools { padding: 3px; border-radius: 40px; gap: 0; }
-.ui-tools button, .ui-dock button, .ui-preview {
-  color: #edf4ff;
-  border-radius: 20px;
-  font-weight: 650;
-  transition: background .16s, transform .16s;
-}
-.ui-tools button { border-radius: 50%; background: transparent; }
-.ui-preview { height: 36px; }
+.ui-preview { height: 36px; border-radius: 22px; }
 .ui-preview + .ui-preview { border-left: 1px solid #ffffff30; border-radius: 0; }
-.ui-tools button:last-child, .ui-dock .ui-primary, .ui-dock button[aria-pressed=true], .ui-choices .advance {
-  background: linear-gradient(135deg, #ffffff69, transparent 72%), var(--accent);
-  box-shadow: inset 0 1px 1px #fff9, inset 0 -2px 0 #0c143325, 0 2px 4px #060f2855;
-  color: #0c1b34;
-}
-.ui-dock svg { width: 20px; height: 20px; stroke-width: 2.2; }
-.ui-dock button:disabled { opacity: .36; }
-.ui-tools svg { stroke-width: 2.2; }
-.cube-info .ui-tools { max-width: 100%; }
-.cube-dock { gap: 2px; }
-.tower-controls { gap: 2px; }
-@media (hover: hover) {
-  :is(.ui-tools, .ui-dock, .ui-choices) button:enabled:hover,
-  button.ui-preview:enabled:hover { background-color: #ffffff28; transform: translateY(-2px); }
-  :is(.ui-dock,.ui-tools,.ui-choices) button:is(.advance, .ui-primary, [aria-pressed=true]):hover,
-  .ui-tools button:last-child:hover { background-color: white; }
-}
-:is(.ui-tools,.ui-dock,.ui-choices,.ui-tail) button:enabled:active,
-button.ui-preview:enabled:active { transform: scale(.91); }
 @media (max-width: 680px), (max-height: 540px) {
-  .ui-tools button { width: 38px; height: 38px; }
   .ui-score { padding: 2px; }
   .ui-score h1 b { margin-right: 6px; }
   .ui-preview { width: 57px; }
-  .ui-dock { padding: 4px; border-radius: 21px; }
-  .ui-dock button { border-radius: 17px; }
-}
-@media (min-width: 480px) and (min-aspect-ratio: 5/4) and (max-height: 600px) {
-  .cube-dock button { height: clamp(34px, 15vh, 52px); }
-  .cube-info { padding-block: 5px; }
-}
-@media (min-aspect-ratio: 7/5) and (max-height: 540px) {
-  .tower-controls { padding: 0; background: none; box-shadow: none; border: none; backdrop-filter: none; gap: 5px; }
-  .tower-controls button:not(.ui-primary) { background: #0a183ad9; }
-}
-@media (max-width: 479px) {
-  .cube-info .ui-tools { max-width: 122px; }
 }
 @media (max-width: 355px) {
   .tower-score { max-width: 56%; }
@@ -214,7 +172,6 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
   font-weight: 600;
 }
 .ui-tail a { margin-right: auto; min-height: 40px; }
-.ui-tail .ui-icon { background: #0d193a73; }
 .ui-finish { width: min(100%, 440px); margin-top: auto; position: relative; }
 .ui-stats { display: flex; margin-bottom: clamp(14px, 3dvh, 36px); }
 .ui-stats div { flex: 1; display: flex; flex-direction: column-reverse; }
@@ -237,7 +194,6 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
   transition: transform .16s;
 }
 .ui-choices .advance { flex: 1; flex-direction: row; font-size: 17px; gap: 8px; min-height: 56px; max-width: 248px; }
-.ui-choices button svg { width: 22px; height: 22px; }
 @media (max-height: 680px) {
   .ui-tip { display: none; }
   .ui-choices .advance { min-height: 48px; }
@@ -263,7 +219,6 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
   .cube-layout:has(dialog[data-result]) .cube-stage { inset-inline: 1% 57%; }
   .ui-choices button { min-width: 49px; font-size: 11px; }
   .ui-choices .advance { font-size: 14px; gap: 4px; }
-  .ui-choices .advance svg { width: 16px; }
 }
 
 .shards { position: absolute; inset: 24% 0 30%; pointer-events: none; }

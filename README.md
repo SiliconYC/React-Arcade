@@ -27,4 +27,6 @@
 3. 将可独立打开的静态产物放进 `docs/games/<game-id>/`，入口为 `index.html`。用相对资源路径（Vite 可设置 `base: './'`），从项目站点子路径直接访问也应正常工作。
 4. 在 `docs/index.html` 的游戏卡片区加入 `./games/<game-id>/` 链接并补充玩法说明。GitHub Pages 从默认分支 `dev` 的 `/docs` 发布，无需引入共享运行时。
 
+两款游戏共用的按钮和图标选自 Kenney 的 [UI Pack 2.0](https://kenney.nl/assets/ui-pack) 与 [Game Icons](https://kenney.nl/assets/game-icons)。所用 PNG 和两份 CC0 授权说明随源码保存在 `packages/game-ui/kenney/`，构建时将小图内联到游戏页面，无需访问素材网站。
+
 仓库代码使用 MIT 许可证；各游戏使用的第三方素材须保留来源和相应授权。

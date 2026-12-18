@@ -138,7 +138,6 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
   .ui-tabs { margin: 8px 0; gap: 4px; }
   .ui-tabs button { padding: 5px 8px; font-size: 12px; }
   .ui-tools { gap: 4px; }
-  .ui-tools button { width: 39px; height: 39px; border-radius: 12px; }
 
   .ui-score h1 { font-size: 14px; }
   .ui-score p { font-size: 12px; }

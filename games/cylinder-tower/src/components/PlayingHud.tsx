@@ -1,9 +1,6 @@
-import { ControlsHint, GameActions, LevelTitle } from '@arcade/game-ui';
+import { ControlsHint, GameActions, LevelTitle, GameIcon } from '@arcade/game-ui';
 import type { HudSnapshot } from '../game/types';
 import {
-  IconArrow,
-  IconHardDrop,
-  IconRotatePiece,
   NextPieceMiniPreview,
   SPECIAL_META,
 } from './GameIcons';
@@ -126,7 +123,7 @@ export function PlayingHud({
             }}
             className="flex items-center justify-center"
           >
-            <IconArrow dir="left" />
+            <GameIcon name="left" />
           </button>
 
           <button
@@ -139,7 +136,7 @@ export function PlayingHud({
             }}
             className="flex items-center justify-center"
           >
-            <IconRotatePiece />
+            <GameIcon name="repeat" />
           </button>
 
           <button
@@ -155,7 +152,7 @@ export function PlayingHud({
             onPointerCancel={onSoftDropEnd}
             className="flex items-center justify-center"
           >
-            <IconArrow dir="down" />
+            <GameIcon name="down" />
           </button>
 
           <button
@@ -168,7 +165,7 @@ export function PlayingHud({
             }}
             className="ui-primary flex items-center justify-center"
           >
-            <IconHardDrop />
+            <GameIcon name="drop" />
           </button>
 
           <button
@@ -181,7 +178,7 @@ export function PlayingHud({
             }}
             className="flex items-center justify-center"
           >
-            <IconArrow dir="right" />
+            <GameIcon name="right" />
           </button>
         </div>
 

@@ -1,0 +1,154 @@
+/* Kenney UI Pack 2.0 / Game Icons · CC0。按键底图和图标分开，文字保持原生中文。 */
+.cube-layout {
+  --action-round: url('./kenney/Blue-round.png');
+  --action-wide: url('./kenney/Blue-rectangle.png');
+  --ink: white;
+}
+.tower-layout {
+  --action-round: url('./kenney/Yellow-round.png');
+  --action-wide: url('./kenney/Yellow-rectangle.png');
+  --ink: #362808;
+}
+.glyph {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  background: currentColor;
+  mask: var(--icon) center / 154% no-repeat;
+  pointer-events: none;
+}
+.glyph.audioOff { --icon: url('./kenney/audioOff.png'); }
+.glyph.audioOn { --icon: url('./kenney/audioOn.png'); }
+.glyph.home { --icon: url('./kenney/home.png'); }
+.glyph.cross { --icon: url('./kenney/cross.png'); }
+.glyph.menuGrid { --icon: url('./kenney/menuGrid.png'); }
+.glyph.pause { --icon: url('./kenney/pause.png'); }
+.glyph.return { --icon: url('./kenney/return.png'); }
+.glyph.target { --icon: url('./kenney/target.png'); }
+.glyph.repeat { --icon: url('./kenney/repeat.png'); mask-size: contain; }
+.glyph.play { --icon: url('./kenney/play.png'); mask-size: contain; }
+.glyph:is(.left,.right,.down) { --icon: url('./kenney/arrowDown.png'); }
+.glyph.left { rotate: 90deg; }
+.glyph.right { rotate: -90deg; }
+.glyph.drop { --icon: url('./kenney/fastForward.png'); rotate: 90deg; translate: 0 -3px; }
+.ui-tools { gap: 6px; }
+.ui-tools button, .ui-icon, .ui-dock button, .ui-choices button:not(.advance) {
+  --face: url('./kenney/Grey-round.png');
+  background: var(--face) center / contain no-repeat;
+  color: #283654;
+  border-radius: 50%;
+  filter: drop-shadow(0 3px 4px #06133242);
+  padding-bottom: 3px;
+}
+.ui-tools button:last-child, .ui-dock :is(.ui-primary,[aria-pressed=true]) {
+  --face: var(--action-round);
+  color: var(--ink);
+}
+.ui-tools .glyph, .ui-icon .glyph { width: 18px; height: 18px; }
+.ui-dock .glyph, .ui-dock svg { width: 23px; height: 23px; stroke-width: 2.6; }
+.ui-dock button:disabled { opacity: .5; }
+.ui-tail .glyph.home { width: 18px; height: 18px; }
+.ui-hero .ui-icon { background: var(--face) center/contain no-repeat; }
+.ui-btn, .ui-choices .advance {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: #283654;
+  font-weight: 800;
+  padding-bottom: 11px;
+  border-radius: 0;
+}
+.ui-btn::before, .ui-choices .advance::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: var(--plate, url('./kenney/Grey-rectangle.png')) 22 fill / 11px;
+  filter: drop-shadow(0 4px 4px #03173822);
+}
+.ui-btn.primary, .ui-choices .advance {
+  --plate: var(--action-wide);
+  color: var(--ink);
+}
+.ui-btn .glyph { width: 17px; height: 17px; }
+.ui-choices { gap: 14px; }
+.ui-choices button:not(.advance) {
+  width: 60px;
+  min-width: 60px;
+  height: 60px;
+  gap: 2px;
+  font-size: 11px;
+}
+.ui-choices .advance { padding: 0 6px 5px; }
+.ui-dock button, .ui-tools button, .ui-icon, .ui-choices button, .ui-btn {
+  transition: transform .12s ease;
+  touch-action: manipulation;
+}
+.cube-dock {
+  width: min(100%, 390px);
+  gap: clamp(6px, 2vw, 15px);
+  justify-items: center;
+}
+.cube-dock button {
+  width: min(100%, 65px);
+  height: auto;
+  aspect-ratio: 1;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.tower-controls { gap: clamp(6px, 2vw, 15px); }
+.tower-controls button { width: clamp(52px, 16vw, 66px); height: auto; aspect-ratio: 1; }
+.tower-controls .glyph { width: 25px; height: 25px; }
+.tower-controls .ui-primary { position: relative; }
+.tower-controls .glyph.drop { width: 20px; height: 20px; }
+.tower-controls .ui-primary::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 10px);
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+@media (max-width: 680px), (max-height: 540px) {
+  .ui-tools { gap: 4px; }
+  .ui-choices { gap: 9px; }
+  main.cube-layout, main .tower-hud { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .ui-tools .glyph { width: 19px; height: 19px; }
+}
+@media (max-width: 355px) {
+  .cube-dock .glyph, .cube-dock svg { width: 19px; height: 19px; }
+  .cube-dock button { font-size: 11px; }
+}
+@media (min-width: 480px) and (min-aspect-ratio: 5/4) and (max-height: 600px) {
+  .cube-dock { gap: 5px; justify-items: end; }
+  .cube-dock button { width: min(16vh, 66px); }
+  .cube-info .ui-tools { gap: 4px; }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 540px) {
+  .tower-controls button { width: clamp(44px, 13vh, 58px); }
+  .tower-controls { gap: 6px; }
+  .tower-controls .glyph { width: 20px; height: 20px; }
+}
+@media (max-height: 620px) {
+  .ui-btn { padding: 4px 4px 8px; }
+  .ui-choices button:not(.advance) { width: 54px; min-width: 54px; height: 54px; font-size: 10px; }
+  .ui-choices .glyph { width: 18px; height: 18px; }
+}
+@media (hover:hover) {
+  :is(.ui-tools,.ui-dock,.ui-choices) button:enabled:hover, .ui-btn:hover { transform: translateY(-2px); }
+}
+:is(.ui-start,.ui-tools,.ui-dock,.ui-panel,.tower-tools) button:enabled:active {
+  transform: translateY(2px) scale(.94);
+}
+[data-result=victory] .ui-heading::before, [data-result=victory] .ui-heading::after {
+  background: url('./kenney/star.png') center/contain no-repeat;
+  width: clamp(22px, 6vmin, 40px);
+  height: clamp(22px, 6vmin, 40px);
+  transform: rotate(-15deg);
+}
+[data-result=victory] .ui-heading::after { rotate: 30deg; }

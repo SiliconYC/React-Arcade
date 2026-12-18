@@ -1,5 +1,5 @@
-import { Pencil, Orbit, Crosshair, Lightbulb, RotateCcw } from 'lucide-react';
-import { GameActions, LevelTitle } from '@arcade/game-ui';
+import { Pencil, Orbit, Lightbulb } from 'lucide-react';
+import { GameActions, LevelTitle, GameIcon } from '@arcade/game-ui';
 import { CourseDefinition, InteractionTool, PairColorId } from '../game/types';
 import { PairSymbolIcon } from './PairSymbolIcon';
 
@@ -71,9 +71,9 @@ export function GameHud({
         <div className="cube-dock ui-dock">
           <button onClick={() => onToolChange('draw')} aria-pressed={tool === 'draw'}><Pencil />连线</button>
           <button onClick={() => onToolChange('orbit')} aria-pressed={tool === 'orbit'}><Orbit />旋转</button>
-          <button onClick={onUndo} disabled={!canUndo}><RotateCcw />撤销</button>
+          <button onClick={onUndo} disabled={!canUndo}><GameIcon name="return" />撤销</button>
           <button onClick={onHint} disabled={solved}><Lightbulb />提示</button>
-          <button onClick={onCenter}><Crosshair />回正</button>
+          <button onClick={onCenter}><GameIcon name="target" />回正</button>
         </div>
       )}
     </div>

@@ -31,7 +31,6 @@
 button.ui-preview:enabled { cursor: pointer; }
 button.ui-preview:disabled { opacity: .65; }
 .ui-preview svg { width: 38px; }
-.tower-controls button { height: 48px; width: clamp(40px, 15vw, 50px); }
 .tower-hud .ui-hint { align-self: center; }
 .level-content { overflow-y: auto; overflow-wrap: anywhere; padding: 4px; }
 .level-content textarea { font-size: 16px; }
@@ -48,13 +47,11 @@ button.ui-preview:disabled { opacity: .65; }
 @media (max-width: 680px), (max-height: 540px) {
   .ui-preview { width: 61px; font-size: 11px; gap: 1px; }
   .ui-preview svg { width: 32px; }
-  .tower-controls { gap: 6px; }
 }
 @media (min-aspect-ratio: 7/5) and (max-height: 540px) {
   .tower-score { max-width: 34%; }
   .tower-controls { width: 100%; justify-content: flex-end; }
   .tower-controls > :nth-child(2) { margin-right: auto; }
-  .tower-controls button { height: 44px; width: 44px; }
   .tower-stage { --hud-bottom: 0px; --hud-top: 0px; }
   .tower-hud .ui-hint { display: none; }
   .brick-guide > div { margin-top: 6px; flex-direction: row; }

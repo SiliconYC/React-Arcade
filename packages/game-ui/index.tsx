@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  ArrowLeft, ArrowRight, BookOpen, Check, House, Grid2X2, Pause, Play,
-  RotateCcw, Trophy, Volume2, VolumeX, X,
-} from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, Trophy } from 'lucide-react';
 import './ui.css';
 import './play.css';
+import './keys.css';
 
 type Result = 'victory' | 'paused' | 'defeat';
 
 export function formatDuration(seconds: number) {
   const total = Math.max(0, Math.floor(seconds));
   return [Math.floor(total / 60), total % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
+
+type Glyph = 'audioOff' | 'audioOn' | 'pause' | 'repeat' | 'play' | 'cross' | 'menuGrid' |
+  'home' | 'return' | 'target' | 'left' | 'right' | 'down' | 'drop';
+
+export function GameIcon({ name }: { name: Glyph }) {
+  return <span className={'glyph ' + name} aria-hidden="true" />;
 }
 
 type Action = () => void;
@@ -20,7 +25,7 @@ type MenuProps = AudioProps & { level: string; onLevels: Action };
 function SoundButton({ muted, onSound }: AudioProps) {
   return (
     <button className="ui-icon" aria-label={muted ? '开启音效' : '关闭音效'} onClick={onSound}>
-      {muted ? <VolumeX /> : <Volume2 />}
+      <GameIcon name={muted ? "audioOff" : "audioOn"} />
     </button>
   );
 }
@@ -51,9 +56,9 @@ export function StartScreen(props: StartProps) {
           </div>
           <ul>{props.rules.map(rule => <li key={rule}>{rule}</li>)}</ul>
           <p className="ui-level">{props.level}</p>
-          <button className="ui-btn primary" data-start="true" onClick={props.onStart}><Play fill="currentColor" />开始游戏</button>
+          <button className="ui-btn primary" data-start="true" onClick={props.onStart}><GameIcon name="play" />开始游戏</button>
           <div className="ui-row">
-            <button className="ui-btn" onClick={props.onLevels}><Grid2X2 />选择关卡</button>
+            <button className="ui-btn" onClick={props.onLevels}><GameIcon name="menuGrid" />选择关卡</button>
             {props.onCustom && <button className="ui-btn" onClick={props.onCustom}>自定义关卡</button>}
           </div>
         </div>
@@ -77,7 +82,7 @@ export function Panel({ title, onClose, children, result, wide = false }: {
       {result === 'victory' && <div aria-hidden="true" className="shards">{Array.from({ length: 16 }, (_, i) => <i key={i} />)}</div>}
       <div className="ui-heading">
         <h2>{title}</h2>
-        {onClose && !result && <button className="ui-icon" aria-label="关闭" onClick={onClose}><X /></button>}
+        {onClose && !result && <button className="ui-icon" aria-label="关闭" onClick={onClose}><GameIcon name="cross" /></button>}
       </div>
       {children}
     </dialog>
@@ -108,18 +113,18 @@ export function StatusPanel(props: StatusProps) {
         </dl>
         {props.tip && <p className="ui-tip">{props.tip}</p>}
         <div className="ui-choices">
-          <button onClick={onLevels}><Grid2X2 />选择关卡</button>
+          <button onClick={onLevels}><GameIcon name="menuGrid" />选择关卡</button>
           <button className="advance" onClick={paused ? onResume : onNext ?? onRestart}>
-            {paused ? <><Play fill="currentColor" />继续游戏</>
-              : onNext ? <>下一关<ArrowRight /></> : <><RotateCcw />重玩本关</>}
+            {paused ? <><GameIcon name="play" />继续游戏</>
+              : onNext ? <>下一关<GameIcon name="right" /></> : <><GameIcon name="repeat" />重玩本关</>}
           </button>
-          {(paused || onNext) && <button onClick={onRestart}><RotateCcw />重玩本关</button>}
+          {(paused || onNext) && <button onClick={onRestart}><GameIcon name="repeat" />重玩本关</button>}
         </div>
       </div>
       <div className="ui-tail">
-        <a href="../../"><House />返回大厅</a>
+        <a href="../../"><GameIcon name="home" />返回大厅</a>
         <SoundButton {...props} />
-        {won && onResume && <button className="ui-icon" aria-label="查看魔方" onClick={onResume}><X /></button>}
+        {won && onResume && <button className="ui-icon" aria-label="查看魔方" onClick={onResume}><GameIcon name="cross" /></button>}
       </div>
     </Panel>
   );
@@ -170,8 +175,8 @@ export function GameActions(props: AudioProps & { onPause: Action; onRestart: Ac
     <div className="ui-tools">
       {props.onResult && <button aria-label="查看结算" onClick={props.onResult}><Trophy /></button>}
       <SoundButton {...props} />
-      <button aria-label="重玩本关" onClick={props.onRestart}><RotateCcw /></button>
-      <button aria-label="暂停游戏" onClick={props.onPause}><Pause fill="currentColor" /></button>
+      <button aria-label="重玩本关" onClick={props.onRestart}><GameIcon name="repeat" /></button>
+      <button aria-label="暂停游戏" onClick={props.onPause}><GameIcon name="pause" /></button>
     </div>
   );
 }
