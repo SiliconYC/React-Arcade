@@ -53,69 +53,6 @@ export const SPECIAL_META: Record<
 };
 
 /**
- * Custom architectural emblem SVG for the Title Screen lockup.
- */
-export function TitleEmblem() {
-  return (
-    <div className="flex flex-col items-start gap-2">
-      <div className="flex items-center gap-3.5">
-        <svg
-          viewBox="0 0 64 64"
-          className="h-14 w-14 shrink-0 drop-shadow-[0_6px_14px_rgba(9,24,52,0.5)]"
-          aria-hidden="true"
-        >
-          {/* Outer hollow cylinder silhouette */}
-          <ellipse cx="32" cy="14" rx="20" ry="7" fill="#4f280a" stroke="#ffd28a" strokeWidth="2.5" />
-          <path
-            d="M12 14 L10 52 C10 56.5 19.8 60 32 60 C44.2 60 54 56.5 54 52 L52 14"
-            fill="#d98436"
-            stroke="#5c2d0c"
-            strokeWidth="2.4"
-            strokeLinejoin="round"
-          />
-          {/* Carved masonry grid lines */}
-          <path
-            d="M11.4 26 C18 29.2 46 29.2 52.6 26 M10.8 38 C18 41.2 46 41.2 53.2 38 M10.3 49 C18 52.2 46 52.2 53.7 49"
-            fill="none"
-            stroke="#7d3f12"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M21 19 L20 58 M32 21 L32 59.5 M43 19 L44 58"
-            fill="none"
-            stroke="#7d3f12"
-            strokeWidth="1.6"
-          />
-          {/* Iconic carved zig-zag gap notch on front face */}
-          <path
-            d="M26 20 L38 20 L38 33 L44 33 L44 45 L32 45 L32 57 L26 57 L26 40 L32 40 L32 30 L26 30 Z"
-            fill="#193b6b"
-            stroke="#5c2d0c"
-            strokeWidth="1.5"
-          />
-          {/* Falling golden T-piece hovering above the rim */}
-          <g transform="translate(22, 1)">
-            <rect x="6" y="0" width="7" height="7" rx="1.2" fill="#ffe09e" stroke="#6e3408" strokeWidth="1.4" />
-            <rect x="0" y="7" width="7" height="7" rx="1.2" fill="#f7b25a" stroke="#6e3408" strokeWidth="1.4" />
-            <rect x="6.5" y="7" width="7" height="7" rx="1.2" fill="#f7b25a" stroke="#6e3408" strokeWidth="1.4" />
-            <rect x="13" y="7" width="7" height="7" rx="1.2" fill="#f7b25a" stroke="#6e3408" strokeWidth="1.4" />
-          </g>
-        </svg>
-
-        <div className="flex flex-col">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-white hud-text-shadow sm:text-5xl">
-            圆塔方块
-          </h1>
-          <span className="font-hud-mono text-xs font-semibold tracking-[0.26em] text-[#ffdca2] hud-text-shadow">
-            CYLINDER TOWER
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
  * Renders the upcoming/held polyomino piece in crisp masonry blocks, highlighting any special brick cell.
  */
 export function NextPieceMiniPreview({
@@ -267,85 +204,18 @@ export function SpecialBrickDiagram({ kind }: { kind: ActiveSpecialKind }) {
   );
 }
 
-export function IconSound({ muted }: { muted: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-      <path
-        d="M4 9.5V14.5H8L13.5 19V5L8 9.5H4Z"
-        fill="#ffe0a8"
-        stroke="#241307"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      {muted ? (
-        <path
-          d="M16.5 9.5L21 14M21 9.5L16.5 14"
-          stroke="#ff8a70"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      ) : (
-        <>
-          <path
-            d="M16.8 8.8C18.1 10.2 18.1 13.8 16.8 15.2"
-            stroke="#ffe0a8"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M19.5 6.3C21.8 8.9 21.8 15.1 19.5 17.7"
-            stroke="#ffe0a8"
-            strokeWidth="2"
-            strokeLinecap="round"
-            opacity="0.8"
-          />
-        </>
-      )}
-    </svg>
-  );
-}
-
-export function IconPause() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-      <rect x="6" y="5" width="4.5" height="14" rx="1.4" fill="#ffe0a8" stroke="#241307" strokeWidth="1.5" />
-      <rect x="13.5" y="5" width="4.5" height="14" rx="1.4" fill="#ffe0a8" stroke="#241307" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-export function IconRestart() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-      <path
-        d="M5.5 12A6.5 6.5 0 1 1 7.6 16.8"
-        stroke="#ffe0a8"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M5.5 6.8V12.2H10.8"
-        stroke="#ffe0a8"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export function IconRotatePiece() {
   return (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
       <path
         d="M18.5 11.5A6.5 6.5 0 1 0 16.2 16.6"
-        stroke="#fff3d6"
+        stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
       <path
         d="M18.5 6.5V11.8H13.3"
-        stroke="#fff3d6"
+        stroke="currentColor"
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -359,12 +229,12 @@ export function IconHardDrop() {
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
       <path
         d="M12 4V15M12 15L7.5 10.5M12 15L16.5 10.5"
-        stroke="#fff3d6"
+        stroke="currentColor"
         strokeWidth="2.3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M6 19.5H18" stroke="#ffd285" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M6 19.5H18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -381,7 +251,7 @@ export function IconArrow({ dir }: { dir: 'left' | 'right' | 'down' }) {
     >
       <path
         d="M15 5.5L8.5 12L15 18.5"
-        stroke="#fff3d6"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"

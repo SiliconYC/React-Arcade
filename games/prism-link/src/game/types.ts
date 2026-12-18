@@ -141,8 +141,7 @@ export interface CourseRecord {
 }
 
 export type InteractionTool = 'draw' | 'orbit';
-export type AppScreen = 'title' | 'play' | 'select';
-export type Locale = 'en' | 'zh';
+export type AppScreen = 'title' | 'play';
 
 export interface GameSnapshot {
   paths: Partial<Record<PairColorId, TileId[]>>;

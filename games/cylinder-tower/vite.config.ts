@@ -47,8 +47,11 @@ function inlineCss(): Plugin {
 export default defineConfig({
   // 相对路径，保证从 /React-Arcade/games/<game-id>/ 这类子路径访问时资源仍可解析。
   base: './',
+  // 开发时提供共享封面，生产环境直接复用橱窗资源。
+  publicDir: path.resolve(rootDir, '../../docs/assets/banners'),
   plugins: [react(), tailwindcss(), inlineCss()],
   build: {
+    copyPublicDir: false,
     outDir: path.resolve(rootDir, '../../docs/games/cylinder-tower'),
     emptyOutDir: true,
     // 把 three / react 拆成独立 chunk：浏览器可并行下载，且引擎与框架可被长期缓存。

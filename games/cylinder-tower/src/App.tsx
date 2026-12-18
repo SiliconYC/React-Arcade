@@ -2,8 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { LevelDrawerModal } from './components/LevelDrawerModal';
 import { PlayingHud } from './components/PlayingHud';
 import { SpecialGuideModal } from './components/SpecialGuideModal';
-import { StatusModal } from './components/StatusModal';
-import { TitleOverlay } from './components/TitleOverlay';
+import { StartScreen, StatusPanel, formatDuration } from '@arcade/game-ui';
 import { TowerAudioEngine } from './game/audio';
 import { CylindricalTowerEngine } from './game/engine';
 import { CAMPAIGN_LEVELS } from './game/levels';
@@ -147,8 +146,10 @@ export default function App() {
   const gameOverCbRef = useRef(handleEngineGameOver);
   gameOverCbRef.current = handleEngineGameOver;
 
-  // Mount Three.js WebGL scene ONCE
+  // 开始画面复用封面，进入关卡后再初始化 WebGL。
+  const showScene = mode !== 'title';
   useEffect(() => {
+    if (!showScene) return;
     const container = canvasMountRef.current;
     const engine = engineRef.current;
     const audio = audioRef.current;
@@ -188,7 +189,7 @@ export default function App() {
       controller.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [showScene]);
 
   // Core game launch / restart actions
   const launchLevel = useCallback(
@@ -262,6 +263,7 @@ export default function App() {
     if (modeRef.current === 'playing') {
       engineRef.current?.setSoftDrop(false);
       document.body.dataset.state = 'paused';
+      setHud(engineRef.current!.getHudSnapshot());
       setMode('paused');
     } else if (modeRef.current === 'paused') {
       (document.activeElement as HTMLElement | null)?.blur?.();
@@ -350,6 +352,7 @@ export default function App() {
       }
 
       const code = e.code;
+      if ((tag === 'BUTTON' || tag === 'A') && (code === 'Enter' || code === 'Space')) return;
 
       if (levelDrawerOpenRef.current) {
         if (code === 'Escape') {
@@ -383,6 +386,7 @@ export default function App() {
         return;
       }
 
+      if (code === 'Escape' && modeRef.current === 'paused') return;
       if ((code === 'Escape' || code === 'KeyP') && !e.repeat) {
         if (modeRef.current === 'playing' || modeRef.current === 'paused') {
           e.preventDefault();
@@ -400,10 +404,6 @@ export default function App() {
       }
 
       if (modeRef.current !== 'playing') {
-        if (modeRef.current === 'gameover' && (code === 'Enter' || code === 'Space') && !e.repeat) {
-          e.preventDefault();
-          handleRestartCurrent();
-        }
         return;
       }
 
@@ -532,15 +532,6 @@ export default function App() {
   };
 
   const handleCanvasPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Title screen parallax hover feedback
-    if (mode === 'title') {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-      sceneRef.current?.setPointerTilt(nx, ny);
-      return;
-    }
-
     if (mode !== 'playing' || !dragStateRef.current.active) return;
 
     const dx = e.clientX - dragStateRef.current.startX;
@@ -572,6 +563,15 @@ export default function App() {
     }
   };
 
+  const menu = {
+    level: isCustomLevel ? activeLevel.name : '第 ' + activeLevel.id + ' 关 · ' + activeLevel.name,
+    muted: progress.muted,
+    onSound: handleToggleMute,
+    onLevels: () => {
+      setLevelDrawerTab('campaign');
+      setLevelDrawerOpen(true);
+    },
+  };
   const hasNextCampaignLevel =
     !isCustomLevel && selectedStageIdx >= 0 && selectedStageIdx + 1 < CAMPAIGN_LEVELS.length;
 
@@ -592,17 +592,18 @@ export default function App() {
 
       {/* Title Screen */}
       {mode === 'title' && (
-        <TitleOverlay
-          selectedLevel={activeLevel}
-          highestUnlockedCount={progress.highestUnlockedStage + 1}
-          totalLevels={CAMPAIGN_LEVELS.length}
-          bestScore={progress.bestScores[activeLevel.id] ?? 0}
+        <StartScreen {...menu}
+          title="圆塔方块"
+          cover={import.meta.env.DEV ? '/tower-3d.webp' : '../../assets/banners/tower-3d.webp'}
+          completed={CAMPAIGN_LEVELS.filter(l => progress.clearedLevelIds.includes(l.id)).length}
+          total={CAMPAIGN_LEVELS.length}
+          rules={[
+            '左右滑动转塔，点按旋转方块，下滑瞬降。',
+            '填满一圈即可消除。完成目标圈数过关，堆到红线则失败。',
+            '键盘用左右键转塔，上键旋转，下键加速，空格瞬降。',
+          ]}
           onStart={handleStartFromTitle}
-          onOpenLevels={() => {
-            setLevelDrawerTab('campaign');
-            setLevelDrawerOpen(true);
-          }}
-          onOpenCustomEditor={() => {
+          onCustom={() => {
             setLevelDrawerTab('custom');
             setLevelDrawerOpen(true);
           }}
@@ -639,25 +640,25 @@ export default function App() {
       />
 
       {/* Pause / Victory / Defeat Modal */}
-      <StatusModal
-        mode={mode}
-        summary={runSummary}
-        hasNextCampaignLevel={hasNextCampaignLevel}
-        onResume={handlePauseToggle}
-        onRestart={handleRestartCurrent}
-        onNextLevel={handleNextCampaignLevel}
-        onOpenLevels={() => {
-          setLevelDrawerTab('campaign');
-          setLevelDrawerOpen(true);
-        }}
-        onReturnTitle={() => {
-          engineRef.current?.setSoftDrop(false);
-          setGuideOpen(false);
-          setRunSummary(null);
-          document.body.dataset.state = 'title';
-          setMode('title');
-        }}
-      />
+      {!levelDrawerOpen && (mode === 'paused' || mode === 'gameover') && (
+        <StatusPanel {...menu}
+          state={mode === 'paused' ? 'paused' : runSummary?.outcome === 'victory' ? 'victory' : 'defeat'}
+          stats={runSummary?.outcome === 'defeat'
+            ? { 消除圈数: runSummary.clearedRows + '/' + runSummary.targetRows, 得分: runSummary.score, 最高分: runSummary.bestScore }
+            : { 用时: formatDuration(runSummary?.elapsedSec ?? hud.elapsedSec), 得分: runSummary?.score ?? hud.score, 最高连消: runSummary?.maxCombo ?? hud.maxCombo }}
+          tip={mode === 'paused' ? '左右滑动转塔，点按旋转方块，下滑瞬降。填满一圈就能消除。'
+            : runSummary?.outcome === 'defeat' ? '方块堆到了红线。最后速度为 ' + runSummary.finalSpeed + '。' : undefined}
+          onResume={mode === 'paused' ? handlePauseToggle : undefined}
+          onRestart={handleRestartCurrent}
+          onNext={runSummary?.outcome === 'victory' && hasNextCampaignLevel ? handleNextCampaignLevel : undefined}
+          onTitle={() => {
+            engineRef.current?.setSoftDrop(false);
+            setGuideOpen(false);
+            setRunSummary(null);
+            setMode('title');
+          }}
+        />
+      )}
 
       {/* Data-Driven Campaign Level Selector & Custom JSON Editor */}
       <LevelDrawerModal

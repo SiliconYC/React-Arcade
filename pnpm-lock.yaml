@@ -10,6 +10,9 @@ importers:
 
   games/cylinder-tower:
     dependencies:
+      '@arcade/game-ui':
+        specifier: workspace:*
+        version: link:../../packages/game-ui
       react:
         specifier: ^19.0.1
         version: 19.3.1
@@ -53,6 +56,9 @@ importers:
 
   games/prism-link:
     dependencies:
+      '@arcade/game-ui':
+        specifier: workspace:*
+        version: link:../../packages/game-ui
       lucide-react:
         specifier: ^0.546.0
         version: 0.546.0(react@19.3.1)
@@ -93,6 +99,19 @@ importers:
       vite:
         specifier: ^8.3.0
         version: 8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
+
+  packages/game-ui:
+    dependencies:
+      lucide-react:
+        specifier: ^0.546.0
+        version: 0.546.0(react@19.3.1)
+      react:
+        specifier: ^19.0.1
+        version: 19.3.1
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.0
+        version: 19.3.4
 
 packages:
 

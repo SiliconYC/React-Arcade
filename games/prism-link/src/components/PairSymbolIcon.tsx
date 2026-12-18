@@ -16,7 +16,7 @@ export function PairSymbolIcon({ color, linked, size = 16 }: PairSymbolIconProps
         height={size}
         viewBox="0 0 20 20"
         fill="none"
-        aria-label={`${spec.label} linked`}
+        aria-label={`${spec.labelZh}，已连通`}
         className="shrink-0"
       >
         <path
@@ -36,7 +36,7 @@ export function PairSymbolIcon({ color, linked, size = 16 }: PairSymbolIconProps
       height={size}
       viewBox="0 0 20 20"
       fill="none"
-      aria-label={`${spec.label} unlinked`}
+      aria-label={`${spec.labelZh}，未连通`}
       className="shrink-0"
     >
       {spec.symbol === 'ring' && (

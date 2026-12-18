@@ -1,4 +1,4 @@
-import { CourseRecord, Locale } from './types';
+import { CourseRecord } from './types';
 
 const STORAGE_KEY = 'prism_link_save_v1';
 
@@ -6,14 +6,12 @@ export interface SavedProgress {
   lastCourseId: number;
   records: Record<number, CourseRecord>;
   soundEnabled: boolean;
-  locale: Locale;
 }
 
 const DEFAULT_PROGRESS: SavedProgress = {
   lastCourseId: 14, // Launch straight into Course 14 · Split Prism on first visit
   records: {},
   soundEnabled: true,
-  locale: 'en',
 };
 
 export function loadProgress(): SavedProgress {
@@ -25,7 +23,6 @@ export function loadProgress(): SavedProgress {
       lastCourseId: typeof parsed.lastCourseId === 'number' ? parsed.lastCourseId : 14,
       records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
       soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
-      locale: parsed.locale === 'zh' ? 'zh' : 'en',
     };
   } catch {
     return { ...DEFAULT_PROGRESS };

@@ -150,7 +150,7 @@ export function CubeCanvas({
     // 按画布短边取景，给魔方旋转到对角线时留出余量。改变投影不会重置玩家的视角和缩放。
     const fitCamera = (ratio: number) => {
       camera.aspect = ratio;
-      camera.zoom = 1.13 * Math.min(1, ratio);
+      camera.zoom = 1.18 * Math.min(1, ratio);
       camera.updateProjectionMatrix();
     };
     fitCamera(aspect);
@@ -856,7 +856,7 @@ export function CubeCanvas({
     <div
       ref={mountRef}
       className="cube-stage relative min-w-0 min-h-0 overflow-hidden touch-none"
-      aria-label="Interactive 3D puzzle cube"
+      aria-label="可旋转的立体魔方"
     />
   );
 }

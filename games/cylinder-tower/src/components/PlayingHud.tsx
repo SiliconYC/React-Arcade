@@ -1,12 +1,9 @@
-import React from 'react';
+import { ControlsHint, GameActions } from '@arcade/game-ui';
 import type { HudSnapshot } from '../game/types';
 import {
   IconArrow,
   IconHardDrop,
-  IconPause,
-  IconRestart,
   IconRotatePiece,
-  IconSound,
   NextPieceMiniPreview,
   SPECIAL_META,
 } from './GameIcons';
@@ -44,60 +41,19 @@ export function PlayingHud({
   onSoftDropStart,
   onSoftDropEnd,
 }: PlayingHudProps) {
-  const speedText = String(Math.round(hud.speed)).padStart(3, '0');
-  const progressPct = Math.min(100, Math.round((hud.clearedRows / Math.max(1, hud.targetRows)) * 100));
-
   return (
-    <div className="tower-hud pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3.5 sm:p-6">
-      {/* Top Perimeter Clusters — faithful to the clean video layout */}
-      <div className="tower-stats flex items-start justify-between gap-2 sm:gap-4">
-        {/* Top-Left: Level + Progress + Score */}
-        <div className="tower-score flex min-w-0 flex-col gap-1 sm:gap-1.5">
-          <div className="tower-level flex items-baseline gap-2">
-            <span className="font-hud-mono truncate text-base font-bold tracking-tight text-white hud-text-shadow sm:text-2xl">
-              level: {hud.levelId}
-            </span>
-            <span className="hidden truncate text-xs font-semibold text-[#ffe0a8] hud-text-shadow sm:inline">
-              {hud.levelName}
-            </span>
+    <div onClickCapture={e => {
+      if (e.detail && e.target instanceof Element) e.target.closest("button")?.blur();
+    }} className="tower-hud pointer-events-none fixed inset-0 z-20 flex flex-col justify-between">
+      <div className="tower-stats flex items-start justify-between gap-2">
+        <div className="tower-score ui-score">
+          <h1>{hud.isCustomLevel ? '' : '第 ' + hud.levelId + ' 关 · '}{hud.levelName}</h1>
+          <p>已消 {hud.clearedRows}/{hud.targetRows} 圈 · 速度 {Math.round(hud.speed)}</p>
+          <p>得分 {Math.round(hud.score)} · 红线余量 {hud.headroomToDeath} 格</p>
+          <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/20">
+            <div className="h-full bg-emerald-300" style={{ width: (100 * hud.clearedRows / hud.targetRows) + '%' }} />
           </div>
-
-          {/* World-matched ceramic progress bar */}
-          <div className="tower-progress flex items-center gap-2">
-            <div
-              className="h-1.5 w-20 overflow-hidden rounded-full border border-[#5c2d0c]/80 bg-[#0b274d]/75 sm:h-2 sm:w-36"
-              aria-label={`消除进度 ${hud.clearedRows} / ${hud.targetRows}`}
-            >
-              <div
-                className="h-full origin-left bg-[#f5a74c] transition-transform duration-200"
-                style={{ transform: `scaleX(${progressPct / 100})` }}
-              />
-            </div>
-            <span className="font-hud-mono whitespace-nowrap text-[11px] font-bold text-[#ffe5b8] hud-text-shadow sm:text-xs">
-              {hud.clearedRows}/{hud.targetRows}行
-            </span>
-          </div>
-
-          <div className="tower-points flex flex-wrap items-center gap-x-2.5 text-[11px] font-semibold text-white/95 hud-text-shadow sm:text-xs">
-            <span className="font-hud-mono whitespace-nowrap">得分 {Math.round(hud.score)}</span>
-            {hud.combo >= 2 && (
-              <span className="font-display whitespace-nowrap font-bold text-[#ffd26a]">
-                连消 ×{hud.combo}
-              </span>
-            )}
-            <span
-              className={`font-hud-mono whitespace-nowrap font-bold ${
-                hud.headroomToDeath <= 1
-                  ? 'text-[#ff786b]'
-                  : hud.headroomToDeath <= 2
-                    ? 'text-[#ffb56b]'
-                    : 'text-[#cde2ff]'
-              }`}
-            >
-              红线余量 {hud.headroomToDeath}格
-            </span>
-          </div>
-
+          {hud.combo >= 2 && <p>连消 ×{hud.combo}</p>}
           {hasOnboarding && onOpenGuide && (
             <button
               type="button"
@@ -130,51 +86,22 @@ export function PlayingHud({
           )}
         </div>
 
-        {/* Top-Right: Speed + Utility Buttons + Compact Next Piece */}
-        <div className="tower-speed flex shrink-0 flex-col items-end gap-1.5 sm:gap-2">
-          <span className="font-hud-mono whitespace-nowrap text-base font-bold tracking-tight text-white hud-text-shadow sm:text-2xl">
-            speed: {speedText}
-          </span>
-
-          <div className="tower-tools pointer-events-auto flex items-center gap-1.5 sm:gap-2">
-            {/* Compact Hold / Swap Piece Button */}
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-label="暂存/交换方块 (C)"
-              title="暂存/交换方块 [C]"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onHold();
-              }}
-              className={`flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg border px-2 py-0.5 shadow-[0_4px_10px_rgba(9,24,52,0.35)] transition-colors sm:h-10 sm:gap-1.5 sm:px-2.5 cursor-pointer ${
-                hud.canHold
-                  ? 'border-[#ffd89c]/40 bg-[#0c2a54]/84 hover:border-[#ffdca2] hover:bg-[#153e78]'
-                  : 'border-white/15 bg-[#091f40]/75 opacity-60'
-              }`}
-            >
-              <span className="hidden whitespace-nowrap text-[11px] font-semibold text-[#c9e1ff] sm:inline">
-                暂存
-              </span>
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          <GameActions muted={muted} onSound={onToggleMute} onRestart={onRestart} onPause={onPause} />
+          <div className="tower-tools flex pointer-events-auto gap-1">
+            <button type="button" className="ui-preview" disabled={!hud.canHold}
+              title="暂存或交换方块 (C)" aria-label="暂存或交换方块" onClick={onHold}>
+              暂存
               {hud.heldPiece ? (
                 <NextPieceMiniPreview
                   type={hud.heldPiece}
                   specialKind={hud.heldSpecial}
                   specialCellIndex={hud.heldSpecialCellIndex}
                 />
-              ) : (
-                <span className="font-hud-mono text-[11px] font-bold text-[#9ec0e6]">C</span>
-              )}
+              ) : null}
             </button>
-
-            {/* Compact Next Piece Preview */}
-            <div
-              className="flex h-9 items-center gap-1 rounded-lg border border-[#ffd89c]/35 bg-[#0c2a54]/84 px-2 py-0.5 shadow-[0_4px_10px_rgba(9,24,52,0.35)] sm:h-10 sm:gap-1.5 sm:px-2.5"
-              title="下一个方块"
-            >
-              <span className="hidden whitespace-nowrap text-[11px] font-semibold text-[#ffdca2] sm:inline">
-                下个
-              </span>
+            <div className="ui-preview">
+              下个
               <NextPieceMiniPreview
                 type={hud.nextPiece}
                 specialKind={hud.nextSpecial}
@@ -182,55 +109,13 @@ export function PlayingHud({
               />
             </div>
 
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-label={muted ? '开启音效 (M)' : '静音 (M)'}
-              title={muted ? '开启音效 [M]' : '静音 [M]'}
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onToggleMute();
-              }}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ffd89c]/35 bg-[#0c2a54]/84 shadow-[0_4px_10px_rgba(9,24,52,0.35)] transition-colors hover:border-[#ffdca2] hover:bg-[#153e78] sm:h-10 sm:w-10 cursor-pointer"
-            >
-              <IconSound muted={muted} />
-            </button>
-
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-label="重新开始 (R)"
-              title="重新开始 [R]"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onRestart();
-              }}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ffd89c]/35 bg-[#0c2a54]/84 shadow-[0_4px_10px_rgba(9,24,52,0.35)] transition-colors hover:border-[#ffdca2] hover:bg-[#153e78] sm:h-10 sm:w-10 cursor-pointer"
-            >
-              <IconRestart />
-            </button>
-
-            <button
-              type="button"
-              tabIndex={-1}
-              aria-label="暂停游戏 (P)"
-              title="暂停游戏 [P]"
-              onClick={(e) => {
-                e.currentTarget.blur();
-                onPause();
-              }}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ffd89c]/35 bg-[#0c2a54]/84 shadow-[0_4px_10px_rgba(9,24,52,0.35)] transition-colors hover:border-[#ffdca2] hover:bg-[#153e78] sm:h-10 sm:w-10 cursor-pointer"
-            >
-              <IconPause />
-            </button>
           </div>
         </div>
       </div>
 
-      {/* Bottom Perimeter: Touch buttons on mobile, whisper-quiet left-aligned sky hint on desktop */}
       <div className="flex flex-col items-center gap-2 sm:items-start">
         {/* Touch-friendly ergonomic controls for mobile & tablets */}
-        <div className="tower-controls pointer-events-auto flex items-center gap-2 sm:hidden">
+        <div className="ui-dock tower-controls pointer-events-auto flex items-center gap-2 sm:hidden">
           <button
             type="button"
             tabIndex={-1}
@@ -239,7 +124,7 @@ export function PlayingHud({
               e.currentTarget.blur();
               onMoveLeft();
             }}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#ffd89c]/45 bg-[#0c2a54]/88 active:bg-[#d97b28]"
+            className="flex items-center justify-center"
           >
             <IconArrow dir="left" />
           </button>
@@ -252,7 +137,7 @@ export function PlayingHud({
               e.currentTarget.blur();
               onRotate();
             }}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#ffd89c]/45 bg-[#0c2a54]/88 active:bg-[#d97b28]"
+            className="flex items-center justify-center"
           >
             <IconRotatePiece />
           </button>
@@ -268,7 +153,7 @@ export function PlayingHud({
             onPointerUp={onSoftDropEnd}
             onPointerLeave={onSoftDropEnd}
             onPointerCancel={onSoftDropEnd}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#ffd89c]/45 bg-[#0c2a54]/88 active:bg-[#d97b28]"
+            className="flex items-center justify-center"
           >
             <IconArrow dir="down" />
           </button>
@@ -281,7 +166,7 @@ export function PlayingHud({
               e.currentTarget.blur();
               onHardDrop();
             }}
-            className="flex h-12 w-14 items-center justify-center rounded-xl border border-[#ffe0a6]/70 bg-[#d97b28]/95 active:bg-[#e58833]"
+            className="ui-primary flex items-center justify-center"
           >
             <IconHardDrop />
           </button>
@@ -294,16 +179,14 @@ export function PlayingHud({
               e.currentTarget.blur();
               onMoveRight();
             }}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#ffd89c]/45 bg-[#0c2a54]/88 active:bg-[#d97b28]"
+            className="flex items-center justify-center"
           >
             <IconArrow dir="right" />
           </button>
         </div>
 
         {/* Quiet desktop inline control hint over calm left cobalt sky */}
-        <p className="tower-keys hidden text-xs font-medium text-white/88 hud-text-shadow sm:block">
-          ← / → 转塔 · ↑ 旋转 · ↓ 加速 · 空格 瞬降 · C 暂存 · P 暂停
-        </p>
+        <ControlsHint>← → 转塔 · ↑ 旋转 · ↓ 加速 · 空格瞬降 · C 暂存 · P 暂停</ControlsHint>
       </div>
     </div>
   );

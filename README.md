@@ -1,6 +1,6 @@
 # React-Arcade
 
-一个 React 小游戏合集。每个游戏独立开发，共用一个 pnpm 工作区和一个 [GitHub Pages 橱窗](https://siliconyc.github.io/React-Arcade/)。初始化不包含示例游戏。
+一个 React 小游戏合集。每个游戏独立开发，共用一个 pnpm 工作区和一个 [GitHub Pages 橱窗](https://siliconyc.github.io/React-Arcade/)。两款游戏通过 `packages/game-ui` 复用简体中文的开始画面、选关、对局工具栏和结算界面。
 
 ## 当前游戏
 
@@ -13,6 +13,8 @@
 
 - GitHub Pages：<https://siliconyc.github.io/React-Arcade/>
 - WorkBuddy 页面（中国大陆网络可直连）：<https://wbapp-kilbbvjqoqqbsmilwtmqyx.apps.workbuddy.host/?sharecode=H6YEU5A6YT>
+
+点击橱窗卡片进入开始画面，点击「立即游玩」通过 `?autostart=1` 跳过开始画面。开始画面复用橱窗封面，进入关卡后才创建 3D 场景。
 
 两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管。
 

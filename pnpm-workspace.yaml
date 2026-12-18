@@ -1,5 +1,6 @@
 packages:
   - 'games/*'
+  - 'packages/*'
 # 仅放行 esbuild 的安装脚本（tsx 运行测试时需要校验平台二进制），其余依赖不执行安装脚本。
 allowBuilds:
   esbuild: true

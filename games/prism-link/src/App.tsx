@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CubeCanvas } from './components/CubeCanvas';
 import { GameHud } from './components/GameHud';
-import { PauseModal, VictoryModal } from './components/GameModals';
-import { SelectCubeScreen, TitleOverlay } from './components/Screens';
+import { StartScreen, StatusPanel, LevelPicker, formatDuration } from '@arcade/game-ui';
 import { findShortStepPath, getCubeTopology } from './game/cubeTopology';
-import { getCopy } from './game/i18n';
-import { COURSES, getCourseById } from './game/levels';
+import { COURSES, getPackMeta, getCourseById } from './game/levels';
 import { soundEngine } from './game/sound';
 import { loadProgress, recordCourseSolve, saveProgress, SavedProgress } from './game/storage';
 import {
@@ -14,6 +12,7 @@ import {
   CoursePair,
   GameSnapshot,
   InteractionTool,
+  PAIR_COLORS,
   PairColorId,
   TileId,
 } from './game/types';
@@ -43,7 +42,10 @@ export default function App() {
     return loaded;
   });
 
-  const [screen, setScreen] = useState<AppScreen>('play');
+  const [screen, setScreen] = useState<AppScreen>(() =>
+    new URLSearchParams(location.search).get('autostart') === '1' ? 'play' : 'title',
+  );
+  const [selecting, setSelecting] = useState(false);
   const [courseId, setCourseId] = useState<number>(() => progress.lastCourseId);
   const [tool, setTool] = useState<InteractionTool>('draw');
   const [paths, setPaths] = useState<Partial<Record<PairColorId, TileId[]>>>({});
@@ -59,7 +61,7 @@ export default function App() {
   const course: CourseDefinition = useMemo(() => getCourseById(courseId), [courseId]);
   const topology = useMemo(() => getCubeTopology(course.gridSize), [course.gridSize]);
   const blockedSet = useMemo(() => new Set<TileId>(course.blocked), [course.blocked]);
-  const copy = useMemo(() => getCopy(progress.locale), [progress.locale]);
+  const level = `第 ${course.id} 关 · ${course.nameZh}`;
 
   // Fast refs for synchronous pointer stroke handling without React batch lag
   const pathsRef = useRef(paths);
@@ -115,7 +117,9 @@ export default function App() {
 
   const startCourse = useCallback(
     (targetCourseId: number) => {
+      setSelecting(false);
       setCourseId(targetCourseId);
+      setCenterSignal(n => n + 1);
       setPaths({});
       setActiveColor(null);
       setMoves(0);
@@ -456,8 +460,7 @@ export default function App() {
   const handleNextCourse = useCallback(() => {
     soundEngine.playClick();
     const idx = COURSES.findIndex((c) => c.id === course.id);
-    const nextCourse = COURSES[(idx + 1) % COURSES.length];
-    startCourse(nextCourse.id);
+    if (COURSES[idx + 1]) startCourse(COURSES[idx + 1].id);
   }, [course.id, startCourse]);
 
   const handleReplay = useCallback(() => {
@@ -476,24 +479,23 @@ export default function App() {
     });
   }, []);
 
-  const handleToggleLocale = useCallback(() => {
-    soundEngine.playClick();
-    setProgress((prev) => {
-      const next: SavedProgress = { ...prev, locale: prev.locale === 'en' ? 'zh' : 'en' };
-      saveProgress(next);
-      return next;
-    });
-  }, []);
-
   // Keyboard shortcuts for smooth desktop play
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (screen !== 'play') return;
-      if (e.key === 'Escape') {
-        if (!solved) setPaused((p) => !p);
+      if (selecting || paused || (solved && !victoryDismissed && screen === 'play')) return;
+      if (screen === 'title') {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === document.body && !e.repeat) {
+          e.preventDefault();
+          startCourse(course.id);
+        }
         return;
       }
-      if (paused) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setPaused(true);
+        return;
+      }
+      if (solved) return;
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
         e.preventDefault();
@@ -520,22 +522,32 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleCenter, handleHint, handleUndo, paused, screen, solved]);
+  }, [handleCenter, handleHint, handleUndo, paused, screen, solved, selecting, victoryDismissed, course.id, startCourse]);
+
+  const menu = {
+    level,
+    muted: !progress.soundEnabled,
+    onSound: handleToggleSound,
+    onLevels: () => setSelecting(true),
+  };
+  const stats = { 用时: formatDuration(elapsedSec), 步数: moves, 连线: linkedCount + '/' + course.pairs.length };
 
   return (
     <main data-screen={screen} className="cube-layout relative w-full h-full overflow-hidden select-none">
       {/* 3D Cube Scene */}
-      <CubeCanvas
-        course={course}
-        paths={paths}
-        activeColor={activeColor}
-        tool={screen === 'play' && !paused ? tool : 'orbit'}
-        autoRotate={screen === 'title' || (solved && !victoryDismissed)}
-        centerSignal={centerSignal}
-        onTilePointerDown={handleTilePointerDown}
-        onTilePointerMove={handleTilePointerMove}
-        onStrokeEnd={handleStrokeEnd}
-      />
+      {screen === 'play' && (
+        <CubeCanvas
+          course={course}
+          paths={paths}
+          activeColor={activeColor}
+          tool={!paused ? tool : 'orbit'}
+          autoRotate={solved && !victoryDismissed}
+          centerSignal={centerSignal}
+          onTilePointerDown={handleTilePointerDown}
+          onTilePointerMove={handleTilePointerMove}
+          onStrokeEnd={handleStrokeEnd}
+        />
+      )}
 
       {/* Gameplay HUD */}
       {screen === 'play' && (
@@ -548,8 +560,9 @@ export default function App() {
           canUndo={undoStack.length > 0}
           solved={solved}
           victoryDismissed={victoryDismissed}
-          locale={progress.locale}
-          copy={copy}
+          muted={menu.muted}
+          onSound={handleToggleSound}
+          onRestart={handleReplay}
           onToolChange={(next) => {
             soundEngine.playClick();
             setTool(next);
@@ -568,95 +581,50 @@ export default function App() {
         />
       )}
 
-      {/* Victory Modal ("Cube solved") */}
-      {screen === 'play' && solved && !victoryDismissed && (
-        <VictoryModal
-          course={course}
-          moves={moves}
-          elapsedSec={elapsedSec}
-          locale={progress.locale}
-          copy={copy}
-          onClose={() => {
-            soundEngine.playClick();
-            setVictoryDismissed(true);
-          }}
-          onNextCourse={handleNextCourse}
-          onReplay={handleReplay}
-          onSelectCube={() => {
-            soundEngine.playClick();
-            setScreen('select');
-          }}
-          onTitleScreen={() => {
-            soundEngine.playClick();
-            setScreen('title');
-          }}
-        />
-      )}
-
-      {/* Pause Modal */}
-      {screen === 'play' && paused && (
-        <PauseModal
-          course={course}
-          soundEnabled={progress.soundEnabled}
-          locale={progress.locale}
-          copy={copy}
-          onResume={() => {
-            soundEngine.playClick();
-            setPaused(false);
-          }}
+      {screen === 'play' && (paused || (solved && !victoryDismissed)) && !selecting && (
+        <StatusPanel
+          {...menu}
+          state={paused ? 'paused' : 'victory'}
+          stats={stats}
+          tip={paused ? '拖动同色端点连线，拖动空白处旋转魔方。双击端点可清除连线。' : undefined}
+          onResume={() => paused ? setPaused(false) : setVictoryDismissed(true)}
           onRestart={handleReplay}
-          onSelectCube={() => {
-            soundEngine.playClick();
-            setPaused(false);
-            setScreen('select');
-          }}
-          onTitleScreen={() => {
-            soundEngine.playClick();
-            setPaused(false);
-            setScreen('title');
-          }}
-          onToggleSound={handleToggleSound}
-          onToggleLocale={handleToggleLocale}
+          onNext={solved && !paused && course !== COURSES.at(-1) ? handleNextCourse : undefined}
+          onTitle={() => { setPaused(false); setScreen('title'); }}
         />
       )}
 
-      {/* Title Screen */}
       {screen === 'title' && (
-        <TitleOverlay
-          currentCourseId={course.id}
-          solvedCount={Object.keys(progress.records).length}
-          soundEnabled={progress.soundEnabled}
-          locale={progress.locale}
-          copy={copy}
-          onPlay={() => {
-            soundEngine.playClick();
-            setScreen('play');
-          }}
-          onSelectCube={() => {
-            soundEngine.playClick();
-            setScreen('select');
-          }}
-          onToggleSound={handleToggleSound}
-          onToggleLocale={handleToggleLocale}
+        <StartScreen {...menu}
+          title="棱镜连线"
+          cover={import.meta.env.DEV ? '/prism-3d.webp' : '../../assets/banners/prism-3d.webp'}
+          completed={Object.keys(progress.records).length}
+          total={COURSES.length}
+          rules={[
+            '拖动端点连接同色圆点，全部连通即可过关。',
+            '拖动空白处旋转魔方。连线可跨棱边，不能交叉或穿过障碍。',
+            '双击端点清除连线，点「提示」自动连一对。',
+          ]}
+          onStart={() => startCourse(course.id)}
         />
       )}
 
-      {/* Course Selector ("Select Cube") */}
-      {screen === 'select' && (
-        <SelectCubeScreen
-          currentCourseId={course.id}
-          records={progress.records}
-          locale={progress.locale}
-          copy={copy}
-          onSelectCourse={(id) => {
-            soundEngine.playClick();
-            startCourse(id);
-          }}
-          onBack={() => {
-            soundEngine.playClick();
-            setScreen('play');
-          }}
-        />
+      {selecting && (
+        <LevelPicker onClose={() => setSelecting(false)} levels={COURSES.map(c => {
+          const record = progress.records[c.id];
+          return {
+            id: String(c.id),
+            name: c.nameZh,
+            group: getPackMeta(c.pack).labelZh,
+            detail: <>{c.gridSize} × {c.gridSize} · {c.pairs.length} 对端点<br />
+              {c.pairs.map(({ color }) => <i key={color} style={{ backgroundColor: PAIR_COLORS[color].hex }} />)}
+            </>,
+            cleared: !!record,
+            record: record && '最佳 ' + record.bestMoves + ' 步 · ' + formatDuration(record.bestTimeSec),
+            current: course.id === c.id,
+            onSelect: () => startCourse(c.id),
+          };
+        })} />
       )}
     </main>
   );
