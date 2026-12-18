@@ -1,0 +1,25 @@
+{
+  "name": "圆塔方块 · Cylinder Tower",
+  "short_name": "圆塔方块",
+  "description": "转动圆塔，填满整圈砖块即可消除。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#175bb2",
+  "theme_color": "#175bb2",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

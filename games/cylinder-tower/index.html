@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>圆塔方块 — 3D 圆柱砖塔解谜</title>
+    <title>圆塔方块 · Cylinder Tower</title>
     <meta name="description" content="3D 圆柱砖塔俄罗斯方块解谜游戏，支持数据驱动多关卡与自定义关卡配置。" />
-    <meta property="og:title" content="圆塔方块" />
+    <meta name="application-name" content="圆塔方块" />
+    <meta name="apple-mobile-web-app-title" content="圆塔方块" />
+    <meta property="og:title" content="圆塔方块 · Cylinder Tower" />
     <meta property="og:description" content="3D 圆柱砖塔俄罗斯方块解谜游戏，支持数据驱动多关卡与自定义关卡配置。" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#175bb2" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23175bb2'/%3E%3Cellipse cx='32' cy='44' rx='17' ry='6' fill='none' stroke='%23f0a650' stroke-width='4'/%3E%3Cpath d='M15 44V24c0-3.3 7.6-6 17-6s17 2.7 17 6v20' fill='none' stroke='%23f0a650' stroke-width='4'/%3E%3Cellipse cx='32' cy='24' rx='17' ry='6' fill='%23e8963c' stroke='%23ffd994' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <style>
       /* 首屏启动占位：HTML 到达即显示，3D 引擎脚本下载完成并挂载后淡出 */
       #boot { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(circle at 50% 38%, #2f86e6 0%, #175bb2 55%, #0e4189 100%); color: #ffffff; font-family: 'Chakra Petch', 'PingFang SC', 'Microsoft YaHei', -apple-system, 'Segoe UI', sans-serif; transition: opacity .4s ease; }

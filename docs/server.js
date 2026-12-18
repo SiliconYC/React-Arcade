@@ -33,6 +33,7 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -43,7 +44,7 @@ const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '
 const cache = new Map();
 
 function cacheControlFor(rel, ext) {
-  if (ext === '.html') return 'no-cache';
+  if (ext === '.html' || ext === '.webmanifest') return 'no-cache';
   // Vite 产物带内容哈希，可以永久缓存
   if (rel.startsWith('games/') && rel.includes('/assets/')) return 'public, max-age=31536000, immutable';
   // Banner、字体等稳定资源缓存 7 天

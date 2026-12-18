@@ -1,0 +1,25 @@
+{
+  "name": "棱镜连线 · Prism Link",
+  "short_name": "棱镜连线",
+  "description": "旋转魔方，在六个面上连接同色端点。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#131a30",
+  "theme_color": "#182038",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 | Prism Link · 棱镜连线（3D 魔方连线解谜，32 关） | `games/prism-link/` | `docs/games/prism-link/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/prism-link/) |
 | 圆塔方块 · Cylinder Tower（3D 圆柱砖塔消除，13 关） | `games/cylinder-tower/` | `docs/games/cylinder-tower/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/cylinder-tower/) |
 
-橱窗首页为 `docs/index.html`（样式内联在页面里，根据实机画面绘制的 3D 封面位于 `docs/assets/banners/`，字体位于 `docs/assets/fonts/`），同一份 `docs/` 目录同时发布到两个站点：
+橱窗首页为 `docs/index.html`（样式内联在页面里，根据实机画面绘制的 3D 封面位于 `docs/assets/banners/`，字体位于 `docs/assets/fonts/`，图标位于 `docs/assets/icons/`），同一份 `docs/` 目录同时发布到两个站点：
 
 - GitHub Pages：<https://siliconyc.github.io/React-Arcade/>
 - WorkBuddy 页面（中国大陆网络可直连）：<https://wbapp-kilbbvjqoqqbsmilwtmqyx.apps.workbuddy.host/?sharecode=H6YEU5A6YT>
@@ -17,6 +17,10 @@
 点击橱窗卡片进入开始画面，点击「立即游玩」通过 `?autostart=1` 跳过开始画面。开始画面复用橱窗封面，进入关卡后才创建 3D 场景。
 
 两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管。
+
+三个页面（大厅、棱镜连线、圆塔方块）都可以添加到手机主屏幕：各自提供 180×180 的 `apple-touch-icon.png`（iPhone）、`favicon-32/16.png` 与 `manifest.webmanifest`（Android / 桌面浏览器）。主屏幕名称取短名：`ReactArcade`、`棱镜连线`、`圆塔方块`（`apple-mobile-web-app-title` 与 manifest 的 `short_name`），浏览器标签标题分别为 `ReactArcade · 游戏大厅`、`棱镜连线 · Prism Link`、`圆塔方块 · Cylinder Tower`。图标图形来自 [Twemoji](https://github.com/jdecked/twemoji)（游戏手柄 / 拼图 / 砖块），以 CC-BY 4.0 授权使用，背景渐变与尺寸切图由本项目生成，详见各 `icons/NOTICE.txt`。游戏图标源文件在 `games/<game-id>/static/`，由构建复制到 `docs/games/<game-id>/`。
+
+**发布规矩：每次改动网站后，都要同时更新 GitHub Pages（推送 `dev`）和 WorkBuddy 页面（以 Node 运行时执行 `node server.js` 发布 `docs/`），并确认 `docs/` 压缩包保持在 1MB 以内。**
 
 `docs/` 目录里带一个零依赖的 `server.js`：GitHub Pages 会忽略它，WorkBuddy 页面则以 Node 运行时执行 `node server.js`，启动时把 JS / HTML 预压缩为 brotli / gzip，并下发 ETag 与 `Cache-Control`（哈希资源 `immutable`）。这是因为 WorkBuddy 网关不压缩 `text/javascript`，900KB 的 3D 引擎脚本原样传输要一两分钟；配合 brotli 与 `three` / `react` 分包后，单个游戏首次加载约 235–270KB、可并行下载。另外两个游戏都把构建产出的 CSS 内联进 `index.html`（少一个渲染阻塞请求），橱窗的访问统计脚本改为在 `load` 后动态注入，避免 jsDelivr 在大陆不可达时拖住页面加载。本地预览直接 `node docs/server.js`（默认 3000 端口）。
 
