@@ -9,7 +9,7 @@
 | Prism Link · 棱镜连线（3D 魔方连线解谜，32 关） | `games/prism-link/` | `docs/games/prism-link/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/prism-link/) |
 | 圆塔方块 · Cylinder Tower（3D 圆柱砖塔消除，13 关） | `games/cylinder-tower/` | `docs/games/cylinder-tower/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/cylinder-tower/) |
 
-橱窗首页为 `docs/index.html`（样式内联在页面里，像素风封面与背景位于 `docs/assets/banners/`，字体位于 `docs/assets/fonts/`），同一份 `docs/` 目录同时发布到两个站点：
+橱窗首页为 `docs/index.html`（样式内联在页面里，根据实机画面绘制的 3D 封面位于 `docs/assets/banners/`，字体位于 `docs/assets/fonts/`），同一份 `docs/` 目录同时发布到两个站点：
 
 - GitHub Pages：<https://siliconyc.github.io/React-Arcade/>
 - WorkBuddy 页面（中国大陆网络可直连）：<https://wbapp-kilbbvjqoqqbsmilwtmqyx.apps.workbuddy.host/?sharecode=H6YEU5A6YT>
