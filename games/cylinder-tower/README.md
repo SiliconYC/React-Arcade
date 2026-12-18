@@ -1,0 +1,32 @@
+# 圆塔方块 · Cylinder Tower
+
+一款 3D 圆柱砖塔俄罗斯方块解谜游戏：方块绕着圆柱塔身下落，在环形砖层上消除整圈，并应对裂隙、爆破等特殊砖块，一路攻克主题各异的塔层。
+
+- 战役共 13 关（`src/game/levels.ts`），分为陶土暖金、青瓷釉玉、砂岩白石、玄武熔金四套视觉主题，并逐步引入特殊砖块与教学引导。
+- 数据驱动关卡：关卡以 JSON Schema 校验（`src/game/levelSchema.ts`），游戏内可导入 / 导出自定义关卡配置。
+- 支持旋转、横移、硬降、暂存（Hold）、下一块预览、撤销式进度存档与程序化音效。
+- 纯前端静态站点，运行时不发起任何外部网络请求，字体随产物自托管。
+
+## 操作
+
+| 平台 | 操作 |
+| --- | --- |
+| 键盘 | 方向键 / A D 横移，↑ / W / X 顺时针旋转，Z 逆时针旋转，↓ / S 软降，空格 硬降，C / Shift 暂存，P / Esc 暂停，R 重开，M 静音 |
+| 触屏 | 左右滑动横移，下滑软降，快速下滑硬降，点按旋转 |
+
+## 开发与构建
+
+在仓库根目录执行（依赖与锁文件由根目录统一管理）：
+
+```bash
+pnpm install
+pnpm --filter ./games/cylinder-tower dev     # 本地开发，http://localhost:3000
+pnpm --filter ./games/cylinder-tower build   # 产物直接输出到 docs/games/cylinder-tower/
+pnpm --filter ./games/cylinder-tower lint    # 类型检查
+pnpm --filter ./games/cylinder-tower test    # 引擎与关卡可解性测试
+```
+
+## 第三方素材
+
+- 字体 Chakra Petch、JetBrains Mono：SIL Open Font License 1.1，授权文本见 `src/assets/fonts/OFL-*.txt`。
+- 其余模型、纹理与音效均由代码（Three.js 程序化几何 / 纹理与 Web Audio）实时生成，无外部素材。

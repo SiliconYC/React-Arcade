@@ -1,0 +1,22 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import path from 'node:path';
+import { fileURLToPath} from 'node:url';
+import { defineConfig } from 'vite';
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
+
+// 静态产物直接输出到仓库的 docs/games/<game-id>/，GitHub Pages 与 WorkBuddy 页面共用同一份构建。
+export default defineConfig({
+  // 相对路径，保证从 /React-Arcade/games/<game-id>/ 这类子路径访问时资源仍可解析。
+  base: './',
+  plugins: [react(), tailwindcss()],
+  build: {
+    outDir: path.resolve(rootDir, '../../docs/games/cylinder-tower'),
+    emptyOutDir: true,
+  },
+  server: {
+    port: 3000,
+    host: '0.0.0.0',
+  },
+});

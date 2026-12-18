@@ -1,0 +1,32 @@
+# Prism Link · 棱镜连线
+
+一款触感十足的 3D 魔方连线解谜游戏：在可自由旋转的六面魔方上，从一个端点拖拽出发，跨过棱边把同色图标两两无交叉连通。
+
+- 4 套魔方规格（六面 3×3、棱角 4×4、子午 4×4、大师 5×5），共 32 关，关卡数据位于 `src/game/courses.json`。
+- 支持拖拽连线、旋转视角、撤销、提示、回正、步数与用时统计、本地进度存档与音效。
+- 中 / 英双语界面（`src/game/i18n.ts`）。
+- 纯前端静态站点，运行时不发起任何外部网络请求，字体随产物自托管。
+
+## 操作
+
+| 操作 | 说明 |
+| --- | --- |
+| 拖拽端点 | 沿相邻格子画线，同色图标连通后锁定 |
+| 拖拽空白处 / 滚轮 | 旋转、缩放魔方 |
+| 双击端点 | 清除该条连线 |
+
+## 开发与构建
+
+在仓库根目录执行（依赖与锁文件由根目录统一管理）：
+
+```bash
+pnpm install
+pnpm --filter ./games/prism-link dev     # 本地开发，http://localhost:3000
+pnpm --filter ./games/prism-link build   # 产物直接输出到 docs/games/prism-link/
+pnpm --filter ./games/prism-link lint    # 类型检查
+```
+
+## 第三方素材
+
+- 字体 Plus Jakarta Sans、JetBrains Mono：SIL Open Font License 1.1，授权文本见 `src/assets/fonts/OFL-*.txt`。
+- 其余图形与音效均由代码（Three.js 程序化纹理 / Web Audio）实时生成，无外部素材。

@@ -2,6 +2,15 @@
 
 一个 React 小游戏合集。每个游戏独立开发，共用一个 pnpm 工作区和一个 [GitHub Pages 橱窗](https://siliconyc.github.io/React-Arcade/)。初始化不包含示例游戏。
 
+## 当前游戏
+
+| 游戏 | 源码目录 | 静态产物 | 在线试玩 |
+| --- | --- | --- | --- |
+| Prism Link · 棱镜连线（3D 魔方连线解谜，32 关） | `games/prism-link/` | `docs/games/prism-link/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/prism-link/) |
+| 圆塔方块 · Cylinder Tower（3D 圆柱砖塔消除，13 关） | `games/cylinder-tower/` | `docs/games/cylinder-tower/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/cylinder-tower/) |
+
+橱窗首页为 `docs/index.html`（样式与 Banner 实机截图位于 `docs/assets/`），同时发布到 GitHub Pages 与 WorkBuddy 页面。两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管，中国大陆网络可直接加载。
+
 ## 新增游戏
 
 1. 在 `games/<game-id>/` 新建子目录，放该游戏的源码、素材和 `package.json`。只声明本游戏使用的依赖（如 `react`、`react-dom`）。在仓库根目录运行 `pnpm install`，共用根目录的 `pnpm-lock.yaml`，不为每个游戏另建锁文件。当前初始化以 Node.js 24 与 pnpm 11 验证。

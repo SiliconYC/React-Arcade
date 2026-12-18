@@ -3,20 +3,263 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>React-Arcade</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { max-width: 42rem; margin: 12vh auto; padding: 0 1.25rem; font: 1rem/1.65 system-ui, sans-serif; }
-    h1 { line-height: 1.1; }
-  </style>
+  <title>React-Arcade · 独立 React 小游戏橱窗</title>
+  <meta name="description" content="React-Arcade 是一个独立 React 小游戏橱窗：Prism Link（3D 魔方连线）与圆塔方块 Cylinder Tower（3D 圆柱砖塔消除），打开浏览器即可游玩，无需安装与登录。">
+  <meta property="og:title" content="React-Arcade · 独立 React 小游戏橱窗">
+  <meta property="og:description" content="Prism Link（3D 魔方连线）与圆塔方块 Cylinder Tower（3D 圆柱砖塔消除），打开浏览器即可游玩。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070b18">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23111a36'/%3E%3Cpath d='M20 7 32.5 14.2v14.4L20 35.8 7.5 28.6V14.2z' fill='none' stroke='%23f2cb4c' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M20 7v28.8M7.5 14.2l25 14.4M32.5 14.2 7.5 28.6' stroke='%235bb8ff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/showcase.css">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#games">跳到游戏列表</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="React-Arcade 首页">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f7d768" />
+              <stop offset="1" stop-color="#f08a3c" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="#111a36" />
+          <rect x="0.5" y="0.5" width="39" height="39" rx="10.5" fill="none" stroke="rgba(148,163,255,0.3)" />
+          <path d="M20 7 32.5 14.2v14.4L20 35.8 7.5 28.6V14.2z" fill="none" stroke="url(#brand-grad)" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M20 7v28.8M7.5 14.2l25 14.4M32.5 14.2 7.5 28.6" stroke="#5bb8ff" stroke-width="1.8" opacity="0.85" />
+        </svg>
+        <span>React-Arcade</span>
+        <small>ARCADE</small>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#games">游戏</a>
+        <a href="#mobile">手机游玩</a>
+        <a class="nav-cta" href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>React-Arcade</h1>
-    <p>独立 React 小游戏橱窗。</p>
-    <p>暂未上架游戏。</p>
-    <ul id="games" aria-label="游戏列表"></ul>
-    <p><a href="https://github.com/SiliconYC/React-Arcade">查看源代码</a></p>
+    <!-- Hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>独立 React 小游戏橱窗 · 2 款已上架</p>
+        <h1 id="hero-title">打开浏览器，<span class="grad">马上就能玩</span>的小游戏合集</h1>
+        <p class="lede">React-Arcade 里的每款游戏都独立开发、共用同一个 pnpm 工作区，并构建成可独立打开的静态站点。无需安装、无需登录，电脑和手机都能直接开玩。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#games">
+            浏览游戏
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.2.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
+            查看源代码
+          </a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>已上架游戏</dt><dd>2<small>款</small></dd></div>
+          <div><dt>关卡总数</dt><dd>45<small>关</small></dd></div>
+          <div><dt>安装步骤</dt><dd>0<small>步</small></dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <span class="stage-glow"></span>
+        <span class="stage-ring"></span>
+        <figure class="stage-card stage-card--a">
+          <img src="./assets/banners/prism-link-cover.jpg" width="1280" height="800" alt="">
+          <figcaption>Prism Link</figcaption>
+        </figure>
+        <figure class="stage-card stage-card--b">
+          <img src="./assets/banners/cylinder-tower-cover.jpg" width="1280" height="800" alt="">
+          <figcaption>圆塔方块 · Cylinder Tower</figcaption>
+        </figure>
+        <span class="stage-chip stage-chip--a"><i></i>3D 魔方连线</span>
+        <span class="stage-chip stage-chip--b"><i></i>圆柱砖塔消除</span>
+      </div>
+    </section>
+
+    <!-- 特性 -->
+    <section class="features wrap" aria-label="站点特性">
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+        </span>
+        <div>
+          <h3>打开即玩</h3>
+          <p>纯静态站点，不用装客户端、不用注册账号，点开链接直接进入游戏。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M4 8a12 12 0 0 1 16 0M7.5 11.5a7 7 0 0 1 9 0M10 15a2.5 2.5 0 0 1 4 0" /></svg>
+        </span>
+        <div>
+          <h3>零外部请求</h3>
+          <p>游戏脚本、字体、素材全部随站点托管，运行时不访问任何第三方域名。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>
+        </span>
+        <div>
+          <h3>本地存档</h3>
+          <p>通关进度与最佳成绩保存在浏览器本地，下次打开接着玩。</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+        </span>
+        <div>
+          <h3>手机触屏适配</h3>
+          <p>竖屏布局与拖拽、滑动、点按手势完整支持，键盘同样可玩。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 游戏列表 -->
+    <section class="games wrap" aria-labelledby="games-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Games / 游戏列表</p>
+          <h2 id="games-title">挑一款，马上开玩</h2>
+        </div>
+        <p>两款游戏均为纯前端 3D 解谜，全部关卡可离线游玩；代码以 MIT 协议开源。</p>
+      </div>
+
+      <ul id="games" class="game-grid" aria-label="游戏列表">
+        <li class="game-card game-card--prism">
+          <a class="game-link" href="./games/prism-link/">
+            <div class="game-cover">
+              <img class="cover-main" src="./assets/banners/prism-link-cover.jpg" width="1280" height="800" alt="Prism Link 实机画面：深蓝背景中的白色 3D 魔方，表面分布着彩色圆形端点与叉号障碍">
+              <img class="cover-alt" src="./assets/banners/prism-link-title.jpg" width="1280" height="800" alt="" aria-hidden="true">
+              <span class="game-badge">3D 解谜</span>
+              <span class="game-index">01</span>
+              <span class="game-play">立即游玩
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>Prism Link <span>棱镜连线</span></h3>
+                <span class="game-meta">32 关 · 中 / 英</span>
+              </div>
+              <p>自由旋转六面立体魔方，从一个端点拖拽出发，跨过 90° 棱边，把所有同色图标无交叉地两两连通。</p>
+              <ul class="game-tags" aria-label="游戏标签">
+                <li>路径连线</li>
+                <li>六面魔方</li>
+                <li>4 种规格</li>
+                <li>鼠标 / 触屏</li>
+              </ul>
+            </div>
+          </a>
+        </li>
+
+        <li class="game-card game-card--tower">
+          <a class="game-link" href="./games/cylinder-tower/">
+            <div class="game-cover">
+              <img class="cover-main" src="./assets/banners/cylinder-tower-cover.jpg" width="1280" height="800" alt="圆塔方块实机画面：蓝天背景下由暖金色砖块砌成的 3D 圆柱塔，顶部有方块正在下落">
+              <img class="cover-alt" src="./assets/banners/cylinder-tower-title.jpg" width="1280" height="800" alt="" aria-hidden="true">
+              <span class="game-badge">3D 消除</span>
+              <span class="game-index">02</span>
+              <span class="game-play">立即游玩
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>圆塔方块 <span>Cylinder Tower</span></h3>
+                <span class="game-meta">13 关 · 自定义关卡</span>
+              </div>
+              <p>方块绕着圆柱塔身下落：旋转塔身把砖块嵌进刻槽，填满整圈即可引爆碎裂，还能导入自己写的关卡 JSON。</p>
+              <ul class="game-tags" aria-label="游戏标签">
+                <li>圆柱俄罗斯方块</li>
+                <li>数据驱动关卡</li>
+                <li>特殊砖块</li>
+                <li>键盘 / 触屏</li>
+              </ul>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 手机也能玩 -->
+    <section id="mobile" class="mobile wrap" aria-labelledby="mobile-title">
+      <div>
+        <p class="section-kicker">On the go / 手机游玩</p>
+        <h2 id="mobile-title">手机上也能玩</h2>
+        <p class="lede">两个游戏都按竖屏重新排过版：操作按钮移到拇指够得着的位置，3D 画面自动适配屏幕比例，打开网页就能上手。</p>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            <span>Prism Link：拖拽端点连线，拖拽空白处旋转魔方，双击端点清除连线</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            <span>圆塔方块：左右滑动转塔，下滑加速、快速下滑瞬降，点按旋转方块</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            <span>存档只保存在本机浏览器里，不上传服务器，也不需要登录</span>
+          </li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <figure class="phone phone--a">
+          <img src="./assets/banners/prism-link-mobile.jpg" width="390" height="844" loading="lazy" alt="">
+          <figcaption>Prism Link</figcaption>
+        </figure>
+        <figure class="phone phone--b">
+          <img src="./assets/banners/cylinder-tower-mobile.jpg" width="390" height="844" loading="lazy" alt="">
+          <figcaption>圆塔方块</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="React-Arcade 首页">
+          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect width="40" height="40" rx="11" fill="#111a36" />
+            <path d="M20 7 32.5 14.2v14.4L20 35.8 7.5 28.6V14.2z" fill="none" stroke="#f2cb4c" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M20 7v28.8M7.5 14.2l25 14.4M32.5 14.2 7.5 28.6" stroke="#5bb8ff" stroke-width="1.8" opacity="0.85" />
+          </svg>
+          <span>React-Arcade</span>
+        </a>
+        <p>独立 React 小游戏橱窗。每个游戏都是可独立打开的静态站点，共用同一个 pnpm 工作区。</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>游戏</h3>
+          <ul>
+            <li><a href="./games/prism-link/">Prism Link · 棱镜连线</a></li>
+            <li><a href="./games/cylinder-tower/">圆塔方块 · Cylinder Tower</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>项目</h3>
+          <ul>
+            <li><a href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">查看源代码</a></li>
+            <li><a href="https://github.com/SiliconYC/React-Arcade/blob/dev/README.md" target="_blank" rel="noopener noreferrer">新增游戏指南</a></li>
+            <li><a href="https://github.com/SiliconYC/React-Arcade/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note">仓库代码以 MIT 协议开源；Plus Jakarta Sans、JetBrains Mono、Chakra Petch 字体以 SIL Open Font License 1.1 授权。页面内游戏画面均为实机截图，站点同时发布于 GitHub Pages 与 WorkBuddy 页面。</p>
+    </div>
+  </footer>
 </body>
 </html>
