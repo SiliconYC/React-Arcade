@@ -14,6 +14,17 @@ export default defineConfig({
   build: {
     outDir: path.resolve(rootDir, '../../docs/games/cylinder-tower'),
     emptyOutDir: true,
+    // 把 three / react 拆成独立 chunk：浏览器可并行下载，且引擎与框架可被长期缓存。
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'three', test: /node_modules[\\/]three[\\/]/ },
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+          ],
+        },
+      },
+    },
   },
   server: {
     port: 3000,

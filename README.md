@@ -14,7 +14,9 @@
 - GitHub Pages：<https://siliconyc.github.io/React-Arcade/>
 - WorkBuddy 页面（中国大陆网络可直连）：<https://wbapp-kilbbvjqoqqbsmilwtmqyx.apps.workbuddy.host/?sharecode=H6YEU5A6YT>
 
-两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管；构建产物约 0.85 MB（gzip 后），以控制在部署上传体积内。
+两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管。
+
+`docs/` 目录里带一个零依赖的 `server.js`：GitHub Pages 会忽略它，WorkBuddy 页面则以 Node 运行时执行 `node server.js`，启动时把 JS / CSS / HTML 预压缩为 brotli / gzip，并下发 ETag 与 `Cache-Control`（哈希资源 `immutable`）。这是因为 WorkBuddy 网关不压缩 `text/javascript`，900KB 的 3D 引擎脚本原样传输要一两分钟。本地预览直接 `node docs/server.js`（默认 3000 端口）。
 
 ## 新增游戏
 

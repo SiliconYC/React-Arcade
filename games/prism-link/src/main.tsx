@@ -4,3 +4,22 @@ import './fonts.css';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(<App />);
+
+// 3D 场景挂载（出现 canvas）后淡出 HTML 里的启动占位层
+const boot = document.getElementById('boot');
+if (boot) {
+  const started = performance.now();
+  const dismiss = () => {
+    boot.classList.add('is-hidden');
+    window.setTimeout(() => boot.remove(), 420);
+  };
+  const tick = () => {
+    const ready = document.querySelector('#root canvas') !== null;
+    if (ready || performance.now() - started > 10000) {
+      dismiss();
+    } else {
+      requestAnimationFrame(tick);
+    }
+  };
+  requestAnimationFrame(tick);
+}

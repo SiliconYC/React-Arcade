@@ -1,0 +1,10 @@
+{
+  "name": "react-arcade-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static showcase and games for React-Arcade, served by a zero-dependency Node server with pre-compressed brotli/gzip responses and cache headers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

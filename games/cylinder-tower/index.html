@@ -11,8 +11,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#175bb2" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23175bb2'/%3E%3Cellipse cx='32' cy='44' rx='17' ry='6' fill='none' stroke='%23f0a650' stroke-width='4'/%3E%3Cpath d='M15 44V24c0-3.3 7.6-6 17-6s17 2.7 17 6v20' fill='none' stroke='%23f0a650' stroke-width='4'/%3E%3Cellipse cx='32' cy='24' rx='17' ry='6' fill='%23e8963c' stroke='%23ffd994' stroke-width='3'/%3E%3C/svg%3E" />
+    <style>
+      /* 首屏启动占位：HTML 到达即显示，3D 引擎脚本下载完成并挂载后淡出 */
+      #boot { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: radial-gradient(circle at 50% 38%, #2f86e6 0%, #175bb2 55%, #0e4189 100%); color: #ffffff; font-family: 'Chakra Petch', 'PingFang SC', 'Microsoft YaHei', -apple-system, 'Segoe UI', sans-serif; transition: opacity .4s ease; }
+      #boot.is-hidden { opacity: 0; pointer-events: none; }
+      #boot .boot-mark { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #ffd28a, #e8963c); box-shadow: 0 0 0 7px rgba(255, 210, 138, .16), 0 20px 44px -14px rgba(9, 24, 52, .7); animation: boot-bob 1.5s ease-in-out infinite; }
+      #boot .boot-title { margin: 8px 0 0; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+      #boot .boot-sub { margin: 0; font-size: 13px; color: rgba(255, 255, 255, .78); }
+      @keyframes boot-bob { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-9px) rotate(5deg); } }
+      @media (prefers-reduced-motion: reduce) { #boot .boot-mark { animation: none; } }
+    </style>
   </head>
   <body class="overflow-hidden select-none bg-[#175bb2] text-white antialiased">
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-mark" aria-hidden="true"></div>
+      <p class="boot-title">圆塔方块</p>
+      <p class="boot-sub">正在加载 3D 圆塔…</p>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
