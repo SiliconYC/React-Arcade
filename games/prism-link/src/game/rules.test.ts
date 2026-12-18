@@ -7,7 +7,8 @@ import { COURSES, getCourseById, loadAndValidateCourses } from './levels';
 import { canStep, extendStroke, isPairLinked, lane } from './rules';
 import { suggest, type Hint } from './hints';
 import { loadProgress, recordCourseSolve } from './storage';
-import { buildSeamlessPathData } from './tubeGeometry';
+import { dragThreshold, pickAnchor } from './touch';
+import { pipeSections, buildSeamlessPathData } from './tubeGeometry';
 import type { CourseDataEntry, GameSnapshot, TileId } from './types';
 
 test('32 levels replay in either direction, including paused strokes and crossing order', () => {
@@ -146,4 +147,40 @@ test('relay fragment joins two endpoints, rejects bypasses and branching', () =>
   board.blue = step(1,2)!.parts;
   assert.equal(step(4,2), null);
   assert.ok(isPairLinked(p, step(4,3)!.parts[0]));
+});
+
+test('touch tolerance prefers direct hits, ignores ambiguity and protects completed lines', () => {
+  const c = getCourseById(9);
+  const [p, other] = c.pairs;
+  const blank = p.solution[1];
+  assert.equal(pickAnchor(c, {}, p.start, () => other.start), p.start);
+  assert.equal(pickAnchor(c, {}, blank, () => p.start), p.start);
+  assert.equal(pickAnchor(c, {}, null, dx => dx < 0 ? other.start : p.start), null);
+  assert.equal(pickAnchor(c, {}, c.blocked[0], () => p.start), null);
+  assert.equal(pickAnchor(c, {}, null, () => p.relay!), p.relay);
+  assert.equal(pickAnchor(c, {blue: [p.solution]}, blank, () => p.start), null);
+  assert.equal(pickAnchor(c, {blue: [p.solution.slice(0, 2)]}, null, () => blank), blank);
+  assert.ok(dragThreshold(false, true, true) > dragThreshold(false, false, true));
+  assert.ok(dragThreshold(true, true, true, true) > dragThreshold(true, true, true));
+});
+
+test('relay sockets terminate both pipe sections, including reverse and partial lines', () => {
+  for (const c of COURSES) {
+    const topo = getCubeTopology(c.gridSize);
+    for (const p of c.pairs) {
+      if (!p.relay) continue;
+      for (const path of [p.solution, [...p.solution].reverse()]) {
+        const sections = pipeSections(path, p.relay);
+        assert.equal(sections.length, 2);
+        assert.equal(sections[0].at(-1), p.relay);
+        assert.equal(sections[1][0], p.relay);
+        for (const section of sections) {
+          assert.deepEqual(pipeSections(section, p.relay), [section]);
+          const pipe = buildSeamlessPathData(section, topo.tiles, c.gridSize, true, true, c.tracks)!;
+          assert.equal(pipe.junctions.length, 2);
+          assert.ok(pipe.points.every(point => Number.isFinite(point.length())));
+        }
+      }
+    }
+  }
 });

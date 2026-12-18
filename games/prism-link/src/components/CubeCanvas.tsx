@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { dragThreshold, pickAnchor } from '../game/touch';
 import { isPairLinked } from '../game/rules';
 import type { Hint } from '../game/hints';
 import { makeRelay, makeTrack } from '../game/specialTiles';
@@ -13,6 +14,7 @@ import {
 } from '../game/textures';
 import {
   buildSeamlessPathData,
+  pipeSections,
   createBeveledPuckGeometry,
   createJunctionFilletGeometry,
   createParallelTransportTube,
@@ -40,7 +42,7 @@ export interface CubeCanvasProps {
   centerSignal: number;
   onTilePointerDown: (tileId: TileId) => boolean;
   onTilePointerMove: (tileId: TileId) => void;
-  onStrokeEnd: () => void;
+  onStrokeEnd: (tap: boolean) => void;
 }
 
 // Reusable scratch math objects (zero GC in render loop)
@@ -436,10 +438,15 @@ export function CubeCanvas({
         const track = nextCourse.tracks[tile.id];
         const relay = nextCourse.pairs.find(p => p.relay === tile.id);
         const detail = track ? makeTrack(track, step, rail, groove, ivoryTileMat) :
-          relay ? makeRelay(step, pairTubeMaterials[relay.color], pairCapMaterials[relay.color]) : null;
+          relay ? makeRelay(step, pairTubeMaterials[relay.color], pairCapMaterials[relay.color], collarMat) : null;
         if (detail) {
           detail.traverse(child => {
-            if (child instanceof THREE.Mesh) boardDisposables.push(child.geometry);
+            if (!(child instanceof THREE.Mesh)) return;
+            boardDisposables.push(child.geometry);
+            if (relay || track === 'bridge') {
+              child.userData.tileId = tile.id;
+              hitMeshes.push(child);
+            }
           });
           detail.applyMatrix4(mat4);
           boardGroup.add(detail);
@@ -547,11 +554,13 @@ export function CubeCanvas({
             }
           }
 
-          if (path.length >= 2) {
-            const startIsPuck = path[0] === pair.start || path[0] === pair.end;
-            const endIsPuck = path.at(-1) === pair.start || path.at(-1) === pair.end;
+          const socket = (id: TileId) => id === pair.start || id === pair.end || id === pair.relay;
+          for (const section of pipeSections(path, pair.relay)) {
+            if (section.length < 2) continue;
+            const startIsPuck = socket(section[0]);
+            const endIsPuck = socket(section.at(-1)!);
             const built = buildSeamlessPathData(
-              path,
+              section,
               topo.tiles,
               currentCourse.gridSize,
               startIsPuck,
@@ -593,6 +602,9 @@ export function CubeCanvas({
     const drag = new THREE.Vector2();
     const rotationAxis = new THREE.Vector3();
     const activePointers = new Set<number>();
+    let threshold = 0;
+    let allowTap = false;
+    let pinching = false;
     let isDrawingStroke = false;
     let activeDrawPointerId: number | null = null;
     let lastHitTile: TileId | null = null;
@@ -608,78 +620,62 @@ export function CubeCanvas({
       return (hits[0].object.userData.tileId as TileId) ?? null;
     };
 
-    const endActiveStroke = (pointerId?: number) => {
+    const endActiveStroke = (tap: boolean) => {
       if (!isDrawingStroke) return;
       isDrawingStroke = false;
-      const captureId = pointerId ?? activeDrawPointerId;
       activeDrawPointerId = null;
       lastHitTile = null;
-      controls.enabled = true;
-      if (captureId !== null && captureId !== undefined) {
-        try {
-          if (renderer.domElement.hasPointerCapture(captureId)) {
-            renderer.domElement.releasePointerCapture(captureId);
-          }
-        } catch {
-          // Ignore
-        }
-      }
-      callbacksRef.current.onStrokeEnd();
+      callbacksRef.current.onStrokeEnd(tap);
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      // Cancel any smooth recenter animation on manual input
       recenterActive = false;
       activePointers.add(e.pointerId);
-      drag.set(e.clientX, e.clientY);
       renderer.domElement.setPointerCapture(e.pointerId);
-
-      // Pinching ends the stroke before zooming.
-      if (activePointers.size > 1) {
-        endActiveStroke();
-        controls.enabled = true;
+      // OrbitControls always receives both fingers for zoom. Wait for all
+      // fingers to lift before arming another stroke or rotation.
+      if (activePointers.size > 1 || pinching) {
+        pinching = true;
+        endActiveStroke(false);
         return;
       }
 
-      if (stateRef.current.tool !== 'draw' || e.button !== 0) {
-        controls.enabled = true;
-        return;
-      }
-
-      const tileId = raycastTile(e.clientX, e.clientY);
-      if (!tileId) {
-        // Dragging on empty navy backdrop smoothly orbits even in Draw mode
-        controls.enabled = true;
-        return;
-      }
-
-      const started = callbacksRef.current.onTilePointerDown(tileId);
-      if (started) {
+      drag.set(e.clientX, e.clientY);
+      const { tool, course, paths } = stateRef.current;
+      const touch = e.pointerType !== 'mouse';
+      const direct = tool === 'draw' && e.button === 0 ? raycastTile(e.clientX, e.clientY) : null;
+      let overBoard = !!direct;
+      const anchor = touch && tool === 'draw' && e.button === 0
+        ? pickAnchor(course, paths, direct, (x, y) => {
+          const nearby = raycastTile(e.clientX + x, e.clientY + y);
+          overBoard ||= !!nearby;
+          return nearby;
+        })
+        : direct;
+      if (anchor && callbacksRef.current.onTilePointerDown(anchor)) {
         isDrawingStroke = true;
         activeDrawPointerId = e.pointerId;
-        lastHitTile = tileId;
-        controls.enabled = false;
-        try {
-          renderer.domElement.setPointerCapture(e.pointerId);
-        } catch {
-          // Ignore capture failures
-        }
-      } else {
-        // Dragging on empty tiles, blockers, or locked completed lines smoothly orbits the cube
-        controls.enabled = true;
+        lastHitTile = anchor;
       }
+      allowTap = anchor === direct;
+      threshold = dragThreshold(isDrawingStroke, overBoard, touch, anchor !== direct);
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (pinching || !activePointers.has(e.pointerId)) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance <= threshold) return;
+      // Once committed, a stroke never switches to rotation even over a gap.
+      // Subtract the dead zone from the first rotation to avoid a visible jump.
+      const travel = distance - threshold;
+      threshold = 0;
+      allowTap = false;
+      drag.set(e.clientX, e.clientY);
       if (!isDrawingStroke) {
-        if (activePointers.size !== 1 || !activePointers.has(e.pointerId)) return;
-        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        drag.set(e.clientX, e.clientY);
-        const distance = Math.hypot(dx, dy);
-        if (!distance) return;
         rotationAxis.set(dy, dx, 0).normalize().applyQuaternion(camera.quaternion);
         const span = Math.min(container.clientWidth, container.clientHeight);
-        cubeRoot.rotateOnWorldAxis(rotationAxis, distance * Math.PI / Math.max(1, span * 0.86));
+        cubeRoot.rotateOnWorldAxis(rotationAxis, travel * Math.PI / Math.max(1, span * 0.86));
         cubeRoot.quaternion.normalize();
         return;
       }
@@ -692,10 +688,10 @@ export function CubeCanvas({
     };
 
     const finishStroke = (e: PointerEvent) => {
-      activePointers.delete(e.pointerId);
-      if (activePointers.size) activePointers.clear();
+      if (!activePointers.delete(e.pointerId)) return;
+      if (!activePointers.size) pinching = false;
       if (isDrawingStroke && e.pointerId === activeDrawPointerId) {
-        endActiveStroke(e.pointerId);
+        endActiveStroke(allowTap && e.type === 'pointerup');
       }
     };
 
@@ -721,24 +717,26 @@ export function CubeCanvas({
       const { tiles } = getCubeTopology(board.gridSize);
       const { step } = getSurfaceMetrics(board.gridSize);
       const pair = board.pairs.find(p => p.color === hint.color)!;
-      const isEnd = (id: TileId) => id === pair.start || id === pair.end;
-      const built = buildSeamlessPathData(hint.tiles, tiles, board.gridSize,
-        isEnd(hint.tiles[0]), isEnd(hint.tiles.at(-1)!), board.tracks);
-      if (!built) return;
-      const curve = new THREE.CurvePath<THREE.Vector3>();
-      for (let i = 1; i < built.points.length; i++) {
-        curve.add(new THREE.LineCurve3(built.points[i - 1], built.points[i]));
-      }
+      const socket = (id: TileId) => id === pair.start || id === pair.end || id === pair.relay;
       previewMat.color.set(PAIR_COLORS[hint.color].hex);
       const dot = new THREE.SphereGeometry(step * 0.076, 12, 8);
       previewGeos.push(dot);
-      const points = curve.getSpacedPoints(Math.ceil(curve.getLength() / (step * 0.23)));
-      points.forEach((pt, i) => {
-        const bead = new THREE.Mesh(dot, previewMat);
-        bead.position.copy(pt);
-        bead.scale.setScalar(0.73 + i / points.length * 0.55);
-        preview.add(bead);
-      });
+      for (const section of pipeSections(hint.tiles, pair.relay)) {
+        const built = buildSeamlessPathData(section, tiles, board.gridSize,
+          socket(section[0]), socket(section.at(-1)!), board.tracks);
+        if (!built) continue;
+        const curve = new THREE.CurvePath<THREE.Vector3>();
+        for (let i = 1; i < built.points.length; i++) {
+          curve.add(new THREE.LineCurve3(built.points[i - 1], built.points[i]));
+        }
+        const points = curve.getSpacedPoints(Math.ceil(curve.getLength() / (step * 0.23)));
+        points.forEach((pt, i) => {
+          const bead = new THREE.Mesh(dot, previewMat);
+          bead.position.copy(pt);
+          bead.scale.setScalar(0.73 + i / points.length * 0.55);
+          preview.add(bead);
+        });
+      }
       // Reveal hidden segments without disturbing an already useful view.
       const normals = hint.tiles.map(t => new THREE.Vector3().copy(tiles.get(t)!.normal).applyQuaternion(cubeRoot.quaternion));
       if (normals.some(n => n.dot(camera.position) < 2)) {

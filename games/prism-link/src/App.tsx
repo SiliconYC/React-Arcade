@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CubeCanvas } from './components/CubeCanvas';
 import { GameHud } from './components/GameHud';
 import { StartScreen, StatusPanel, LevelPicker, formatDuration } from '@arcade/game-ui';
+import { strokeSource } from './game/touch';
 import { moveTip } from './game/strokes';
 import { isPairLinked } from './game/rules';
 import { suggest, type Hint } from './game/hints';
@@ -163,13 +164,7 @@ export default function App() {
 
       const currentPaths = pathsRef.current;
 
-      const pair = course.pairs.find(p => {
-        if (p.start === tileId || p.end === tileId) return true;
-        const parts = currentPaths[p.color] ?? [];
-        if (isPairLinked(p, parts[0])) return false;
-        return p.relay === tileId || parts.some(l => course.tracks[tileId] === 'bridge'
-          ? l.at(-1) === tileId || l[0] === tileId : l.includes(tileId));
-      });
+      const pair = strokeSource(course, currentPaths, tileId);
       if (!pair) return false;
       const color = pair.color;
       strokeSnapshotRef.current = { paths: currentPaths, moves: movesRef.current };
@@ -231,11 +226,12 @@ export default function App() {
     [commitStrokeUndoIfNeeded, completeCourse, course, topology],
   );
 
-  const handleStrokeEnd = useCallback(() => {
+  const handleStrokeEnd = useCallback((tap: boolean) => {
     const anchor = pendingAnchorRef.current;
     const color = activeColorRef.current;
 
-    if (anchor && !anchor.hasMutated) {
+    if (!tap) lastEndpointTapRef.current = null;
+    if (tap && anchor && !anchor.hasMutated) {
       // User tapped without dragging into a valid neighbor: NEVER delete on single click.
       // Support intentional double-tap on an endpoint puck to clear that color's path cleanly.
       if (anchor.kind === 'endpoint' && anchor.hadExistingPath) {

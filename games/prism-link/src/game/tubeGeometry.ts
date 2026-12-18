@@ -119,6 +119,15 @@ export interface JunctionSpec {
   direction: THREE.Vector3;
 }
 
+// Keep the logical line intact. At a crystal the two rendered pipes
+// terminate in separate sockets, even when the route changes faces.
+export function pipeSections(path: TileId[], relay?: TileId): TileId[][] {
+  const index = relay ? path.indexOf(relay) : -1;
+  return index > 0 && index < path.length - 1
+    ? [path.slice(0, index + 1), path.slice(index)]
+    : [path];
+}
+
 export interface BuiltPathData {
   points: THREE.Vector3[];
   junctions: JunctionSpec[];

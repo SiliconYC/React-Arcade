@@ -50,11 +50,15 @@ export function makeTrack(track: Track, step: number, metal: THREE.Material, ins
     const straight = track === 'RL' || track === 'DU';
     const x = track.includes('R') ? 1 : -1;
     const y = track.includes('U') ? 1 : -1;
-    const curve = (offset: number, z: number) => samples.map(t => {
-      if (straight) return track === 'RL' ? v(t * 0.88 - 0.44, offset, z) : v(offset, t * 0.88 - 0.44, z);
-      const r = 0.44 + offset;
-      return v(x * (0.44 - r * Math.sin(t * Math.PI / 2)), y * (0.44 - r * Math.cos(t * Math.PI / 2)), z);
-    });
+    // Straight shoulders meet the same 0.34-tile bend used by the pipe.
+    const curve = (offset: number, z: number) => {
+      if (straight) return samples.map(t => track === 'RL'
+        ? v(t * 0.88 - 0.44, offset, z) : v(offset, t * 0.88 - 0.44, z));
+      const r = 0.34 + offset;
+      const arc = samples.map(t => v(x * (0.34 - r * Math.sin(t * Math.PI / 2)),
+        y * (0.34 - r * Math.cos(t * Math.PI / 2)), z));
+      return [v(x * 0.44, -y * offset, z), ...arc, v(-x * offset, y * 0.44, z)];
+    };
     tube(curve(0, -0.087), 0.16, inset);
     for (const offset of [-0.152, 0.152]) tube(curve(offset, 0.018), 0.032, metal);
   }
@@ -62,14 +66,21 @@ export function makeTrack(track: Track, step: number, metal: THREE.Material, ins
   return group;
 }
 
-export function makeRelay(step: number, body: THREE.Material, symbol: THREE.Material) {
+// Raised diamond with a low metal seat, a colored socket wall and a
+// polished face. The face clears the tube crown (0.158 tile widths).
+export function makeRelay(step: number, body: THREE.Material, symbol: THREE.Material, seat: THREE.Material) {
   const group = new THREE.Group();
-  const cut = new THREE.CylinderGeometry(0.26, 0.39, 0.105, 4);
-  cut.rotateX(Math.PI / 2);
-  cut.translate(0, 0, 0.0525);
-  group.add(new THREE.Mesh(cut, body));
-  const face = new THREE.Mesh(new THREE.CircleGeometry(0.26, 4), symbol);
-  face.position.z = 0.106;
+  const tier = (bottom: number, top: number, z: number, height: number, mat: THREE.Material) => {
+    const geo = new THREE.CylinderGeometry(top, bottom, height, 4);
+    geo.rotateX(Math.PI / 2);
+    geo.translate(0, 0, z + height / 2);
+    group.add(new THREE.Mesh(geo, mat));
+  };
+  tier(0.429, 0.402, 0, 0.029, seat);
+  tier(0.377, 0.365, 0.028, 0.118, body);
+  tier(0.365, 0.306, 0.146, 0.055, body);
+  const face = new THREE.Mesh(new THREE.CircleGeometry(0.306, 4), symbol);
+  face.position.z = 0.202;
   group.add(face);
   group.scale.setScalar(step);
   return group;
