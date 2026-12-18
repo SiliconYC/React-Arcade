@@ -9,14 +9,14 @@
 | Prism Link · 棱镜连线（3D 魔方连线解谜，32 关） | `games/prism-link/` | `docs/games/prism-link/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/prism-link/) |
 | 圆塔方块 · Cylinder Tower（3D 圆柱砖塔消除，13 关） | `games/cylinder-tower/` | `docs/games/cylinder-tower/` | [GitHub Pages](https://siliconyc.github.io/React-Arcade/games/cylinder-tower/) |
 
-橱窗首页为 `docs/index.html`（样式与 Banner 实机截图位于 `docs/assets/`），同一份 `docs/` 目录同时发布到两个站点：
+橱窗首页为 `docs/index.html`（样式内联在页面里，Banner 实机截图位于 `docs/assets/banners/`，字体位于 `docs/assets/fonts/`），同一份 `docs/` 目录同时发布到两个站点：
 
 - GitHub Pages：<https://siliconyc.github.io/React-Arcade/>
 - WorkBuddy 页面（中国大陆网络可直连）：<https://wbapp-kilbbvjqoqqbsmilwtmqyx.apps.workbuddy.host/?sharecode=H6YEU5A6YT>
 
 两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管。
 
-`docs/` 目录里带一个零依赖的 `server.js`：GitHub Pages 会忽略它，WorkBuddy 页面则以 Node 运行时执行 `node server.js`，启动时把 JS / CSS / HTML 预压缩为 brotli / gzip，并下发 ETag 与 `Cache-Control`（哈希资源 `immutable`）。这是因为 WorkBuddy 网关不压缩 `text/javascript`，900KB 的 3D 引擎脚本原样传输要一两分钟。本地预览直接 `node docs/server.js`（默认 3000 端口）。
+`docs/` 目录里带一个零依赖的 `server.js`：GitHub Pages 会忽略它，WorkBuddy 页面则以 Node 运行时执行 `node server.js`，启动时把 JS / HTML 预压缩为 brotli / gzip，并下发 ETag 与 `Cache-Control`（哈希资源 `immutable`）。这是因为 WorkBuddy 网关不压缩 `text/javascript`，900KB 的 3D 引擎脚本原样传输要一两分钟；配合 brotli 与 `three` / `react` 分包后，单个游戏首次加载约 235–270KB、可并行下载。另外两个游戏都把构建产出的 CSS 内联进 `index.html`（少一个渲染阻塞请求），橱窗的访问统计脚本改为在 `load` 后动态注入，避免 jsDelivr 在大陆不可达时拖住页面加载。本地预览直接 `node docs/server.js`（默认 3000 端口）。
 
 ## 新增游戏
 

@@ -46,8 +46,6 @@ function cacheControlFor(rel, ext) {
   if (ext === '.html') return 'no-cache';
   // Vite 产物带内容哈希，可以永久缓存
   if (rel.startsWith('games/') && rel.includes('/assets/')) return 'public, max-age=31536000, immutable';
-  // 未带哈希的橱窗样式表需要每次校验
-  if (rel === 'assets/showcase.css') return 'no-cache';
   // Banner、字体等稳定资源缓存 7 天
   return 'public, max-age=604800';
 }
