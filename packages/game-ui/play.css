@@ -1,10 +1,13 @@
 /* 同一套控制器，颜色来自场景。 */
 .cube-layout {
-  --accent: #70dfff;
+  --accent: #a7f4ff;
   --shade: #207e9c;
-  background: radial-gradient(ellipse at 50% 45%, #3b5186 0%, #1a2850 48%, #0b122b 96%);
+  background:
+    radial-gradient(ellipse 90% 70% at 0% 35%, #296b9c9c, transparent 86%),
+    radial-gradient(ellipse 90% 60% at 100% 72%, #6955c689, transparent 90%),
+    linear-gradient(168deg, #0e1a3a, #26396a 53%, #121732);
 }
-.tower-layout { --accent: #ffda54; --shade: #af571e; }
+.tower-layout { --accent: #ffdda4; --shade: #af571e; }
 .cube-layout::before {
   content: "";
   position: absolute;
@@ -36,19 +39,12 @@
 .ui-score h1 b {
   display: inline-block;
   margin-right: 8px;
-  vertical-align: middle;
-  font-size: 1.25em;
-  font-weight: 900;
-  letter-spacing: -.04em;
-  font-style: italic;
-  line-height: 1.45;
-  min-width: 2.1em;
-  text-align: center;
-  background: var(--accent);
-  color: #0c1b34;
-  text-shadow: none;
-  padding: 0 .45em;
-  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+  color: var(--accent);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  border-right: 1px solid #ffffff50;
+  padding-right: 9px;
 }
 .ui-score p { margin: 5px 0 0; color: #f2f6ff; font-variant-numeric: tabular-nums; }
 .ui-score .meter { background: var(--accent); transition: width .3s; }
@@ -91,14 +87,7 @@
 .sockets { gap: 4px; }
 .sockets svg { background: #091536a6; border-radius: 50%; }
 .sockets svg[aria-label$="已连通"] { filter: drop-shadow(0 0 5px #a4fff9); }
-.tower-tools {
-  padding: 3px;
-  background: #0b1b3dbf;
-  border: 1px solid #d6eaff33;
-  border-radius: 22px;
-  color: white;
-  font-weight: 600;
-}
+.tower-tools { color: white; font-weight: 600; }
 .ui-preview { height: 36px; border-radius: 22px; }
 .ui-preview + .ui-preview { border-left: 1px solid #ffffff30; border-radius: 0; }
 @media (max-width: 680px), (max-height: 540px) {
@@ -136,7 +125,7 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
   text-align: center;
 }
 .ui-panel[data-result]::backdrop {
-  background: linear-gradient(#06132dd9, #09153322 31%, transparent 48%, #09122aa6 72%, #060d21 98%);
+  background: linear-gradient(#06132dd9, #09153322 31%, transparent 48%, #09122a85 72%, #060d21 98%);
   backdrop-filter: none;
 }
 .ui-panel[data-result][open] {
@@ -148,22 +137,12 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
 [data-result] .ui-heading { justify-content: center; }
 .ui-panel[data-result] h2 {
   color: white;
-  font-weight: 900;
-  letter-spacing: .065em;
+  font-weight: 760;
   font-size: clamp(32px, min(11vw, 6.4dvh), 76px);
   line-height: 1.18;
-  transform: skewX(-8deg);
+  letter-spacing: .025em;
   text-shadow: 0 5px 22px #020c2c66;
 }
-[data-result] .ui-heading::before, [data-result] .ui-heading::after {
-  content: "";
-  width: clamp(18px, 6vmin, 56px);
-  height: 5px;
-  background: linear-gradient(90deg, transparent, var(--accent));
-  transform: skewX(-20deg);
-}
-[data-result] .ui-heading::after { rotate: 180deg; }
-[data-result=defeat] .ui-heading { --accent: #ff8879; }
 [data-result] .ui-level { margin: 9px 0 0; color: var(--accent); font-size: clamp(14px,2vmin,20px); }
 .ui-tail {
   position: absolute;
@@ -173,12 +152,12 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
 }
 .ui-tail a { margin-right: auto; min-height: 40px; }
 .ui-finish { width: min(100%, 440px); margin-top: auto; position: relative; }
-.ui-stats { display: flex; margin-bottom: clamp(14px, 3dvh, 36px); }
+.ui-stats { display: flex; margin-bottom: 16px; }
 .ui-stats div { flex: 1; display: flex; flex-direction: column-reverse; }
 .ui-stats div + div { border-left: 1px solid #ffffff30; }
 .ui-stats dt { font-weight: 600; font-size: 13px; color: #d2dcf5; }
-.ui-stats dd { font: italic 800 clamp(22px, 4vmin, 34px)/1.25 'Plus Jakarta Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.ui-tip { text-wrap: balance; color: #dde8ff; font-size: 13px; margin: -4px 0 18px; }
+.ui-stats dd { font: 700 clamp(22px, 4vmin, 34px)/1.25 'Plus Jakarta Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.ui-tip { text-wrap: balance; color: #dde8ff; font-size: 13px; margin: 0 0 12px; }
 .ui-choices { display: flex; gap: 8px; align-items: center; justify-content: center; }
 .ui-choices button {
   display: flex;
@@ -210,7 +189,7 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
     padding: 48px 4% 10px 52%;
     justify-content: center;
   }
-  .ui-finish { margin-top: clamp(26px, 8dvh, 80px); }
+  .ui-finish { margin-top: clamp(14px, 6dvh, 64px); }
   .ui-panel[data-result] h2 { font-size: clamp(30px, 5.2vw, 74px); }
   .ui-choices { gap: 4px; }
 }
@@ -234,18 +213,18 @@ main:has(dialog[data-result]) :is(.cube-hud,.tower-hud) { display: none; }
 .shards i:nth-child(1) { left: 9%; top: 35%; rotate: 0deg; animation-delay: -0s; }
 .shards i:nth-child(2) { left: 21%; top: 7%; rotate: 23deg; animation-delay: -0.2s; }
 .shards i:nth-child(3) { left: 64%; top: 2%; rotate: 46deg; animation-delay: -0.4s; }
-.shards i:nth-child(4) { left: 58%; top: 90%; rotate: 69deg; animation-delay: -0.6000000000000001s; }
+.shards i:nth-child(4) { left: 58%; top: 90%; rotate: 69deg; animation-delay: -0.6s; }
 .shards i:nth-child(5) { left: 87%; top: 71%; rotate: 92deg; animation-delay: -0.8s; }
 .shards i:nth-child(6) { left: 76%; top: 13%; rotate: 115deg; animation-delay: -1s; }
-.shards i:nth-child(7) { left: 12%; top: 81%; rotate: 138deg; animation-delay: -1.2000000000000002s; }
-.shards i:nth-child(8) { left: 4%; top: 61%; rotate: 161deg; animation-delay: -1.4000000000000001s; }
+.shards i:nth-child(7) { left: 12%; top: 81%; rotate: 138deg; animation-delay: -1.2s; }
+.shards i:nth-child(8) { left: 4%; top: 61%; rotate: 161deg; animation-delay: -1.4s; }
 .shards i:nth-child(9) { left: 93%; top: 22%; rotate: 184deg; animation-delay: -1.6s; }
 .shards i:nth-child(10) { left: 89%; top: 49%; rotate: 207deg; animation-delay: -1.8s; }
 .shards i:nth-child(11) { left: 28%; top: 96%; rotate: 230deg; animation-delay: -2s; }
 .shards i:nth-child(12) { left: 95%; top: 83%; rotate: 253deg; animation-delay: -2.2s; }
-.shards i:nth-child(13) { left: 20%; top: 21%; rotate: 276deg; animation-delay: -2.4000000000000004s; }
+.shards i:nth-child(13) { left: 20%; top: 21%; rotate: 276deg; animation-delay: -2.4s; }
 .shards i:nth-child(14) { left: 41%; top: 6%; rotate: 299deg; animation-delay: -2.6s; }
-.shards i:nth-child(15) { left: 72%; top: 88%; rotate: 322deg; animation-delay: -2.8000000000000003s; }
+.shards i:nth-child(15) { left: 72%; top: 88%; rotate: 322deg; animation-delay: -2.8s; }
 .shards i:nth-child(16) { left: 15%; top: 65%; rotate: 345deg; animation-delay: -3s; }
 @media (min-aspect-ratio: 6/5) { .shards { inset: 6% 50% 5% 0; } }
 @media (prefers-reduced-motion: no-preference) {

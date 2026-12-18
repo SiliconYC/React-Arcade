@@ -136,7 +136,7 @@ export function PlayingHud({
             }}
             className="flex items-center justify-center"
           >
-            <GameIcon name="repeat" />
+            <GameIcon name="rotate" />
           </button>
 
           <button

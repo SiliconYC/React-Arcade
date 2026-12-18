@@ -586,7 +586,7 @@ export default function App() {
           {...menu}
           state={paused ? 'paused' : 'victory'}
           stats={stats}
-          tip={paused ? '拖动同色端点连线，拖动空白处旋转魔方。双击端点可清除连线。' : undefined}
+          tip={paused ? '拖动空白处旋转魔方，双击端点清除连线。' : undefined}
           onResume={() => paused ? setPaused(false) : setVictoryDismissed(true)}
           onRestart={handleReplay}
           onNext={solved && !paused && course !== COURSES.at(-1) ? handleNextCourse : undefined}

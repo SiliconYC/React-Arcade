@@ -600,7 +600,7 @@ export default function App() {
           rules={[
             '左右滑动转塔，点按旋转方块，下滑瞬降。',
             '填满一圈即可消除。完成目标圈数过关，堆到红线则失败。',
-            '键盘用左右键转塔，上键旋转，下键加速，空格瞬降。',
+            '点「暂存」收起当前方块，下次可换回来。',
           ]}
           onStart={handleStartFromTitle}
           onCustom={() => {

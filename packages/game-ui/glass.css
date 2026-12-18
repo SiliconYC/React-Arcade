@@ -1,0 +1,173 @@
+/* 仅对控件背后的小范围场景采样，旧浏览器使用较深的半透明底色。 */
+.cube-layout {
+  --mist: radial-gradient(ellipse at 88% 85%, #decffb, transparent 65%), linear-gradient(130deg,#aebcfa,#a0d6fc);
+  --action: #284585;
+}
+.tower-layout {
+  --mist: radial-gradient(ellipse at 90% 85%, #ffdca6, transparent 62%), linear-gradient(140deg,#ffab89,#ffd6bd);
+  --action: #803c29;
+}
+main {
+  --tint: #11213bca;
+  --frost: #f7f9fff2;
+  --edge: inset 0 1px 0 #ffffff38, inset 0 0 0 1px #ffffff26, 0 9px 30px -9px #030c2940;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  main { --tint: #0716345c; --frost: #ffffffad; }
+  .ui-dock, .ui-tools, .tower-tools, .ui-finish, .ui-tail > *, .ui-panel:not([data-result]),
+  .ui-intro, .ui-copy, .ui-hero > :not(img) {
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    backdrop-filter: blur(22px) saturate(155%);
+  }
+}
+.ui-dock, .ui-tools, .tower-tools, .ui-finish, .ui-tail > * {
+  color: white;
+  background: linear-gradient(125deg, #ffffff26, #ffffff08 65%, #ffffff17), var(--tint);
+  box-shadow: var(--edge);
+}
+.ui-tools, .tower-tools, .ui-tail > * { border-radius: 50px; }
+.ui-tools { gap: 0; padding: 3px; flex-shrink: 0; }
+.ui-tools button, .ui-dock button, .ui-choices button, .ui-tail > *, .ui-btn, .ui-icon, .ui-preview {
+  touch-action: manipulation;
+  transition: transform .15s, background-color .15s, color .15s;
+}
+.ui-tools button { border-radius: 50%; }
+.ui-tools .ui-icon { background: transparent; }
+.ui-tools button:last-child { background: #ffffff2b; box-shadow: inset 0 1px #fff4; }
+.ui-tools svg { width: 20px; height: 20px; }
+.tower-tools { padding: 1px 4px; }
+.tower-tools .ui-preview { height: 40px; }
+.ui-dock { padding: 6px; border-radius: 28px; gap: 3px; }
+.ui-dock button { border-radius: 22px; }
+.ui-dock svg { width: 22px; height: 22px; stroke-width: 1.9; }
+.ui-dock button[aria-pressed=true], .ui-dock .ui-primary, .ui-choices .advance {
+  color: #102245;
+  background: linear-gradient(130deg, #fffffffa, #ffffff65), var(--accent);
+  box-shadow: inset 0 1px 0 white, 0 3px 14px #070d241f;
+}
+.cube-dock { width: min(100%, 420px); }
+.cube-dock button {
+  flex-direction: column;
+  height: 57px;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.tower-controls button { width: clamp(50px, 16vw, 72px); height: 56px; }
+.tower-controls svg { width: 26px; height: 26px; stroke-width: 2.2; }
+.ui-tail a { padding: 0 15px; }
+.ui-tail .ui-icon { width: 42px; height: 42px; }
+.ui-finish {
+  border-radius: 32px;
+  padding: 20px 14px 14px;
+  background-color: #15254873;
+}
+.ui-choices .advance { font-size: 16px; }
+.ui-choices button svg { width: 20px; height: 20px; }
+.ui-choices button { line-height: 1.4; }
+.ui-tip { font-size: 12px; }
+@media (max-height: 540px) and (orientation: portrait) {
+  .ui-panel[data-result][open] { padding-top: 64px; }
+  .ui-panel[data-result] h2 { font-size: 27px; }
+  [data-result] .ui-level { margin-top: 4px; }
+  .ui-tail { inset-block-start: 8px; }
+}
+.ui-stats dt { color: #e0eaff; }
+.ui-stats dd { margin-bottom: 3px; }
+.ui-stats div + div { border-color: #ffffff24; }
+.ui-intro, .ui-panel:not([data-result]) {
+  background: var(--frost);
+  box-shadow: inset 0 1px 0 #fffc, inset 0 0 0 1px #fff7, 0 24px 64px -26px #17275850;
+}
+.ui-start, .ui-panel:not([data-result]) { color: #14213b; }
+.ui-hero a, .ui-hero .ui-icon, .ui-btn, .ui-tabs button, .ui-panel:not([data-result]) .ui-icon {
+  background: #ffffff87;
+  box-shadow: inset 0 1px #fffb, inset 0 0 0 1px #fff5, 0 4px 18px #14235e09;
+}
+.ui-btn.primary, .ui-tabs button[aria-pressed=true] {
+  background: linear-gradient(120deg, #ffffff14, transparent), var(--action);
+  color: white;
+  box-shadow: inset 0 1px #fff4, 0 5px 17px -7px var(--action);
+}
+.ui-list button[aria-current=true] { background: #fffe; border-color: var(--action); }
+.ui-copy li::before { background: var(--action); }
+.ui-copy ul, .ui-heading span, .ui-list span, .ui-copy .ui-level { color: #37425a; }
+.ui-copy li { text-wrap: pretty; }
+@media (max-width: 680px) and (orientation: portrait) {
+  .ui-start { padding: 0; }
+  .ui-intro {
+    width: 100%;
+    min-height: 100%;
+    grid-template-rows: minmax(148px,1fr) auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ui-hero { height: auto; }
+  .ui-start .ui-copy { padding-bottom: clamp(12px, 2.6dvh, 24px); }
+  .ui-hero img {
+    object-fit: cover;
+    object-position: center;
+    height: calc(100% + 10vh);
+    max-height: 117vw;
+    top: max(0px, 50% - 54vw);
+    mask-image: linear-gradient(transparent, black 6%, black 76%, transparent);
+  }
+  .ui-hero a, .ui-hero .ui-icon { top: max(16px, env(safe-area-inset-top)); }
+  .ui-hero a { left: 16px; font-size: 14px; }
+  .ui-hero .ui-icon { right: 16px; }
+  .ui-copy {
+    margin: 0 12px max(16px, env(safe-area-inset-bottom));
+    border-radius: 30px;
+    position: relative;
+    background: linear-gradient(120deg, #ffffff33, transparent 75%), var(--frost);
+    box-shadow: inset 0 1px white, inset 0 0 0 1px #fff7, 0 16px 40px -18px #243e7345;
+  }
+}
+@media (max-height: 620px) {
+  .ui-finish { padding: 12px 9px 9px; border-radius: 24px; }
+  .ui-stats { margin-bottom: 8px; }
+  .ui-choices button { min-width: 52px; font-size: 11px; }
+  .ui-choices .advance { font-size: 14px; gap: 4px; }
+}
+@media (max-width: 680px), (max-height: 540px) {
+  main.cube-layout, main .tower-hud { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 355px) {
+  .ui-choices button { min-width: 50px; }
+  .ui-choices { gap: 4px; }
+}
+@media (min-width: 480px) and (min-aspect-ratio: 5/4) and (max-height: 600px) {
+  .cube-dock { width: min(100%, 76px); margin-right: 0; }
+  .cube-dock button { height: clamp(44px, 16vh, 60px); }
+  .cube-info { padding-block: 6px; }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 540px) {
+  .tower-controls {
+    padding: 0;
+    gap: 6px;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .tower-controls button { width: clamp(44px, 13vh, 60px); height: auto; aspect-ratio: 1; }
+  .tower-controls button:not(.ui-primary) {
+    background: #0c224580;
+    box-shadow: var(--edge);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+@media (hover:hover) {
+  :is(.ui-tools,.ui-dock,.ui-choices) button:enabled:hover { transform: translateY(-2px); background-color: #ffffff39; }
+}
+:is(.ui-start,.ui-tools,.ui-dock,.ui-panel,.tower-tools) button:enabled:active {
+  transform: scale(.92);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-tools button, .ui-dock button, .ui-choices button, .ui-tail > *, .ui-btn, .ui-icon, .ui-preview { transition: none; }
+}

@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, BookOpen, Check, Trophy } from 'lucide-react';
+import {
+  ArrowLeft, ArrowRight, ArrowDownToLine, BookOpen, Check, ChevronDown, ChevronLeft,
+  ChevronRight, Crosshair, Grid2X2, House, Pause, Play, RotateCcw, RotateCw, Trophy,
+  Undo2, Volume2, VolumeX, X,
+} from 'lucide-react';
 import './ui.css';
 import './play.css';
-import './keys.css';
+import './glass.css';
 
 type Result = 'victory' | 'paused' | 'defeat';
 
@@ -11,11 +15,16 @@ export function formatDuration(seconds: number) {
   return [Math.floor(total / 60), total % 60].map(n => String(n).padStart(2, '0')).join(':');
 }
 
-type Glyph = 'audioOff' | 'audioOn' | 'pause' | 'repeat' | 'play' | 'cross' | 'menuGrid' |
-  'home' | 'return' | 'target' | 'left' | 'right' | 'down' | 'drop';
+const icons = {
+  audioOff: VolumeX, audioOn: Volume2, pause: Pause, repeat: RotateCcw, play: Play,
+  cross: X, menuGrid: Grid2X2, home: House, return: Undo2, target: Crosshair,
+  left: ChevronLeft, right: ChevronRight, down: ChevronDown, drop: ArrowDownToLine,
+  rotate: RotateCw, advance: ArrowRight,
+};
 
-export function GameIcon({ name }: { name: Glyph }) {
-  return <span className={'glyph ' + name} aria-hidden="true" />;
+export function GameIcon({ name }: { name: keyof typeof icons }) {
+  const Icon = icons[name];
+  return <Icon aria-hidden="true" fill={name === 'play' || name === 'pause' ? 'currentColor' : 'none'} />;
 }
 
 type Action = () => void;
@@ -116,7 +125,7 @@ export function StatusPanel(props: StatusProps) {
           <button onClick={onLevels}><GameIcon name="menuGrid" />选择关卡</button>
           <button className="advance" onClick={paused ? onResume : onNext ?? onRestart}>
             {paused ? <><GameIcon name="play" />继续游戏</>
-              : onNext ? <>下一关<GameIcon name="right" /></> : <><GameIcon name="repeat" />重玩本关</>}
+              : onNext ? <>下一关<GameIcon name="advance" /></> : <><GameIcon name="repeat" />重玩本关</>}
           </button>
           {(paused || onNext) && <button onClick={onRestart}><GameIcon name="repeat" />重玩本关</button>}
         </div>
