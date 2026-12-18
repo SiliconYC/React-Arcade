@@ -89,7 +89,7 @@ export function loadAndValidateCourses(entries: CourseDataEntry[]): CourseDefini
         path.push(id);
       }
       if (!isPairLinked(pair, path)) throw Error(`Course ${raw.id}: incomplete solution`);
-      paths[pair.color] = path;
+      paths[pair.color] = [path];
     }
     return course;
   });

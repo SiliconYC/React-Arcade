@@ -1,3 +1,4 @@
+import { moveTip } from './strokes';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compile } from '../../tools/solver';
@@ -19,13 +20,13 @@ test('32 levels replay in either direction, including paused strokes and crossin
         const line = reverse ? [...p.solution].reverse() : p.solution;
         let prefix = [line[0]];
         for (const tile of line.slice(1)) {
-          board[p.color] = prefix;
+          board[p.color] = [prefix];
           const next = extendStroke(c, topo, p, board, prefix, tile);
           assert.ok(next, c.id + ' ' + p.color + ' ' + tile);
           prefix = next;
         }
         assert.ok(isPairLinked(p, prefix));
-        board[p.color] = prefix;
+        board[p.color] = [prefix];
       }
     }
     for (const [id, track] of Object.entries(c.tracks)) {
@@ -59,7 +60,7 @@ test('bridge rejects turns, preserves the other lane and physically separates pi
   const c = getCourseById(21), [blue, orange] = c.pairs;
   const topo = getCubeTopology(4);
   assert.equal(extendStroke(c, topo, blue, {}, blue.solution.slice(0,2), 'left:2:1'), null);
-  const board = { blue: blue.solution };
+  const board = { blue: [blue.solution] };
   assert.deepEqual(extendStroke(c, topo, orange, board, [orange.start], orange.end), orange.solution);
   const z = [blue, orange].map(p => {
     const { points } = buildSeamlessPathData(p.solution, topo.tiles, 4, true, true, c.tracks)!;
@@ -74,7 +75,7 @@ test('bridge rejects turns, preserves the other lane and physically separates pi
 test('hints show short segments, respect reversed starts and never edit a board', () => {
   const c = getCourseById(9), [blue] = c.pairs;
   const reverse = [...blue.solution].reverse();
-  const paths = {blue: reverse.slice(0, 2), green: c.pairs[2].solution.slice(0, 2)};
+  const paths = {blue: [reverse.slice(0, 2)], green: [c.pairs[2].solution.slice(0, 2)]};
   const before = structuredClone(paths);
   let hint: Hint | null = suggest(c, paths, null);
   assert.deepEqual(hint?.tiles, reverse.slice(1, 4));
@@ -109,4 +110,40 @@ test('v1 records survive and v2 keeps its own best scores and last level', () =>
   } finally {
     Reflect.deleteProperty(globalThis, 'window');
   }
+});
+
+test('both ends of every reference line can meet without changing earlier snapshots', () => {
+  for (const c of COURSES) {
+    const topo = getCubeTopology(c.gridSize);
+    const board: GameSnapshot['paths'] = {};
+    for (const p of c.pairs) {
+      const line = p.solution;
+      let lo = 0, hi = line.length - 1;
+      while (lo < hi) {
+        const left = lo <= line.length - 1 - hi;
+        const from = left ? line[lo] : line[hi];
+        const to = left ? line[++lo] : line[--hi];
+        const before = structuredClone(board);
+        const move = moveTip(c, topo, p, board, from, to);
+        assert.ok(move, c.id + ' ' + p.color + ' ' + from + ' ' + to);
+        assert.deepEqual(board, before);
+        assert.equal(move.steps, 1);
+        board[p.color] = move.parts;
+      }
+      assert.equal(board[p.color]!.length, 1);
+      assert.ok(isPairLinked(p, board[p.color]![0]));
+    }
+  }
+});
+
+test('relay fragment joins two endpoints, rejects bypasses and branching', () => {
+  const c = getCourseById(9), p = c.pairs[0], topo = getCubeTopology(4);
+  const board: GameSnapshot['paths'] = {};
+  const step = (a: number, b: number) => moveTip(c, topo, p, board, p.solution[a], p.solution[b]);
+  for (const [a,b] of [[0,1],[5,4],[3,2]]) board.blue = step(a,b)!.parts;
+  assert.equal(board.blue!.length, 3);
+  assert.equal(step(1,4), null);
+  board.blue = step(1,2)!.parts;
+  assert.equal(step(4,2), null);
+  assert.ok(isPairLinked(p, step(4,3)!.parts[0]));
 });

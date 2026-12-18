@@ -21,6 +21,7 @@ import {
 } from '../game/tubeGeometry';
 import {
   CourseDefinition,
+  GameSnapshot,
   InteractionTool,
   PAIR_COLORS,
   PAIR_COLOR_IDS,
@@ -32,7 +33,7 @@ import {
 export interface CubeCanvasProps {
   hint: Hint | null;
   course: CourseDefinition;
-  paths: Partial<Record<PairColorId, TileId[]>>;
+  paths: GameSnapshot['paths'];
   activeColor: PairColorId | null;
   tool: InteractionTool;
   autoRotate: boolean;
@@ -129,7 +130,7 @@ export function CubeCanvas({
     rebuildBoard: (course: CourseDefinition) => void;
     rebuildPaths: (
       course: CourseDefinition,
-      paths: Partial<Record<PairColorId, TileId[]>>,
+      paths: GameSnapshot['paths'],
       activeColor: PairColorId | null,
     ) => void;
     triggerCenter: () => void;
@@ -231,17 +232,13 @@ export function CubeCanvas({
     shadowPlane.position.y = -1.92;
     scene.add(shadowPlane);
 
-    // OrbitControls — unrestricted 360° orbit across all 6 faces
+    // OrbitControls handles pinch and wheel zoom only. Rotate the model in screen space.
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enablePan = false;
     controls.enableZoom = true;
     controls.minDistance = 4.6;
     controls.maxDistance = 12.0;
-    controls.minPolarAngle = 0.08;
-    controls.maxPolarAngle = Math.PI - 0.08;
-    controls.enableDamping = !isSoftwareGl;
-    controls.dampingFactor = 0.08;
-    controls.rotateSpeed = 0.85;
+    controls.enableRotate = false;
     controls.target.set(0, -0.04, 0);
 
     // Scene groups
@@ -438,7 +435,7 @@ export function CubeCanvas({
 
         const track = nextCourse.tracks[tile.id];
         const relay = nextCourse.pairs.find(p => p.relay === tile.id);
-        const detail = track ? makeTrack(track, step, rail, groove) :
+        const detail = track ? makeTrack(track, step, rail, groove, ivoryTileMat) :
           relay ? makeRelay(step, pairTubeMaterials[relay.color], pairCapMaterials[relay.color]) : null;
         if (detail) {
           detail.traverse(child => {
@@ -503,7 +500,7 @@ export function CubeCanvas({
 
     const rebuildPaths = (
       currentCourse: CourseDefinition,
-      currentPaths: Partial<Record<PairColorId, TileId[]>>,
+      currentPaths: GameSnapshot['paths'],
       currentActive: PairColorId | null,
     ) => {
       clearGroupAndGeos(pathsGroup, pathDisposables);
@@ -526,8 +523,8 @@ export function CubeCanvas({
       pathDisposables.push(filletGeo);
 
       for (const pair of currentCourse.pairs) {
-        const path = currentPaths[pair.color];
-        const isLinked = isPairLinked(pair, path);
+        const parts = currentPaths[pair.color] ?? [];
+        const isLinked = isPairLinked(pair, parts[0]);
 
         // Update endpoint completion halo
         const halos = endpointHalos.get(pair.color);
@@ -537,52 +534,53 @@ export function CubeCanvas({
           }
         }
 
-        if (!path || path.length === 0) continue;
+        for (const path of parts) {
 
-        // Subtle warm pastel tint on occupied tiles
-        const pairTint = new THREE.Color(PAIR_COLORS[pair.color].lightHex);
-        const baseIvory = new THREE.Color(0xf1f0ea);
-        const tinted = baseIvory.clone().lerp(pairTint, isLinked ? 0.14 : 0.1);
-        for (const tid of path) {
-          const mesh = tileMeshMap.get(tid);
-          if (mesh && !blockedSet.has(tid)) {
-            (mesh.material as THREE.MeshPhysicalMaterial).color.copy(tinted);
+          // Subtle warm pastel tint on occupied tiles
+          const pairTint = new THREE.Color(PAIR_COLORS[pair.color].lightHex);
+          const baseIvory = new THREE.Color(0xf1f0ea);
+          const tinted = baseIvory.clone().lerp(pairTint, isLinked ? 0.14 : 0.1);
+          for (const tid of path) {
+            const mesh = tileMeshMap.get(tid);
+            if (mesh && !blockedSet.has(tid)) {
+              (mesh.material as THREE.MeshPhysicalMaterial).color.copy(tinted);
+            }
           }
-        }
 
-        if (path.length >= 2) {
-          const startIsPuck = path[0] === pair.start || path[0] === pair.end;
-          const endIsPuck = isLinked;
-          const built = buildSeamlessPathData(
-            path,
-            topo.tiles,
-            currentCourse.gridSize,
-            startIsPuck,
-            endIsPuck,
-            currentCourse.tracks,
-          );
-          if (built) {
-            // Twist-free parallel-transport tube with rounded hemispherical cap on open drawing heads
-            const tubeGeo = createParallelTransportTube(
-              built.points,
-              tubeRadius,
-              18,
-              !startIsPuck,
-              !endIsPuck,
+          if (path.length >= 2) {
+            const startIsPuck = path[0] === pair.start || path[0] === pair.end;
+            const endIsPuck = path.at(-1) === pair.start || path.at(-1) === pair.end;
+            const built = buildSeamlessPathData(
+              path,
+              topo.tiles,
+              currentCourse.gridSize,
+              startIsPuck,
+              endIsPuck,
+              currentCourse.tracks,
             );
-            pathDisposables.push(tubeGeo);
-            const tubeMesh = new THREE.Mesh(tubeGeo, pairTubeMaterials[pair.color]);
-            tubeMesh.castShadow = !isSoftwareGl;
-            tubeMesh.receiveShadow = !isSoftwareGl;
-            pathsGroup.add(tubeMesh);
+            if (built) {
+              // Twist-free parallel-transport tube with rounded hemispherical cap on open drawing heads
+              const tubeGeo = createParallelTransportTube(
+                built.points,
+                tubeRadius,
+                18,
+                !startIsPuck,
+                !endIsPuck,
+              );
+              pathDisposables.push(tubeGeo);
+              const tubeMesh = new THREE.Mesh(tubeGeo, pairTubeMaterials[pair.color]);
+              tubeMesh.castShadow = !isSoftwareGl;
+              tubeMesh.receiveShadow = !isSoftwareGl;
+              pathsGroup.add(tubeMesh);
 
-            // Smooth flared socket fillets where the tube exits each endpoint puck's side wall
-            for (const junc of built.junctions) {
-              const filletMesh = new THREE.Mesh(filletGeo, pairTubeMaterials[pair.color]);
-              filletMesh.position.copy(junc.position);
-              filletMesh.quaternion.setFromUnitVectors(_upZ, junc.direction);
-              filletMesh.castShadow = !isSoftwareGl;
-              pathsGroup.add(filletMesh);
+              // Smooth flared socket fillets where the tube exits each endpoint puck's side wall
+              for (const junc of built.junctions) {
+                const filletMesh = new THREE.Mesh(filletGeo, pairTubeMaterials[pair.color]);
+                filletMesh.position.copy(junc.position);
+                filletMesh.quaternion.setFromUnitVectors(_upZ, junc.direction);
+                filletMesh.castShadow = !isSoftwareGl;
+                pathsGroup.add(filletMesh);
+              }
             }
           }
         }
@@ -592,6 +590,8 @@ export function CubeCanvas({
     // Raycasting & pointer stroke state
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
+    const drag = new THREE.Vector2();
+    const rotationAxis = new THREE.Vector3();
     const activePointers = new Set<number>();
     let isDrawingStroke = false;
     let activeDrawPointerId: number | null = null;
@@ -631,8 +631,10 @@ export function CubeCanvas({
       // Cancel any smooth recenter animation on manual input
       recenterActive = false;
       activePointers.add(e.pointerId);
+      drag.set(e.clientX, e.clientY);
+      renderer.domElement.setPointerCapture(e.pointerId);
 
-      // Multi-touch (pinch / two-finger orbit) always cancels drawing cleanly
+      // Pinching ends the stroke before zooming.
       if (activePointers.size > 1) {
         endActiveStroke();
         controls.enabled = true;
@@ -669,7 +671,19 @@ export function CubeCanvas({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!isDrawingStroke || e.pointerId !== activeDrawPointerId) return;
+      if (!isDrawingStroke) {
+        if (activePointers.size !== 1 || !activePointers.has(e.pointerId)) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        drag.set(e.clientX, e.clientY);
+        const distance = Math.hypot(dx, dy);
+        if (!distance) return;
+        rotationAxis.set(dy, dx, 0).normalize().applyQuaternion(camera.quaternion);
+        const span = Math.min(container.clientWidth, container.clientHeight);
+        cubeRoot.rotateOnWorldAxis(rotationAxis, distance * Math.PI / Math.max(1, span * 0.86));
+        cubeRoot.quaternion.normalize();
+        return;
+      }
+      if (e.pointerId !== activeDrawPointerId) return;
       const tileId = raycastTile(e.clientX, e.clientY);
       if (tileId && tileId !== lastHitTile) {
         lastHitTile = tileId;
@@ -679,6 +693,7 @@ export function CubeCanvas({
 
     const finishStroke = (e: PointerEvent) => {
       activePointers.delete(e.pointerId);
+      if (activePointers.size) activePointers.clear();
       if (isDrawingStroke && e.pointerId === activeDrawPointerId) {
         endActiveStroke(e.pointerId);
       }
@@ -690,11 +705,13 @@ export function CubeCanvas({
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerup', finishStroke);
     renderer.domElement.addEventListener('pointercancel', finishStroke);
+    renderer.domElement.addEventListener('lostpointercapture', finishStroke);
     renderer.domElement.addEventListener('contextmenu', onContextMenu);
 
     // Smooth recenter animation state
     let recenterActive = false;
     const cameraGoal = defaultCameraPos.clone();
+    let resetRotation = false;
     const identity = new THREE.Quaternion();
     const previewGeos: THREE.BufferGeometry[] = [];
     const showHint = (hint: Hint | null) => {
@@ -723,8 +740,9 @@ export function CubeCanvas({
         preview.add(bead);
       });
       // Reveal hidden segments without disturbing an already useful view.
-      const normals = hint.tiles.map(t => new THREE.Vector3().copy(tiles.get(t)!.normal));
+      const normals = hint.tiles.map(t => new THREE.Vector3().copy(tiles.get(t)!.normal).applyQuaternion(cubeRoot.quaternion));
       if (normals.some(n => n.dot(camera.position) < 2)) {
+        resetRotation = false;
         cameraGoal.set(0, 0, 0);
         for (const n of normals) cameraGoal.add(n);
         cameraGoal.addScaledVector(defaultCameraPos, 0.055).setLength(camera.position.length());
@@ -767,6 +785,7 @@ export function CubeCanvas({
       rebuildPaths,
       showHint,
       triggerCenter: () => {
+        resetRotation = true;
         cameraGoal.copy(defaultCameraPos);
         recenterActive = true;
       },
@@ -829,7 +848,10 @@ export function CubeCanvas({
         controls.target.y = THREE.MathUtils.damp(controls.target.y, -0.04, lambda, dt);
         controls.target.z = THREE.MathUtils.damp(controls.target.z, 0, lambda, dt);
 
-        if (camera.position.distanceTo(targetPos) < 0.025) {
+        if (resetRotation) cubeRoot.quaternion.slerp(identity, 1 - Math.exp(-lambda * dt));
+        if (camera.position.distanceTo(targetPos) < 0.025 &&
+            (!resetRotation || cubeRoot.quaternion.angleTo(identity) < 0.005)) {
+          if (resetRotation) cubeRoot.quaternion.identity();
           camera.position.copy(targetPos);
           controls.target.set(0, -0.04, 0);
           recenterActive = false;
@@ -861,6 +883,7 @@ export function CubeCanvas({
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', finishStroke);
       renderer.domElement.removeEventListener('pointercancel', finishStroke);
+      renderer.domElement.removeEventListener('lostpointercapture', finishStroke);
       renderer.domElement.removeEventListener('contextmenu', onContextMenu);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
 

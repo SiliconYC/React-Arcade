@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CubeCanvas } from './components/CubeCanvas';
 import { GameHud } from './components/GameHud';
 import { StartScreen, StatusPanel, LevelPicker, formatDuration } from '@arcade/game-ui';
-import { extendStroke, isPairLinked } from './game/rules';
+import { moveTip } from './game/strokes';
+import { isPairLinked } from './game/rules';
 import { suggest, type Hint } from './game/hints';
 import { getCubeTopology } from './game/cubeTopology';
 import { COURSES, getPackMeta, getCourseById } from './game/levels';
@@ -18,17 +19,6 @@ import {
   TileId,
 } from './game/types';
 
-function clonePaths(
-  paths: Partial<Record<PairColorId, TileId[]>>,
-): Partial<Record<PairColorId, TileId[]>> {
-  const copy: Partial<Record<PairColorId, TileId[]>> = {};
-  for (const key of Object.keys(paths) as PairColorId[]) {
-    const arr = paths[key];
-    if (arr) copy[key] = [...arr];
-  }
-  return copy;
-}
-
 export default function App() {
   const [progress, setProgress] = useState<SavedProgress>(() => {
     const loaded = loadProgress();
@@ -42,7 +32,7 @@ export default function App() {
   const [selecting, setSelecting] = useState(false);
   const [courseId, setCourseId] = useState<number>(() => progress.lastCourseId);
   const [tool, setTool] = useState<InteractionTool>('draw');
-  const [paths, setPaths] = useState<Partial<Record<PairColorId, TileId[]>>>({});
+  const [paths, setPaths] = useState<GameSnapshot['paths']>({});
   const [activeColor, setActiveColor] = useState<PairColorId | null>(null);
   const [moves, setMoves] = useState(0);
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -83,6 +73,7 @@ export default function App() {
     color: PairColorId;
     anchorTile: TileId;
     kind: 'endpoint' | 'path-body';
+    stop?: boolean;
     hadExistingPath: boolean;
     hasMutated: boolean;
   } | null>(null);
@@ -95,7 +86,7 @@ export default function App() {
   const linkedMap = useMemo(() => {
     const map = {} as Record<PairColorId, boolean>;
     for (const pair of course.pairs) {
-      map[pair.color] = isPairLinked(pair, paths[pair.color]);
+      map[pair.color] = isPairLinked(pair, paths[pair.color]?.[0]);
     }
     return map;
   }, [course.pairs, paths]);
@@ -172,62 +163,26 @@ export default function App() {
 
       const currentPaths = pathsRef.current;
 
-      // 1. Endpoint tile check — arm without mutating or erasing existing path
-      const endpointPair = course.pairs.find((p) => p.start === tileId || p.end === tileId);
-      if (endpointPair) {
-        const color = endpointPair.color;
-        const existing = currentPaths[color];
-        strokeSnapshotRef.current = {
-          paths: clonePaths(currentPaths),
-          moves: movesRef.current,
-        };
-        strokeCommittedRef.current = false;
-        pendingAnchorRef.current = {
-          color,
-          anchorTile: tileId,
-          kind: 'endpoint',
-          hadExistingPath: !!(existing && existing.length > 0),
-          hasMutated: false,
-        };
-        activeColorRef.current = color;
-        setActiveColor(color);
-        soundEngine.playPickup();
-        return true;
-      }
-
-      // 2. Intermediate or head tile of an existing path
-      for (const pair of course.pairs) {
-        const existing = currentPaths[pair.color];
-        if (!existing) continue;
-        const idx = existing.indexOf(tileId);
-        if (idx !== -1) {
-          if (course.tracks[tileId] === 'bridge' && idx !== existing.length - 1) continue;
-          // Completed lines are lock-protected on their middle tiles so dragging on the cube orbits safely
-          if (isPairLinked(pair, existing)) {
-            return false;
-          }
-
-          // Incomplete path: arm without truncating until user actually drags
-          strokeSnapshotRef.current = {
-            paths: clonePaths(currentPaths),
-            moves: movesRef.current,
-          };
-          strokeCommittedRef.current = false;
-          pendingAnchorRef.current = {
-            color: pair.color,
-            anchorTile: tileId,
-            kind: 'path-body',
-            hadExistingPath: true,
-            hasMutated: false,
-          };
-          activeColorRef.current = pair.color;
-          setActiveColor(pair.color);
-          soundEngine.playPickup();
-          return true;
-        }
-      }
-
-      return false;
+      const pair = course.pairs.find(p => {
+        if (p.start === tileId || p.end === tileId) return true;
+        const parts = currentPaths[p.color] ?? [];
+        if (isPairLinked(p, parts[0])) return false;
+        return p.relay === tileId || parts.some(l => course.tracks[tileId] === 'bridge'
+          ? l.at(-1) === tileId || l[0] === tileId : l.includes(tileId));
+      });
+      if (!pair) return false;
+      const color = pair.color;
+      strokeSnapshotRef.current = { paths: currentPaths, moves: movesRef.current };
+      strokeCommittedRef.current = false;
+      pendingAnchorRef.current = {
+        color, anchorTile: tileId, hasMutated: false,
+        kind: pair.start === tileId || pair.end === tileId ? 'endpoint' : 'path-body',
+        hadExistingPath: !!currentPaths[color]?.length,
+      };
+      activeColorRef.current = color;
+      setActiveColor(color);
+      soundEngine.playPickup();
+      return true;
     },
     [course, paused, screen],
   );
@@ -243,53 +198,17 @@ export default function App() {
       const currentPaths = pathsRef.current;
       const anchor = pendingAnchorRef.current;
 
-      // Determine working base path: if not yet mutated, derive from anchor without having erased old path yet
-      let workingPath: TileId[] | undefined;
-      if (anchor && !anchor.hasMutated) {
-        if (anchor.kind === 'endpoint') {
-          workingPath = [anchor.anchorTile];
-        } else {
-          const existing = currentPaths[color];
-          if (!existing) return;
-          const idx = existing.indexOf(anchor.anchorTile);
-          if (idx === -1) return;
-          workingPath = existing.slice(0, idx + 1);
-        }
-      } else {
-        workingPath = currentPaths[color];
-      }
-
-      if (!workingPath || workingPath.length === 0) return;
-
-      const head = workingPath[workingPath.length - 1];
-      if (head === tileId) return;
-
-      // Backtrack if moving onto an earlier tile of the working path
-      const existingIdx = workingPath.indexOf(tileId);
-      if (existingIdx !== -1 && existingIdx < workingPath.length - 1) {
-        commitStrokeUndoIfNeeded();
-        if (anchor) anchor.hasMutated = true;
-        const trimmed = workingPath.slice(0, existingIdx + 1);
-        const nextPaths = { ...currentPaths, [color]: trimmed };
-        pathsRef.current = nextPaths;
-        setPaths(nextPaths);
-        soundEngine.playBacktrack(trimmed.length);
-        return;
-      }
-
-      // If this path is already linked (after mutation), do not extend past target endpoint
-      if ((!anchor || anchor.hasMutated) && isPairLinked(pair, workingPath)) {
-        return;
-      }
-
-      const nextPath = extendStroke(course, topology, pair, currentPaths, workingPath, tileId);
-      if (!nextPath) return;
+      if (!anchor || anchor.stop) return;
+      const result = moveTip(course, topology, pair, currentPaths, anchor.anchorTile, tileId);
+      if (!result) return;
       commitStrokeUndoIfNeeded();
-      if (anchor) anchor.hasMutated = true;
+      anchor.hasMutated = true;
+      anchor.anchorTile = tileId;
+      anchor.stop = result.stop;
       lastEndpointTapRef.current = null;
-
-      const nextPaths = { ...currentPaths, [color]: nextPath };
-      const nextMoves = movesRef.current + nextPath.length - workingPath.length;
+      const nextPath = result.parts[0];
+      const nextPaths = { ...currentPaths, [color]: result.parts };
+      const nextMoves = movesRef.current + result.steps;
 
       pathsRef.current = nextPaths;
       movesRef.current = nextMoves;
@@ -298,14 +217,15 @@ export default function App() {
 
       const justLinked = isPairLinked(pair, nextPath);
       if (justLinked) {
-        const allLinked = course.pairs.every((p) => isPairLinked(p, nextPaths[p.color]));
+        const allLinked = course.pairs.every((p) => isPairLinked(p, nextPaths[p.color]?.[0]));
         if (allLinked) {
           completeCourse(nextMoves);
         } else {
           soundEngine.playLink();
         }
       } else {
-        soundEngine.playStep(nextPath.length);
+        if (result.steps) soundEngine.playStep(nextPath.length);
+        else soundEngine.playBacktrack(nextPath.length);
       }
     },
     [commitStrokeUndoIfNeeded, completeCourse, course, topology],
@@ -345,9 +265,10 @@ export default function App() {
     } else if (color) {
       // If user backtracked all the way back to a single endpoint tile, clean up the dangling 1-tile entry
       const currentPath = pathsRef.current[color];
-      if (currentPath && currentPath.length === 1) {
+      if (currentPath?.[0]?.length === 1) {
         const nextPaths = { ...pathsRef.current };
-        delete nextPaths[color];
+        if (currentPath.length > 1) nextPaths[color] = currentPath.slice(1);
+        else delete nextPaths[color];
         pathsRef.current = nextPaths;
         setPaths(nextPaths);
       }
@@ -532,7 +453,7 @@ export default function App() {
           total={COURSES.length}
           rules={[
             '拖动端点连接同色圆点，全部连通即可过关。',
-            '拖空白处旋转，双击端点清线。点提示逐段预览。',
+            '两端或晶体均可起笔，拖到同色线头汇合。双击端点清线。',
             '经过同色晶体，沿槽行进，仅在桥上直行交叉。',
           ]}
           onStart={() => startCourse(course.id)}

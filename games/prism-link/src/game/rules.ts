@@ -32,16 +32,17 @@ export function canStep(course: CourseDefinition, topo: CubeTopology, pair: Cour
     if (from === pair.start || from === pair.end) return false;
     if (exit !== lane(course.tracks[from], portAt(topo, from, path.at(-2)!))) return false;
   }
-  if ((to === pair.start || to === pair.end) && pair.relay && !path.includes(pair.relay)) return false;
+  if ((to === pair.start || to === pair.end) && (path[0] === pair.start || path[0] === pair.end) && pair.relay && !path.includes(pair.relay)) return false;
   for (const other of course.pairs) {
     if (other.color === pair.color) continue;
     if (to === other.start || to === other.end || to === other.relay) return false;
-    const occupied = paths[other.color];
-    if (!occupied) continue;
-    const i = occupied.indexOf(to);
-    if (i < 0) continue;
-    if (course.tracks[to] !== 'bridge' || i === 0 ||
-      lane('bridge', portAt(topo, to, occupied[i - 1])) === entry) return false;
+    for (const occupied of paths[other.color] ?? []) {
+      const i = occupied.indexOf(to);
+      if (i < 0) continue;
+      const neighbor = occupied[i - 1] ?? occupied[i + 1];
+      if (course.tracks[to] !== 'bridge' || !neighbor ||
+        lane('bridge', portAt(topo, to, neighbor)) === entry) return false;
+    }
   }
   return true;
 }
@@ -49,12 +50,13 @@ export function canStep(course: CourseDefinition, topo: CubeTopology, pair: Cour
 // A fast finger may skip at most two tiles. Keep distinct arrivals at the same
 // bridge and paths with different relay histories separate during the search.
 export function extendStroke(course: CourseDefinition, topo: CubeTopology, pair: CoursePair,
-  paths: GameSnapshot['paths'], path: TileId[], to: TileId): TileId[] | null {
+  paths: GameSnapshot['paths'], path: TileId[], to: TileId, reserved: TileId[][] = []): TileId[] | null {
   const adjacent = topo.tiles.get(path.at(-1)!)!.neighbors.includes(to);
   const queue = [path];
   for (const prefix of queue) {
     for (const id of topo.tiles.get(prefix.at(-1)!)!.neighbors) {
       if (adjacent && id !== to) continue;
+      if (id !== to && reserved.some(line => line.includes(id))) continue;
       if (!canStep(course, topo, pair, paths, prefix, id)) continue;
       const next = [...prefix, id];
       if (id === to) return next;

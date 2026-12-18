@@ -13,7 +13,7 @@ export interface Hint {
 export function suggest(course: CourseDefinition, paths: GameSnapshot['paths'], previous: Hint | null): Hint | null {
   const topo = getCubeTopology(course.gridSize);
   const candidates = course.pairs.flatMap(pair => {
-    const line = paths[pair.color] ?? [];
+    const line = paths[pair.color]?.find(l => l[0] === pair.start || l[0] === pair.end) ?? [];
     const route = line[0] === pair.end ? [...pair.solution].reverse() : pair.solution;
     let common = 0;
     while (common < line.length && line[common] === route[common]) common++;

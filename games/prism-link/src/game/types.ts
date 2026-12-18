@@ -153,6 +153,6 @@ export type InteractionTool = 'draw' | 'orbit';
 export type AppScreen = 'title' | 'play';
 
 export interface GameSnapshot {
-  paths: Partial<Record<PairColorId, TileId[]>>;
+  paths: Partial<Record<PairColorId, TileId[][]>>;
   moves: number;
 }
