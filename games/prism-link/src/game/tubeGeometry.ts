@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { getEdgeMidpoint } from './cubeTopology';
-import { TileGeometryInfo, TileId } from './types';
+import { arch } from './specialTiles';
+import { TileGeometryInfo, TileId, Tracks } from './types';
 
 export interface SurfaceMetrics {
   step: number;
@@ -153,6 +154,7 @@ export function buildSeamlessPathData(
   gridSize: number,
   startIsPuck: boolean,
   endIsPuck: boolean,
+  tracks: Tracks = {},
 ): BuiltPathData | null {
   if (tileIds.length < 2) return null;
 
@@ -355,6 +357,32 @@ export function buildSeamlessPathData(
     pushPt(lastCenter);
   }
 
+  // Bridges live on interior tiles. Sample just the straight section above
+  // the deck, including strokes paused on its center, leaving the lower lane flat.
+  for (let i = 0; i < tileIds.length; i++) {
+    const tile = tiles.get(tileIds[i])!;
+    if (tracks[tile.id] !== 'bridge') continue;
+    const neighbor = tileIds[i - 1] ?? tileIds[i + 1];
+    if (tile.neighbors.indexOf(neighbor) >= 2) continue;
+    const center = raisedCenter(tile);
+    const normal = new THREE.Vector3().copy(tile.normal);
+    const at = rawPts.findIndex(pt => pt.distanceToSquared(center) < 1e-8);
+    if (at < 0) continue;
+    const samples: THREE.Vector3[] = [];
+    for (const [dir, count] of [[-1, -12], [1, 1]]) {
+      const next = rawPts[at + dir];
+      if (!next) {
+        if (dir === -1) samples.push(center.clone().addScaledVector(normal, step * arch(0)));
+        continue;
+      }
+      const tangent = next.clone().sub(center).normalize();
+      for (let k = count; k <= (dir < 0 ? 0 : 12); k++) {
+        const x = Math.abs(k) * 0.55 / 12;
+        samples.push(center.clone().addScaledVector(tangent, step * x).addScaledVector(normal, step * arch(x)));
+      }
+    }
+    rawPts.splice(at, 1, ...samples);
+  }
   return rawPts.length >= 2 ? { points: rawPts, junctions } : null;
 }
 

@@ -1,3 +1,4 @@
+import { canStep, isPairLinked } from './rules';
 import coursesPayload from './courses.json';
 import { getCubeTopology } from './cubeTopology';
 import {
@@ -8,6 +9,8 @@ import {
   PAIR_COLORS,
   PairColorId,
   TileId,
+  TRACKS,
+  GameSnapshot,
 } from './types';
 
 export interface CoursePackMeta {
@@ -18,10 +21,10 @@ export interface CoursePackMeta {
 }
 
 export const COURSE_PACKS: CoursePackMeta[] = [
-  { id: 'cube3', label: 'Cube 3×3', labelZh: '六面 3×3', gridSize: 3 },
-  { id: 'corner4', label: 'Corner 4×4', labelZh: '棱角 4×4', gridSize: 4 },
-  { id: 'meridian4', label: 'Meridian 4×4', labelZh: '子午 4×4', gridSize: 4 },
-  { id: 'master5', label: 'Master 5×5', labelZh: '大师 5×5', gridSize: 5 },
+  { id: 'cube3', label: 'Cube 3×3', labelZh: '初识六面', gridSize: 3 },
+  { id: 'corner4', label: 'Corner 4×4', labelZh: '晶体中继', gridSize: 4 },
+  { id: 'meridian4', label: 'Meridian 4×4', labelZh: '轨道与桥', gridSize: 4 },
+  { id: 'master5', label: 'Master 5×5', labelZh: '棱镜大师', gridSize: 5 },
 ];
 
 export function getPackMeta(pack: CoursePackId): CoursePackMeta {
@@ -35,6 +38,9 @@ export function getPackMeta(pack: CoursePackId): CoursePackMeta {
  */
 export function loadAndValidateCourses(entries: CourseDataEntry[]): CourseDefinition[] {
   return entries.map((raw) => {
+    if (!raw.pairs.length || raw.gridSize !== getPackMeta(raw.pack).gridSize) {
+      throw Error(`Course ${raw.id}: invalid board`);
+    }
     const topo = getCubeTopology(raw.gridSize);
     const blocked = raw.blocked as TileId[];
     const blockedSet = new Set<TileId>();
@@ -46,65 +52,46 @@ export function loadAndValidateCourses(entries: CourseDataEntry[]): CourseDefini
       blockedSet.add(b);
     }
 
-    const usedTiles = new Set<TileId>();
-    const usedColors = new Set<PairColorId>();
-
-    const pairs: CoursePair[] = raw.pairs.map((pairEntry) => {
-      const color = pairEntry.color;
-      if (!PAIR_COLORS[color]) {
-        throw new Error(`Course ${raw.id} (${raw.name}): unknown pair color ${color}`);
+    const tracks = raw.tracks;
+    const fixed = new Set(blockedSet);
+    for (const [id, track] of Object.entries(tracks)) {
+      if (!topo.tiles.has(id as TileId) || fixed.has(id as TileId) || !TRACKS.includes(track!)) {
+        throw Error(`Course ${raw.id}: invalid track ${id}`);
       }
-      if (usedColors.has(color)) {
-        throw new Error(`Course ${raw.id} (${raw.name}): duplicate pair color ${color}`);
+      const tile = topo.tiles.get(id as TileId)!;
+      if (track === 'bridge' && tile.neighbors.some(n => topo.tiles.get(n)!.face !== tile.face)) {
+        throw Error(`Course ${raw.id}: bridge needs an interior tile`);
       }
-      usedColors.add(color);
-
-      const solution = pairEntry.solution as TileId[];
-      if (solution.length < 2) {
-        throw new Error(`Course ${raw.id} (${raw.name}): pair ${color} solution too short`);
+      fixed.add(id as TileId);
+    }
+    const colors = new Set<PairColorId>();
+    const pairs: CoursePair[] = raw.pairs.map(({ color, relay, solution: data }) => {
+      if (!PAIR_COLORS[color] || colors.has(color) || data.length < 2) {
+        throw Error(`Course ${raw.id}: invalid pair ${color}`);
       }
-
-      for (let i = 0; i < solution.length; i++) {
-        const tileId = solution[i];
-        const tile = topo.tiles.get(tileId);
-        if (!tile) {
-          throw new Error(`Course ${raw.id} (${raw.name}): invalid tile ${tileId}`);
-        }
-        if (blockedSet.has(tileId)) {
-          throw new Error(`Course ${raw.id} (${raw.name}): path ${color} hits blocked tile ${tileId}`);
-        }
-        if (usedTiles.has(tileId)) {
-          throw new Error(`Course ${raw.id} (${raw.name}): overlapping tile ${tileId} in ${color}`);
-        }
-        usedTiles.add(tileId);
-
-        if (i > 0) {
-          const prev = topo.tiles.get(solution[i - 1])!;
-          if (!prev.neighbors.includes(tileId)) {
-            throw new Error(
-              `Course ${raw.id} (${raw.name}): non-adjacent step ${solution[i - 1]} -> ${tileId} in ${color}`,
-            );
-          }
-        }
+      colors.add(color);
+      const solution = data as TileId[];
+      const start = solution[0], end = solution.at(-1)!;
+      for (const id of relay === undefined ? [start, end] : [start, relay, end]) {
+        if (!topo.tiles.has(id) || fixed.has(id)) throw Error(`Course ${raw.id}: invalid anchor ${id}`);
+        fixed.add(id);
       }
-
-      return {
-        color,
-        start: solution[0],
-        end: solution[solution.length - 1],
-        solution,
-      };
+      return { color, relay, start, end, solution };
     });
-
-    return {
-      id: raw.id,
-      pack: raw.pack,
-      name: raw.name,
-      nameZh: raw.nameZh,
-      gridSize: raw.gridSize,
-      blocked,
-      pairs,
-    };
+    const course = { ...raw, blocked, pairs };
+    const paths: GameSnapshot['paths'] = {};
+    for (const pair of pairs) {
+      const path = [pair.start];
+      for (const id of pair.solution.slice(1)) {
+        if (!topo.tiles.has(id) || !canStep(course, topo, pair, paths, path, id)) {
+          throw Error(`Course ${raw.id}: illegal step for ${pair.color} at ${id}`);
+        }
+        path.push(id);
+      }
+      if (!isPairLinked(pair, path)) throw Error(`Course ${raw.id}: incomplete solution`);
+      paths[pair.color] = path;
+    }
+    return course;
   });
 }
 

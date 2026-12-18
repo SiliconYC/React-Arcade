@@ -1,6 +1,7 @@
 import { CourseRecord } from './types';
 
-const STORAGE_KEY = 'prism_link_save_v1';
+// Layouts changed. Leave v1 intact for rollback, inherit only preferences.
+const STORAGE_KEY = 'prism_link_save_v2';
 
 export interface SavedProgress {
   lastCourseId: number;
@@ -9,7 +10,7 @@ export interface SavedProgress {
 }
 
 const DEFAULT_PROGRESS: SavedProgress = {
-  lastCourseId: 14, // Launch straight into Course 14 · Split Prism on first visit
+  lastCourseId: 1,
   records: {},
   soundEnabled: true,
 };
@@ -17,10 +18,14 @@ const DEFAULT_PROGRESS: SavedProgress = {
 export function loadProgress(): SavedProgress {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PROGRESS };
+    if (!raw) {
+      const legacy = JSON.parse(window.localStorage.getItem('prism_link_save_v1') || '{}');
+      return { ...DEFAULT_PROGRESS, soundEnabled: legacy?.soundEnabled !== false };
+    }
     const parsed = JSON.parse(raw) as Partial<SavedProgress>;
+    const id = parsed.lastCourseId ?? 1;
     return {
-      lastCourseId: typeof parsed.lastCourseId === 'number' ? parsed.lastCourseId : 14,
+      lastCourseId: Number.isInteger(id) && id >= 1 && id <= 32 ? id : 1,
       records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
       soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
     };

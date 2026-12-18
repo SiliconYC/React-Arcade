@@ -2,14 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CubeCanvas } from './components/CubeCanvas';
 import { GameHud } from './components/GameHud';
 import { StartScreen, StatusPanel, LevelPicker, formatDuration } from '@arcade/game-ui';
-import { findShortStepPath, getCubeTopology } from './game/cubeTopology';
+import { extendStroke, isPairLinked } from './game/rules';
+import { suggest, type Hint } from './game/hints';
+import { getCubeTopology } from './game/cubeTopology';
 import { COURSES, getPackMeta, getCourseById } from './game/levels';
 import { soundEngine } from './game/sound';
 import { loadProgress, recordCourseSolve, saveProgress, SavedProgress } from './game/storage';
 import {
   AppScreen,
   CourseDefinition,
-  CoursePair,
   GameSnapshot,
   InteractionTool,
   PAIR_COLORS,
@@ -26,13 +27,6 @@ function clonePaths(
     if (arr) copy[key] = [...arr];
   }
   return copy;
-}
-
-function isPairLinked(pair: CoursePair, path: TileId[] | undefined): boolean {
-  if (!path || path.length < 2) return false;
-  const first = path[0];
-  const last = path[path.length - 1];
-  return (first === pair.start && last === pair.end) || (first === pair.end && last === pair.start);
 }
 
 export default function App() {
@@ -60,7 +54,12 @@ export default function App() {
 
   const course: CourseDefinition = useMemo(() => getCourseById(courseId), [courseId]);
   const topology = useMemo(() => getCubeTopology(course.gridSize), [course.gridSize]);
-  const blockedSet = useMemo(() => new Set<TileId>(course.blocked), [course.blocked]);
+  const [hint, setHint] = useState<Hint | null>(null);
+  const rules = [
+    course.pairs.some(p => p.relay) && '经过同色晶体',
+    Object.values(course.tracks).some(t => t !== 'bridge') && '沿槽连线',
+    Object.values(course.tracks).includes('bridge') && '桥上桥下直行交叉',
+  ].filter(Boolean).join('，');
   const level = `第 ${course.id} 关 · ${course.nameZh}`;
 
   // Fast refs for synchronous pointer stroke handling without React batch lag
@@ -121,6 +120,7 @@ export default function App() {
       setCourseId(targetCourseId);
       setCenterSignal(n => n + 1);
       setPaths({});
+      setHint(null);
       setActiveColor(null);
       setMoves(0);
       setElapsedSec(0);
@@ -158,6 +158,7 @@ export default function App() {
   );
 
   const commitStrokeUndoIfNeeded = useCallback(() => {
+    setHint(null);
     if (!strokeCommittedRef.current && strokeSnapshotRef.current) {
       const snap = strokeSnapshotRef.current;
       strokeCommittedRef.current = true;
@@ -200,6 +201,7 @@ export default function App() {
         if (!existing) continue;
         const idx = existing.indexOf(tileId);
         if (idx !== -1) {
+          if (course.tracks[tileId] === 'bridge' && idx !== existing.length - 1) continue;
           // Completed lines are lock-protected on their middle tiles so dragging on the cube orbits safely
           if (isPairLinked(pair, existing)) {
             return false;
@@ -227,7 +229,7 @@ export default function App() {
 
       return false;
     },
-    [course.pairs, paused, screen],
+    [course, paused, screen],
   );
 
   const handleTilePointerMove = useCallback(
@@ -280,45 +282,14 @@ export default function App() {
         return;
       }
 
-      const targetEndpoint = workingPath[0] === pair.start ? pair.end : pair.start;
-
-      // Compute occupied tiles from other colors & all other endpoints
-      const blockedByOthers = new Set<TileId>();
-      for (const other of course.pairs) {
-        if (other.color === color) continue;
-        blockedByOthers.add(other.start);
-        blockedByOthers.add(other.end);
-        const otherPath = currentPaths[other.color];
-        if (otherPath) {
-          for (const t of otherPath) blockedByOthers.add(t);
-        }
-      }
-      const inSelf = new Set<TileId>(workingPath);
-
-      const canEnter = (candidate: TileId): boolean => {
-        if (blockedSet.has(candidate)) return false;
-        if (blockedByOthers.has(candidate)) return false;
-        if (inSelf.has(candidate)) return false;
-        return true;
-      };
-
-      const stepPath = findShortStepPath(topology, head, tileId, canEnter, 3);
-      if (!stepPath || stepPath.length === 0) return;
-
-      // Stop right if target endpoint is reached mid-step
-      const trimmedSteps: TileId[] = [];
-      for (const s of stepPath) {
-        trimmedSteps.push(s);
-        if (s === targetEndpoint) break;
-      }
-
+      const nextPath = extendStroke(course, topology, pair, currentPaths, workingPath, tileId);
+      if (!nextPath) return;
       commitStrokeUndoIfNeeded();
       if (anchor) anchor.hasMutated = true;
       lastEndpointTapRef.current = null;
 
-      const nextPath = [...workingPath, ...trimmedSteps];
       const nextPaths = { ...currentPaths, [color]: nextPath };
-      const nextMoves = movesRef.current + trimmedSteps.length;
+      const nextMoves = movesRef.current + nextPath.length - workingPath.length;
 
       pathsRef.current = nextPaths;
       movesRef.current = nextMoves;
@@ -337,7 +308,7 @@ export default function App() {
         soundEngine.playStep(nextPath.length);
       }
     },
-    [blockedSet, commitStrokeUndoIfNeeded, completeCourse, course.pairs, topology],
+    [commitStrokeUndoIfNeeded, completeCourse, course, topology],
   );
 
   const handleStrokeEnd = useCallback(() => {
@@ -390,7 +361,8 @@ export default function App() {
   }, [commitStrokeUndoIfNeeded]);
 
   const handleUndo = useCallback(() => {
-    if (undoStack.length === 0) return;
+    if (undoStack.length === 0 || activeColorRef.current) return;
+    setHint(null);
     const last = undoStack[undoStack.length - 1];
     setUndoStack((prev) => prev.slice(0, -1));
     pathsRef.current = last.paths;
@@ -404,53 +376,11 @@ export default function App() {
   }, [undoStack]);
 
   const handleHint = useCallback(() => {
-    if (solvedRef.current) return;
-
-    // Pick first unlinked pair (or first pair whose path differs from verified solution)
-    const currentPaths = pathsRef.current;
-    const targetPair =
-      course.pairs.find((p) => !isPairLinked(p, currentPaths[p.color])) ??
-      course.pairs.find((p) => {
-        const cur = currentPaths[p.color];
-        if (!cur || cur.length !== p.solution.length) return true;
-        return cur.some((t, i) => t !== p.solution[i]);
-      });
-
-    if (!targetPair) return;
-
-    // Save undo snapshot
-    setUndoStack((prev) => [
-      ...prev.slice(-49),
-      { paths: clonePaths(currentPaths), moves: movesRef.current },
-    ]);
-
-    const solutionSet = new Set<TileId>(targetPair.solution);
-    const nextPaths = clonePaths(currentPaths);
-
-    // Clear any conflicting other paths colliding with the verified hint path
-    for (const other of course.pairs) {
-      if (other.color === targetPair.color) continue;
-      const otherPath = nextPaths[other.color];
-      if (otherPath && otherPath.some((t) => solutionSet.has(t))) {
-        delete nextPaths[other.color];
-      }
-    }
-
-    nextPaths[targetPair.color] = [...targetPair.solution];
-    const nextMoves = movesRef.current + Math.max(1, targetPair.solution.length - 1);
-
-    pathsRef.current = nextPaths;
-    movesRef.current = nextMoves;
-    setPaths(nextPaths);
-    setMoves(nextMoves);
-
-    const allLinked = course.pairs.every((p) => isPairLinked(p, nextPaths[p.color]));
-    if (allLinked) {
-      completeCourse(nextMoves);
-    } else {
-      soundEngine.playLink();
-    }
-  }, [completeCourse, course.pairs]);
+    if (solvedRef.current || activeColorRef.current) return;
+    const board = pathsRef.current;
+    setHint(prev => suggest(course, board, prev));
+    soundEngine.playClick();
+  }, [course]);
 
   const handleCenter = useCallback(() => {
     soundEngine.playClick();
@@ -539,6 +469,7 @@ export default function App() {
         <CubeCanvas
           course={course}
           paths={paths}
+          hint={hint}
           activeColor={activeColor}
           tool={!paused ? tool : 'orbit'}
           autoRotate={solved && !victoryDismissed}
@@ -586,7 +517,7 @@ export default function App() {
           {...menu}
           state={paused ? 'paused' : 'victory'}
           stats={stats}
-          tip={paused ? '拖动空白处旋转魔方，双击端点清除连线。' : undefined}
+          tip={paused ? (rules ? rules + '。提示只预览路线。' : '拖空白处旋转，双击端点清线。提示只预览路线。') : undefined}
           onResume={() => paused ? setPaused(false) : setVictoryDismissed(true)}
           onRestart={handleReplay}
           onNext={solved && !paused && course !== COURSES.at(-1) ? handleNextCourse : undefined}
@@ -601,8 +532,8 @@ export default function App() {
           total={COURSES.length}
           rules={[
             '拖动端点连接同色圆点，全部连通即可过关。',
-            '拖动空白处旋转魔方。连线可跨棱边，不能交叉或穿过障碍。',
-            '双击端点清除连线，点「提示」自动连一对。',
+            '拖空白处旋转，双击端点清线。点提示逐段预览。',
+            '经过同色晶体，沿槽行进，仅在桥上直行交叉。',
           ]}
           onStart={() => startCourse(course.id)}
         />

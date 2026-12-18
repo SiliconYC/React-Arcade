@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { isPairLinked } from '../game/rules';
+import type { Hint } from '../game/hints';
+import { makeRelay, makeTrack } from '../game/specialTiles';
 import { getCubeTopology } from '../game/cubeTopology';
 import {
   createBlockerTexture,
@@ -27,6 +30,7 @@ import {
 } from '../game/types';
 
 export interface CubeCanvasProps {
+  hint: Hint | null;
   course: CourseDefinition;
   paths: Partial<Record<PairColorId, TileId[]>>;
   activeColor: PairColorId | null;
@@ -91,6 +95,7 @@ function orientMatrixForTile(tile: TileGeometryInfo, offsetAlongNormal: number):
 }
 
 export function CubeCanvas({
+  hint,
   course,
   paths,
   activeColor,
@@ -128,6 +133,7 @@ export function CubeCanvas({
       activeColor: PairColorId | null,
     ) => void;
     triggerCenter: () => void;
+    showHint: (hint: Hint | null) => void;
     setAutoRotate: (enabled: boolean) => void;
   } | null>(null);
 
@@ -328,6 +334,11 @@ export function CubeCanvas({
       });
     });
 
+    const rail = new THREE.MeshStandardMaterial({ color: 0x739ab8, metalness: 0.46, roughness: 0.29 });
+    const groove = new THREE.MeshStandardMaterial({ color: 0x14213d, roughness: 0.48 });
+    const previewMat = new THREE.MeshBasicMaterial({ toneMapped: false });
+    const preview = new THREE.Group();
+    cubeRoot.add(preview);
     const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
     // Dynamic disposables tracking
@@ -425,7 +436,17 @@ export function CubeCanvas({
           boardGroup.add(decal);
         }
 
-        // Invisible pinpoint raycast hit plane slightly above surface
+        const track = nextCourse.tracks[tile.id];
+        const relay = nextCourse.pairs.find(p => p.relay === tile.id);
+        const detail = track ? makeTrack(track, step, rail, groove) :
+          relay ? makeRelay(step, pairTubeMaterials[relay.color], pairCapMaterials[relay.color]) : null;
+        if (detail) {
+          detail.traverse(child => {
+            if (child instanceof THREE.Mesh) boardDisposables.push(child.geometry);
+          });
+          detail.applyMatrix4(mat4);
+          boardGroup.add(detail);
+        }
         const hitMesh = new THREE.Mesh(hitPlaneGeo, hitMat);
         const hMat = orientMatrixForTile(tile, surfaceH + 0.028);
         hitMesh.applyMatrix4(hMat);
@@ -460,6 +481,9 @@ export function CubeCanvas({
           body.castShadow = !isSoftwareGl;
           body.receiveShadow = !isSoftwareGl;
           puckGroup.add(body);
+          // The raised puck extends past the touch plane at shallow angles.
+          body.userData.tileId = endId;
+          hitMeshes.push(body);
 
           const cap = new THREE.Mesh(capGeo, pairCapMaterials[pair.color]);
           cap.position.z = puckHeight + 0.0012;
@@ -503,11 +527,7 @@ export function CubeCanvas({
 
       for (const pair of currentCourse.pairs) {
         const path = currentPaths[pair.color];
-        const isLinked =
-          !!path &&
-          path.length >= 2 &&
-          ((path[0] === pair.start && path[path.length - 1] === pair.end) ||
-            (path[0] === pair.end && path[path.length - 1] === pair.start));
+        const isLinked = isPairLinked(pair, path);
 
         // Update endpoint completion halo
         const halos = endpointHalos.get(pair.color);
@@ -539,6 +559,7 @@ export function CubeCanvas({
             currentCourse.gridSize,
             startIsPuck,
             endIsPuck,
+            currentCourse.tracks,
           );
           if (built) {
             // Twist-free parallel-transport tube with rounded hemispherical cap on open drawing heads
@@ -673,6 +694,43 @@ export function CubeCanvas({
 
     // Smooth recenter animation state
     let recenterActive = false;
+    const cameraGoal = defaultCameraPos.clone();
+    const identity = new THREE.Quaternion();
+    const previewGeos: THREE.BufferGeometry[] = [];
+    const showHint = (hint: Hint | null) => {
+      clearGroupAndGeos(preview, previewGeos);
+      if (!hint) return;
+      const board = stateRef.current.course;
+      const { tiles } = getCubeTopology(board.gridSize);
+      const { step } = getSurfaceMetrics(board.gridSize);
+      const pair = board.pairs.find(p => p.color === hint.color)!;
+      const isEnd = (id: TileId) => id === pair.start || id === pair.end;
+      const built = buildSeamlessPathData(hint.tiles, tiles, board.gridSize,
+        isEnd(hint.tiles[0]), isEnd(hint.tiles.at(-1)!), board.tracks);
+      if (!built) return;
+      const curve = new THREE.CurvePath<THREE.Vector3>();
+      for (let i = 1; i < built.points.length; i++) {
+        curve.add(new THREE.LineCurve3(built.points[i - 1], built.points[i]));
+      }
+      previewMat.color.set(PAIR_COLORS[hint.color].hex);
+      const dot = new THREE.SphereGeometry(step * 0.076, 12, 8);
+      previewGeos.push(dot);
+      const points = curve.getSpacedPoints(Math.ceil(curve.getLength() / (step * 0.23)));
+      points.forEach((pt, i) => {
+        const bead = new THREE.Mesh(dot, previewMat);
+        bead.position.copy(pt);
+        bead.scale.setScalar(0.73 + i / points.length * 0.55);
+        preview.add(bead);
+      });
+      // Reveal hidden segments without disturbing an already useful view.
+      const normals = hint.tiles.map(t => new THREE.Vector3().copy(tiles.get(t)!.normal));
+      if (normals.some(n => n.dot(camera.position) < 2)) {
+        cameraGoal.set(0, 0, 0);
+        for (const n of normals) cameraGoal.add(n);
+        cameraGoal.addScaledVector(defaultCameraPos, 0.055).setLength(camera.position.length());
+        recenterActive = true;
+      }
+    };
     let autoRotateEnabled = stateRef.current.autoRotate;
 
     controls.addEventListener('start', () => {
@@ -707,7 +765,9 @@ export function CubeCanvas({
     sceneApiRef.current = {
       rebuildBoard,
       rebuildPaths,
+      showHint,
       triggerCenter: () => {
+        cameraGoal.copy(defaultCameraPos);
         recenterActive = true;
       },
       setAutoRotate: (enabled: boolean) => {
@@ -757,11 +817,14 @@ export function CubeCanvas({
       }
 
       if (recenterActive) {
-        const targetPos = defaultCameraPos;
+        const targetPos = cameraGoal;
         const lambda = 7.5;
-        camera.position.x = THREE.MathUtils.damp(camera.position.x, targetPos.x, lambda, dt);
-        camera.position.y = THREE.MathUtils.damp(camera.position.y, targetPos.y, lambda, dt);
-        camera.position.z = THREE.MathUtils.damp(camera.position.z, targetPos.z, lambda, dt);
+        // Interpolate on a sphere so a hint on the opposite face never
+        // sends the camera through the cube.
+        const distance = THREE.MathUtils.damp(camera.position.length(), targetPos.length(), lambda, dt);
+        _quat.setFromUnitVectors(_vecA.copy(camera.position).normalize(), _vecB.copy(targetPos).normalize());
+        _quat.slerp(identity, Math.exp(-lambda * dt));
+        camera.position.applyQuaternion(_quat).setLength(distance);
         controls.target.x = THREE.MathUtils.damp(controls.target.x, 0, lambda, dt);
         controls.target.y = THREE.MathUtils.damp(controls.target.y, -0.04, lambda, dt);
         controls.target.z = THREE.MathUtils.damp(controls.target.z, 0, lambda, dt);
@@ -816,6 +879,10 @@ export function CubeCanvas({
       blockedTileMat.dispose();
       blockerDecalMat.dispose();
       collarMat.dispose();
+      clearGroupAndGeos(preview, previewGeos);
+      previewMat.dispose();
+      rail.dispose();
+      groove.dispose();
       hitMat.dispose();
       envRT.dispose();
 
@@ -839,6 +906,10 @@ export function CubeCanvas({
   useEffect(() => {
     sceneApiRef.current?.rebuildPaths(course, paths, activeColor);
   }, [course, paths, activeColor]);
+
+  useEffect(() => {
+    sceneApiRef.current?.showHint(hint);
+  }, [hint, course]);
 
   // Trigger smooth camera recenter
   useEffect(() => {

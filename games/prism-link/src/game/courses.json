@@ -1,16 +1,144 @@
 {
-  "version": 1,
+  "version": 2,
   "courses": [
     {
       "id": 1,
       "pack": "cube3",
-      "name": "First Orbit",
+      "name": "同色相连",
+      "nameZh": "同色相连",
+      "gridSize": 3,
+      "blocked": [],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "solution": [
+            "left:0:0",
+            "left:0:1",
+            "left:0:2"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "right:1:0",
+            "right:1:1",
+            "right:1:2"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "top:0:0",
+            "top:0:1",
+            "top:0:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "pack": "cube3",
+      "name": "跨过棱边",
+      "nameZh": "跨过棱边",
+      "gridSize": 3,
+      "blocked": [
+        "left:2:1"
+      ],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "solution": [
+            "left:1:0",
+            "left:1:1",
+            "left:1:2",
+            "right:1:0",
+            "right:1:1"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "top:1:0",
+            "top:1:1",
+            "top:2:1",
+            "left:0:1"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "top:0:1",
+            "top:0:2",
+            "right:0:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "pack": "cube3",
+      "name": "转到背面",
+      "nameZh": "转到背面",
+      "gridSize": 3,
+      "blocked": [
+        "top:1:1",
+        "right:1:2"
+      ],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "solution": [
+            "left:1:1",
+            "left:1:0",
+            "backLeft:1:2",
+            "backLeft:1:1",
+            "backLeft:0:1"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "right:1:0",
+            "right:1:1",
+            "right:2:1",
+            "right:2:2",
+            "backRight:2:0",
+            "backRight:1:0"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "top:1:0",
+            "top:2:0",
+            "top:2:1",
+            "top:2:2"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "left:2:0",
+            "left:2:1",
+            "bottom:0:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "pack": "cube3",
+      "name": "初环六面",
       "nameZh": "初环六面",
       "gridSize": 3,
       "blocked": [
         "backLeft:0:0",
         "top:2:2"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
@@ -18,8 +146,7 @@
             "right:0:0",
             "left:0:2",
             "left:0:1",
-            "top:2:1",
-            "top:2:0",
+            "left:0:0",
             "backLeft:0:2",
             "backLeft:1:2"
           ]
@@ -28,11 +155,8 @@
           "color": "orange",
           "solution": [
             "backRight:2:0",
-            "bottom:2:2",
-            "bottom:1:2",
-            "bottom:1:1",
-            "bottom:1:0",
-            "bottom:2:0",
+            "backRight:2:1",
+            "backRight:2:2",
             "backLeft:2:0"
           ]
         },
@@ -50,217 +174,14 @@
           "color": "purple",
           "solution": [
             "top:1:0",
-            "top:0:0",
-            "backRight:0:2",
-            "backRight:0:1",
-            "backRight:1:1",
-            "backRight:2:1",
-            "bottom:2:1"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "pack": "cube3",
-      "name": "Polar Seam",
-      "nameZh": "极地交缝",
-      "gridSize": 3,
-      "blocked": [
-        "backRight:2:1",
-        "backLeft:2:0",
-        "right:2:0"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "bottom:1:2",
-            "bottom:2:2",
-            "backRight:2:0",
-            "backRight:1:0",
-            "backRight:1:1"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "backLeft:0:0",
-            "backRight:0:2"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "backLeft:1:0",
-            "backRight:1:2",
-            "backRight:2:2",
-            "bottom:2:0",
-            "bottom:2:1",
-            "bottom:1:1",
-            "bottom:0:1",
-            "left:2:1",
-            "left:1:1"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "right:0:1",
-            "right:0:0",
-            "right:1:0",
-            "left:1:2",
-            "left:2:2",
-            "bottom:0:2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "pack": "cube3",
-      "name": "Sixfold Fold",
-      "nameZh": "六面折叠",
-      "gridSize": 3,
-      "blocked": [
-        "left:2:2",
-        "bottom:0:0",
-        "backLeft:1:1"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "right:0:1",
-            "right:1:1",
-            "right:1:0",
-            "left:1:2",
-            "left:1:1",
-            "left:1:0",
-            "backLeft:1:2",
-            "backLeft:0:2"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "left:0:2",
-            "left:0:1",
-            "top:2:1",
             "top:1:1",
             "top:1:2",
-            "top:0:2",
-            "backRight:0:0"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "bottom:1:0",
-            "backLeft:2:1",
-            "backLeft:2:2",
-            "left:2:0",
-            "left:2:1",
-            "bottom:0:1",
-            "bottom:0:2",
-            "right:2:0"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "top:0:0",
-            "backLeft:0:0",
-            "backLeft:1:0",
-            "backRight:1:2",
-            "backRight:1:1",
-            "backRight:1:0"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backLeft:2:0",
-            "backRight:2:2",
-            "backRight:2:1",
-            "backRight:2:0",
-            "right:2:2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "pack": "cube3",
-      "name": "Equator Loop",
-      "nameZh": "赤道回环",
-      "gridSize": 3,
-      "blocked": [
-        "backRight:0:2",
-        "bottom:1:1",
-        "right:1:0",
-        "backLeft:1:2"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "top:0:1",
-            "backRight:0:1",
-            "backRight:0:0",
-            "right:0:2",
             "right:0:1",
-            "right:0:0",
-            "left:0:2",
-            "left:1:2"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "bottom:2:0",
-            "bottom:2:1",
-            "backRight:2:1",
-            "backRight:2:0",
+            "right:0:2",
+            "right:1:2",
             "right:2:2",
-            "right:1:2"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "backRight:1:0",
-            "backRight:1:1",
-            "backRight:1:2",
-            "backLeft:1:0",
-            "backLeft:0:0",
-            "top:0:0",
-            "top:1:0",
-            "top:2:0"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "backLeft:1:1",
-            "backLeft:2:1",
-            "bottom:1:0"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backLeft:2:2",
-            "bottom:0:0",
-            "bottom:0:1",
-            "left:2:1",
-            "left:2:2",
-            "right:2:0"
+            "bottom:2:2",
+            "bottom:2:1"
           ]
         }
       ]
@@ -268,7 +189,7 @@
     {
       "id": 5,
       "pack": "cube3",
-      "name": "Antipode",
+      "name": "对跖星轨",
       "nameZh": "对跖星轨",
       "gridSize": 3,
       "blocked": [
@@ -277,6 +198,7 @@
         "right:2:2",
         "backLeft:1:0"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
@@ -293,12 +215,10 @@
           "color": "orange",
           "solution": [
             "top:0:2",
-            "right:0:2",
-            "right:0:1",
-            "right:0:0",
-            "top:2:2",
+            "top:1:2",
+            "top:1:1",
             "top:2:1",
-            "left:0:1",
+            "top:2:0",
             "left:0:0",
             "left:1:0"
           ]
@@ -308,9 +228,7 @@
           "solution": [
             "bottom:2:1",
             "bottom:2:0",
-            "backLeft:2:0",
-            "backLeft:2:1",
-            "backLeft:2:2",
+            "bottom:1:0",
             "bottom:0:0"
           ]
         },
@@ -322,7 +240,7 @@
             "top:0:0",
             "top:1:0",
             "backLeft:0:1",
-            "backLeft:1:1",
+            "backLeft:0:2",
             "backLeft:1:2"
           ]
         },
@@ -331,9 +249,8 @@
           "solution": [
             "left:1:1",
             "left:1:2",
-            "right:1:0",
-            "right:1:1",
-            "right:2:1",
+            "left:2:2",
+            "bottom:0:2",
             "bottom:1:2",
             "bottom:2:2",
             "backRight:2:0"
@@ -344,71 +261,62 @@
     {
       "id": 6,
       "pack": "cube3",
-      "name": "Bevel Lock",
-      "nameZh": "斜角暗锁",
+      "name": "让路",
+      "nameZh": "让路",
       "gridSize": 3,
       "blocked": [
-        "backLeft:1:2",
-        "right:2:2",
-        "top:2:0",
-        "top:0:0",
-        "bottom:0:0"
+        "backRight:0:0",
+        "backRight:1:0",
+        "backLeft:0:0"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
           "solution": [
-            "backLeft:1:0",
-            "backLeft:1:1",
-            "backLeft:0:1",
-            "backLeft:0:2",
-            "left:0:0",
-            "left:0:1",
-            "top:2:1"
+            "top:1:1",
+            "top:1:2",
+            "top:2:2",
+            "left:0:2",
+            "left:1:2",
+            "left:2:2",
+            "left:2:1",
+            "bottom:0:1",
+            "bottom:0:0",
+            "bottom:1:0",
+            "bottom:2:0"
           ]
         },
         {
           "color": "orange",
           "solution": [
-            "bottom:1:0",
-            "backLeft:2:1",
-            "backLeft:2:2",
-            "left:2:0",
-            "left:1:0",
-            "left:1:1"
+            "right:0:0",
+            "right:0:1",
+            "right:0:2",
+            "top:0:2",
+            "top:0:1"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "backRight:0:1",
-            "top:0:1",
-            "top:0:2",
-            "right:0:2",
-            "right:1:2",
-            "right:1:1",
-            "right:2:1"
+            "left:1:1",
+            "left:0:1",
+            "top:2:1",
+            "top:2:0",
+            "top:1:0",
+            "top:0:0",
+            "backRight:0:2"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "backRight:0:0",
-            "backRight:1:0",
-            "backRight:2:0",
-            "bottom:2:2",
-            "bottom:1:2",
-            "bottom:0:2"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backLeft:0:0",
-            "backRight:0:2",
-            "backRight:1:2",
-            "backRight:1:1",
-            "backRight:2:1"
+            "backLeft:1:0",
+            "backLeft:1:1",
+            "backLeft:1:2",
+            "left:1:0",
+            "left:2:0"
           ]
         }
       ]
@@ -416,7 +324,78 @@
     {
       "id": 7,
       "pack": "cube3",
-      "name": "Hexa Weave",
+      "name": "斜角暗锁",
+      "nameZh": "斜角暗锁",
+      "gridSize": 3,
+      "blocked": [
+        "backRight:1:0",
+        "bottom:0:2",
+        "backLeft:1:2",
+        "right:2:1"
+      ],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "solution": [
+            "backRight:0:0",
+            "top:0:2",
+            "top:1:2",
+            "top:1:1",
+            "top:1:0",
+            "top:2:0",
+            "backLeft:0:2"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "left:2:1",
+            "left:2:0",
+            "backLeft:2:2",
+            "backLeft:2:1"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "backLeft:1:1",
+            "backLeft:1:0",
+            "backRight:1:2",
+            "backRight:0:2"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "bottom:1:2",
+            "bottom:2:2",
+            "right:2:2",
+            "right:1:2",
+            "right:1:1",
+            "right:1:0"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "bottom:2:0",
+            "bottom:2:1",
+            "backRight:2:1",
+            "backRight:1:1",
+            "backRight:0:1",
+            "top:0:1",
+            "top:0:0",
+            "backLeft:0:0",
+            "backLeft:0:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "pack": "cube3",
+      "name": "六面经纬",
       "nameZh": "六面经纬",
       "gridSize": 3,
       "blocked": [
@@ -424,6 +403,7 @@
         "right:0:2",
         "bottom:0:1"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
@@ -463,10 +443,9 @@
           "solution": [
             "left:1:0",
             "left:0:0",
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "backLeft:0:0",
-            "top:0:0",
+            "top:2:0",
+            "top:1:0",
+            "top:1:1",
             "top:0:1",
             "backRight:0:1"
           ]
@@ -486,92 +465,9 @@
           "color": "rose",
           "solution": [
             "left:1:2",
-            "right:1:0",
-            "right:0:0",
-            "right:0:1",
-            "top:1:2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 8,
-      "pack": "cube3",
-      "name": "Cube Crown",
-      "nameZh": "魔方王冠",
-      "gridSize": 3,
-      "blocked": [
-        "left:1:1",
-        "backLeft:1:2",
-        "backRight:1:1",
-        "backLeft:0:0"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "bottom:2:2",
-            "right:2:2",
-            "right:2:1",
-            "right:2:0",
-            "bottom:0:2",
-            "bottom:0:1"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "backRight:2:1",
-            "backRight:2:0",
-            "backRight:1:0",
-            "backRight:0:0",
-            "right:0:2",
-            "right:0:1",
-            "top:1:2",
-            "top:2:2"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "backLeft:2:2",
-            "left:2:0",
-            "left:1:0",
-            "left:0:0",
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "top:1:0"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "right:1:2",
-            "right:1:1",
-            "right:1:0",
-            "left:1:2",
-            "left:2:2",
-            "left:2:1"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backLeft:1:1",
-            "backLeft:1:0",
-            "backRight:1:2",
-            "backRight:0:2",
-            "backRight:0:1"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "right:0:0",
             "left:0:2",
-            "left:0:1",
-            "top:2:1",
-            "top:2:0"
+            "top:2:2",
+            "top:1:2"
           ]
         }
       ]
@@ -579,73 +475,56 @@
     {
       "id": 9,
       "pack": "corner4",
-      "name": "Ivory Step",
-      "nameZh": "象牙阶梯",
+      "name": "必经同色晶体",
+      "nameZh": "必经同色晶体",
       "gridSize": 4,
       "blocked": [
-        "backLeft:3:3",
-        "bottom:2:3",
-        "top:0:3",
-        "right:2:3"
+        "top:1:2",
+        "right:1:1",
+        "left:2:0"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
+          "relay": "left:2:2",
           "solution": [
+            "left:1:0",
+            "left:1:1",
+            "left:1:2",
             "left:2:2",
             "left:2:3",
-            "right:2:0",
-            "right:2:1",
-            "right:2:2",
-            "right:1:2",
-            "right:1:3",
-            "backRight:1:0"
+            "left:1:3"
           ]
         },
         {
           "color": "orange",
           "solution": [
-            "top:3:0",
-            "top:2:0",
-            "top:1:0",
-            "top:0:0",
-            "backLeft:0:0",
-            "backLeft:1:0"
+            "right:1:0",
+            "right:2:0",
+            "right:2:1",
+            "right:2:2",
+            "right:2:3",
+            "right:3:3"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "right:3:3",
-            "bottom:3:3",
-            "bottom:3:2",
-            "bottom:2:2",
-            "bottom:1:2",
-            "bottom:1:3"
+            "top:1:0",
+            "top:1:1",
+            "top:2:1",
+            "top:2:2",
+            "top:2:3"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "backLeft:3:2",
-            "bottom:1:0",
-            "bottom:0:0",
-            "left:3:0",
             "left:3:1",
             "left:3:2",
-            "bottom:0:2"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backRight:0:1",
-            "backRight:0:0",
-            "right:0:3",
-            "right:0:2",
-            "top:1:3",
-            "top:1:2",
-            "top:2:2"
+            "bottom:0:2",
+            "bottom:1:2"
           ]
         }
       ]
@@ -653,86 +532,75 @@
     {
       "id": 10,
       "pack": "corner4",
-      "name": "Ridge Runner",
-      "nameZh": "棱脊穿梭",
+      "name": "分裂棱镜",
+      "nameZh": "分裂棱镜",
       "gridSize": 4,
       "blocked": [
-        "backLeft:2:2",
-        "backLeft:2:3",
-        "top:0:1",
-        "bottom:0:0",
-        "right:0:0"
+        "right:1:0",
+        "left:3:1",
+        "top:1:2",
+        "backRight:1:1",
+        "bottom:2:2"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
           "solution": [
+            "right:2:1",
+            "right:2:0",
+            "left:2:3",
             "left:1:3",
-            "right:1:0",
+            "left:1:2",
+            "left:0:2",
+            "left:0:1",
+            "top:3:1",
+            "top:2:1"
+          ]
+        },
+        {
+          "color": "orange",
+          "relay": "top:0:3",
+          "solution": [
             "right:1:1",
             "right:0:1",
             "top:2:3",
             "top:1:3",
             "top:0:3",
-            "backRight:0:0",
-            "backRight:1:0",
-            "backRight:2:0"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
             "top:0:2",
-            "top:1:2",
-            "top:1:1",
-            "top:1:0",
-            "top:0:0",
-            "backLeft:0:0",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:3:0"
+            "top:0:1"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "bottom:0:2",
-            "left:3:2",
-            "left:2:2",
-            "left:2:3",
-            "right:2:0",
-            "right:2:1",
-            "right:2:2",
+            "right:3:1",
+            "right:3:2",
+            "right:3:3",
             "right:2:3"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "backLeft:0:1",
-            "backLeft:1:1",
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "bottom:2:0",
-            "bottom:3:0",
-            "bottom:3:1",
-            "bottom:3:2",
-            "backRight:3:1",
-            "backRight:3:0"
+            "left:2:0",
+            "left:2:1",
+            "left:2:2",
+            "left:3:2",
+            "left:3:3",
+            "right:3:0"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:1:2",
-            "backLeft:1:3",
+            "left:1:1",
             "left:1:0",
-            "left:2:0",
-            "left:3:0",
-            "backLeft:3:3",
-            "backLeft:3:2"
+            "left:0:0",
+            "top:3:0",
+            "top:2:0",
+            "top:1:0",
+            "top:0:0"
           ]
         }
       ]
@@ -740,43 +608,43 @@
     {
       "id": 11,
       "pack": "corner4",
-      "name": "Twin Pillars",
-      "nameZh": "双柱回廊",
+      "name": "远岸",
+      "nameZh": "远岸",
       "gridSize": 4,
       "blocked": [
-        "backLeft:0:3",
-        "top:0:3",
-        "top:3:1",
-        "backRight:1:0",
-        "right:3:2",
-        "left:1:1"
+        "backRight:0:0",
+        "right:2:0",
+        "right:2:3",
+        "top:1:0",
+        "backLeft:2:0",
+        "backLeft:0:3"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
+          "relay": "top:3:3",
           "solution": [
-            "top:1:3",
-            "right:0:2",
-            "right:0:3",
-            "backRight:0:0",
-            "backRight:0:1",
-            "backRight:1:1",
-            "backRight:2:1",
-            "backRight:2:2",
-            "backRight:3:2"
+            "right:2:2",
+            "right:2:1",
+            "right:1:1",
+            "right:1:0",
+            "right:0:0",
+            "top:3:3",
+            "top:2:3",
+            "top:1:3"
           ]
         },
         {
           "color": "orange",
           "solution": [
-            "right:2:1",
-            "right:3:1",
-            "bottom:1:3",
-            "bottom:2:3",
-            "bottom:3:3",
-            "right:3:3",
-            "right:2:3",
-            "backRight:2:0"
+            "bottom:0:2",
+            "bottom:1:2",
+            "bottom:2:2",
+            "bottom:3:2",
+            "backRight:3:1",
+            "backRight:2:1",
+            "backRight:1:1"
           ]
         },
         {
@@ -784,40 +652,38 @@
           "solution": [
             "backLeft:2:3",
             "backLeft:2:2",
-            "backLeft:1:2",
-            "backLeft:0:2",
-            "top:2:0",
-            "top:3:0",
-            "left:0:0",
-            "left:0:1"
+            "backLeft:2:1",
+            "backLeft:1:1",
+            "backLeft:1:0",
+            "backLeft:0:0",
+            "top:0:0",
+            "top:0:1",
+            "top:1:1"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "bottom:1:0",
-            "backLeft:3:2",
-            "backLeft:3:1",
-            "backLeft:2:1",
-            "backLeft:1:1",
-            "backLeft:0:1",
-            "top:1:0",
-            "top:1:1",
-            "top:1:2",
-            "top:2:2"
+            "backLeft:0:2",
+            "backLeft:1:2",
+            "backLeft:1:3",
+            "left:1:0",
+            "left:2:0",
+            "left:3:0",
+            "bottom:0:0",
+            "bottom:1:0"
           ]
         },
         {
           "color": "gold",
           "solution": [
+            "top:2:0",
+            "top:3:0",
+            "left:0:0",
+            "left:0:1",
+            "left:1:1",
             "left:2:1",
-            "left:2:2",
-            "left:1:2",
-            "left:0:2",
-            "top:3:2",
-            "top:3:3",
-            "top:2:3",
-            "right:0:1"
+            "left:3:1"
           ]
         }
       ]
@@ -825,96 +691,94 @@
     {
       "id": 12,
       "pack": "corner4",
-      "name": "Folded Loom",
-      "nameZh": "折面织机",
+      "name": "星光接力",
+      "nameZh": "星光接力",
       "gridSize": 4,
       "blocked": [
-        "left:3:2",
-        "left:0:0",
-        "bottom:3:1",
-        "bottom:3:3",
-        "backLeft:3:0"
+        "left:1:1",
+        "right:1:0",
+        "top:1:0",
+        "backRight:0:1",
+        "bottom:2:0",
+        "right:0:0",
+        "backRight:3:2"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
+          "relay": "top:3:3",
           "solution": [
-            "bottom:1:2",
-            "bottom:0:2",
-            "bottom:0:1",
-            "left:3:1",
-            "left:2:1",
-            "left:2:0",
-            "backLeft:2:3",
-            "backLeft:3:3"
+            "top:0:3",
+            "top:1:3",
+            "top:2:3",
+            "top:3:3",
+            "top:3:2",
+            "top:2:2",
+            "top:2:1",
+            "top:1:1",
+            "top:0:1",
+            "top:0:0",
+            "backRight:0:3",
+            "backRight:1:3"
           ]
         },
         {
           "color": "orange",
+          "relay": "right:2:0",
           "solution": [
-            "top:3:1",
-            "left:0:1",
-            "left:0:2",
-            "left:1:2",
-            "left:2:2",
-            "left:2:3",
             "left:3:3",
-            "bottom:0:3",
-            "bottom:1:3"
+            "right:3:0",
+            "right:2:0",
+            "right:2:1",
+            "right:2:2",
+            "right:2:3",
+            "backRight:2:0",
+            "backRight:2:1",
+            "backRight:2:2"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "backRight:1:0",
-            "right:1:3",
-            "right:1:2",
-            "right:2:2",
-            "right:3:2",
-            "right:3:3",
-            "backRight:3:0",
-            "backRight:3:1",
-            "bottom:3:2"
+            "left:0:3",
+            "left:1:3",
+            "left:2:3",
+            "left:2:2",
+            "left:2:1",
+            "left:2:0",
+            "backLeft:2:3",
+            "backLeft:1:3",
+            "backLeft:0:3"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "right:2:0",
-            "right:1:0",
-            "left:1:3",
-            "left:0:3",
-            "top:3:3",
-            "top:3:2",
-            "top:2:2",
-            "top:1:2",
-            "top:0:2",
-            "backRight:0:1"
+            "left:1:2",
+            "left:0:2",
+            "left:0:1",
+            "top:3:1"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "left:1:0",
-            "backLeft:1:3",
-            "backLeft:0:3",
-            "top:3:0",
-            "top:2:0",
-            "top:2:1",
-            "top:1:1",
-            "top:0:1"
+            "backRight:2:3",
+            "backRight:3:3",
+            "bottom:3:0",
+            "bottom:3:1",
+            "bottom:2:1",
+            "bottom:1:1"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "backLeft:2:2",
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "bottom:2:0",
-            "bottom:3:0",
-            "backRight:3:3",
-            "backRight:3:2"
+            "backLeft:1:2",
+            "backLeft:1:1",
+            "backLeft:1:0",
+            "backLeft:0:0"
           ]
         }
       ]
@@ -922,7 +786,305 @@
     {
       "id": 13,
       "pack": "corner4",
-      "name": "Glass Terrace",
+      "name": "轨道绳结",
+      "nameZh": "轨道绳结",
+      "gridSize": 4,
+      "blocked": [
+        "backRight:1:0",
+        "top:3:1",
+        "bottom:2:2",
+        "backLeft:1:1",
+        "bottom:1:0",
+        "right:1:3",
+        "backLeft:1:0"
+      ],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "relay": "left:2:0",
+          "solution": [
+            "left:0:0",
+            "left:1:0",
+            "left:2:0",
+            "left:2:1",
+            "left:3:1",
+            "bottom:0:1"
+          ]
+        },
+        {
+          "color": "orange",
+          "relay": "backRight:3:2",
+          "solution": [
+            "right:3:3",
+            "right:2:3",
+            "right:2:2",
+            "right:1:2",
+            "right:0:2",
+            "right:0:3",
+            "backRight:0:0",
+            "backRight:0:1",
+            "backRight:0:2",
+            "backRight:1:2",
+            "backRight:2:2",
+            "backRight:3:2",
+            "backRight:3:1",
+            "backRight:2:1",
+            "backRight:2:0"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "right:0:1",
+            "right:1:1",
+            "right:2:1",
+            "right:3:1",
+            "right:3:2",
+            "bottom:2:3",
+            "bottom:3:3",
+            "backRight:3:0"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "backLeft:2:3",
+            "backLeft:2:2",
+            "backLeft:2:1",
+            "backLeft:3:1",
+            "bottom:2:0"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "top:1:0",
+            "top:1:1",
+            "top:1:2",
+            "top:1:3",
+            "top:2:3",
+            "top:3:3",
+            "left:0:3",
+            "left:1:3"
+          ]
+        },
+        {
+          "color": "rose",
+          "solution": [
+            "right:3:0",
+            "left:3:3",
+            "left:3:2",
+            "left:2:2",
+            "left:1:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "pack": "corner4",
+      "name": "三色共鸣",
+      "nameZh": "三色共鸣",
+      "gridSize": 4,
+      "blocked": [
+        "bottom:0:2",
+        "left:2:3",
+        "backRight:0:2",
+        "top:0:3",
+        "backRight:1:1",
+        "bottom:3:0",
+        "backRight:0:1",
+        "bottom:3:2"
+      ],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "relay": "right:2:3",
+          "solution": [
+            "backRight:0:0",
+            "backRight:1:0",
+            "backRight:2:0",
+            "right:2:3",
+            "right:3:3",
+            "right:3:2"
+          ]
+        },
+        {
+          "color": "orange",
+          "relay": "right:1:3",
+          "solution": [
+            "top:0:2",
+            "top:1:2",
+            "top:1:3",
+            "right:0:2",
+            "right:0:3",
+            "right:1:3",
+            "right:1:2",
+            "right:2:2"
+          ]
+        },
+        {
+          "color": "green",
+          "relay": "backLeft:3:3",
+          "solution": [
+            "left:2:1",
+            "left:1:1",
+            "left:1:0",
+            "backLeft:1:3",
+            "backLeft:2:3",
+            "backLeft:3:3",
+            "backLeft:3:2",
+            "backLeft:2:2",
+            "backLeft:1:2"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "left:2:0",
+            "left:3:0",
+            "bottom:0:0",
+            "bottom:0:1",
+            "bottom:1:1"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "left:0:2",
+            "left:0:1",
+            "left:0:0",
+            "backLeft:0:3"
+          ]
+        },
+        {
+          "color": "rose",
+          "solution": [
+            "top:3:1",
+            "top:3:2",
+            "top:3:3",
+            "right:0:0",
+            "right:0:1",
+            "right:1:1",
+            "right:2:1",
+            "right:3:1",
+            "bottom:1:3",
+            "bottom:2:3",
+            "bottom:3:3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "pack": "corner4",
+      "name": "交错星轨",
+      "nameZh": "交错星轨",
+      "gridSize": 4,
+      "blocked": [
+        "top:0:2",
+        "right:3:1",
+        "backRight:3:0",
+        "top:2:2",
+        "right:3:0",
+        "backRight:0:3",
+        "left:0:3",
+        "left:1:3"
+      ],
+      "tracks": {},
+      "pairs": [
+        {
+          "color": "blue",
+          "relay": "right:2:2",
+          "solution": [
+            "backRight:2:1",
+            "backRight:2:0",
+            "right:2:3",
+            "right:2:2",
+            "right:3:2",
+            "bottom:2:3",
+            "bottom:1:3"
+          ]
+        },
+        {
+          "color": "orange",
+          "relay": "backLeft:2:2",
+          "solution": [
+            "backLeft:1:1",
+            "backLeft:1:2",
+            "backLeft:2:2",
+            "backLeft:2:3",
+            "left:2:0"
+          ]
+        },
+        {
+          "color": "green",
+          "relay": "left:0:0",
+          "solution": [
+            "backLeft:0:2",
+            "backLeft:0:3",
+            "left:0:0",
+            "left:0:1",
+            "top:3:1"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "bottom:3:3",
+            "bottom:3:2",
+            "bottom:2:2",
+            "bottom:1:2",
+            "bottom:0:2",
+            "left:3:2",
+            "left:2:2",
+            "left:1:2",
+            "left:0:2",
+            "top:3:2",
+            "top:3:3",
+            "top:2:3"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "backRight:0:0",
+            "backRight:0:1",
+            "backRight:0:2",
+            "top:0:1",
+            "top:0:0",
+            "top:1:0"
+          ]
+        },
+        {
+          "color": "rose",
+          "solution": [
+            "top:2:1",
+            "top:1:1",
+            "top:1:2",
+            "top:1:3",
+            "right:0:2",
+            "right:0:3",
+            "right:1:3",
+            "backRight:1:0",
+            "backRight:1:1",
+            "backRight:1:2",
+            "backRight:1:3",
+            "backLeft:1:0",
+            "backLeft:2:0",
+            "backLeft:2:1",
+            "backLeft:3:1",
+            "backLeft:3:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "pack": "corner4",
+      "name": "琉璃阶台",
       "nameZh": "琉璃阶台",
       "gridSize": 4,
       "blocked": [
@@ -933,20 +1095,19 @@
         "bottom:0:3",
         "backRight:3:0"
       ],
+      "tracks": {},
       "pairs": [
         {
           "color": "blue",
           "solution": [
             "left:3:3",
-            "right:3:0",
-            "right:3:1",
-            "bottom:1:3",
+            "left:3:2",
+            "bottom:0:2",
             "bottom:1:2",
             "bottom:2:2",
             "bottom:3:2",
-            "bottom:3:3",
-            "right:3:3",
-            "right:2:3",
+            "backRight:3:1",
+            "backRight:2:1",
             "backRight:2:0"
           ]
         },
@@ -955,8 +1116,8 @@
           "solution": [
             "top:0:2",
             "top:1:2",
-            "top:1:3",
-            "right:0:2",
+            "top:2:2",
+            "top:2:3",
             "right:0:1",
             "right:1:1",
             "right:1:0",
@@ -970,9 +1131,8 @@
             "right:3:2",
             "right:2:2",
             "right:1:2",
-            "right:1:3",
-            "backRight:1:0",
-            "backRight:0:0",
+            "right:0:2",
+            "top:1:3",
             "top:0:3"
           ]
         },
@@ -980,30 +1140,24 @@
           "color": "purple",
           "solution": [
             "backLeft:3:2",
-            "bottom:1:0",
-            "bottom:1:1",
-            "bottom:2:1",
-            "bottom:3:1",
-            "backRight:3:2",
-            "backRight:3:3",
+            "backLeft:3:1",
             "backLeft:3:0",
-            "backLeft:2:0",
-            "backLeft:1:0",
+            "backRight:3:3",
+            "backRight:2:3",
             "backRight:1:3",
             "backRight:0:3"
           ]
         },
         {
           "color": "gold",
+          "relay": "left:2:2",
           "solution": [
             "right:2:1",
             "right:2:0",
             "left:2:3",
             "left:2:2",
-            "left:1:2",
-            "left:1:1",
-            "left:1:0",
-            "backLeft:1:3",
+            "left:2:1",
+            "left:2:0",
             "backLeft:2:3"
           ]
         },
@@ -1012,8 +1166,8 @@
           "solution": [
             "right:0:0",
             "top:3:3",
-            "top:2:3",
-            "top:2:2",
+            "top:3:2",
+            "top:3:1",
             "top:2:1",
             "top:1:1",
             "top:0:1",
@@ -1025,34 +1179,476 @@
       ]
     },
     {
-      "id": 14,
-      "pack": "corner4",
-      "name": "Split Prism",
-      "nameZh": "分裂棱镜",
+      "id": 17,
+      "pack": "meridian4",
+      "name": "沿槽转弯",
+      "nameZh": "沿槽转弯",
       "gridSize": 4,
       "blocked": [
-        "right:1:0",
-        "left:3:1",
-        "top:1:2",
-        "backRight:1:1",
-        "bottom:2:2"
+        "left:0:0",
+        "left:2:0",
+        "backLeft:1:3",
+        "right:1:2"
       ],
+      "tracks": {
+        "left:1:1": "LD"
+      },
       "pairs": [
         {
           "color": "blue",
           "solution": [
-            "right:2:1",
-            "right:1:1",
-            "right:0:1",
-            "top:2:3",
-            "top:2:2",
-            "top:2:1"
+            "left:1:0",
+            "left:1:1",
+            "left:2:1",
+            "left:2:2",
+            "left:3:2"
           ]
         },
         {
           "color": "orange",
           "solution": [
+            "top:0:1",
+            "top:0:2",
+            "top:0:3",
+            "right:0:3",
+            "right:1:3"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "right:2:0",
+            "right:3:0",
+            "bottom:0:3",
+            "bottom:0:2",
+            "bottom:0:1"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "top:0:0",
+            "top:1:0",
+            "top:2:0",
+            "top:3:0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "pack": "meridian4",
+      "name": "定向通道",
+      "nameZh": "定向通道",
+      "gridSize": 4,
+      "blocked": [
+        "left:2:3",
+        "left:2:1",
+        "left:3:2",
+        "left:1:0",
+        "left:0:0",
+        "left:1:1",
+        "top:2:1",
+        "backRight:1:2"
+      ],
+      "tracks": {
+        "left:1:2": "DU"
+      },
+      "pairs": [
+        {
+          "color": "blue",
+          "relay": "left:1:3",
+          "solution": [
+            "left:2:2",
+            "left:1:2",
+            "left:0:2",
+            "left:0:3",
+            "left:1:3",
+            "right:1:0",
+            "right:1:1",
+            "right:2:1"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "top:0:0",
+            "top:0:1",
+            "top:0:2",
+            "top:1:2",
+            "top:2:2",
+            "top:2:3",
+            "right:0:1",
+            "right:0:0"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "backLeft:2:0",
+            "backLeft:3:0",
+            "bottom:3:0",
+            "bottom:3:1",
+            "bottom:3:2",
+            "bottom:3:3"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "backRight:2:0",
+            "right:2:3",
+            "right:2:2",
+            "right:1:2"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "backRight:1:3",
+            "backRight:0:3",
+            "backRight:0:2",
+            "backRight:0:1",
+            "backRight:0:0",
+            "top:0:3",
+            "top:1:3"
+          ]
+        },
+        {
+          "color": "rose",
+          "solution": [
+            "top:3:1",
+            "top:3:0",
+            "backLeft:0:3",
+            "backLeft:0:2",
+            "backLeft:0:1",
+            "backLeft:1:1",
+            "backLeft:2:1",
+            "backLeft:3:1",
+            "bottom:2:0",
+            "bottom:2:1",
+            "bottom:2:2",
+            "bottom:2:3",
+            "right:3:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "pack": "meridian4",
+      "name": "折面织机",
+      "nameZh": "折面织机",
+      "gridSize": 4,
+      "blocked": [
+        "top:0:2",
+        "top:0:0",
+        "backRight:0:2",
+        "left:2:0",
+        "backLeft:3:3",
+        "backLeft:1:3",
+        "right:3:2",
+        "left:0:1"
+      ],
+      "tracks": {
+        "top:1:1": "LU",
+        "backLeft:2:2": "RL"
+      },
+      "pairs": [
+        {
+          "color": "blue",
+          "relay": "top:1:2",
+          "solution": [
+            "top:0:1",
+            "top:1:1",
+            "top:1:0",
+            "top:2:0",
+            "top:2:1",
+            "top:2:2",
+            "top:1:2",
+            "top:1:3",
+            "right:0:2",
+            "right:0:1"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "backLeft:2:3",
+            "backLeft:2:2",
+            "backLeft:2:1",
+            "backLeft:3:1",
+            "backLeft:3:0",
+            "bottom:3:0"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "backLeft:2:0",
+            "backRight:2:3",
+            "backRight:2:2",
+            "backRight:3:2",
+            "bottom:3:1",
+            "bottom:2:1",
+            "bottom:1:1",
+            "bottom:0:1",
+            "left:3:1",
+            "left:2:1",
+            "left:2:2",
+            "left:2:3",
+            "left:3:3"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "backLeft:0:2",
+            "backLeft:0:3",
+            "top:3:0",
+            "top:3:1",
+            "top:3:2",
+            "top:3:3",
+            "top:2:3"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "left:3:2",
+            "bottom:0:2",
+            "bottom:1:2",
+            "bottom:2:2",
+            "bottom:3:2",
+            "backRight:3:1",
+            "backRight:3:0",
+            "backRight:2:0"
+          ]
+        },
+        {
+          "color": "rose",
+          "solution": [
+            "right:2:1",
+            "right:2:2",
+            "right:2:3",
+            "right:1:3",
+            "backRight:1:0",
+            "backRight:1:1",
+            "backRight:1:2",
+            "backRight:1:3",
+            "backLeft:1:0",
+            "backLeft:1:1",
+            "backLeft:0:1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "pack": "meridian4",
+      "name": "双轨回廊",
+      "nameZh": "双轨回廊",
+      "gridSize": 4,
+      "blocked": [
+        "top:1:2",
+        "top:1:0",
+        "top:0:1",
+        "left:1:3",
+        "right:2:0",
+        "right:0:0",
+        "backRight:0:1",
+        "backLeft:3:3"
+      ],
+      "tracks": {
+        "top:2:1": "LU",
+        "right:1:1": "RL"
+      },
+      "pairs": [
+        {
+          "color": "blue",
+          "relay": "left:0:1",
+          "solution": [
+            "top:1:1",
+            "top:2:1",
+            "top:2:0",
+            "top:3:0",
+            "top:3:1",
+            "left:0:1",
+            "left:0:0",
+            "backLeft:0:3",
+            "backLeft:0:2",
+            "backLeft:0:1",
+            "backLeft:0:0",
+            "backRight:0:3"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "right:1:0",
+            "right:1:1",
             "right:1:2",
+            "right:2:2",
+            "right:2:1",
+            "right:3:1",
+            "bottom:1:3",
+            "bottom:2:3",
+            "bottom:2:2",
+            "bottom:3:2",
+            "backRight:3:1",
+            "backRight:2:1",
+            "backRight:1:1",
+            "backRight:1:2",
+            "backRight:1:3",
+            "backLeft:1:0",
+            "backLeft:2:0"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "top:3:2",
+            "left:0:2",
+            "left:1:2",
+            "left:2:2",
+            "left:3:2",
+            "bottom:0:2",
+            "bottom:1:2",
+            "bottom:1:1",
+            "bottom:2:1",
+            "bottom:3:1",
+            "backRight:3:2",
+            "backRight:2:2"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "left:0:3",
+            "top:3:3",
+            "top:2:3",
+            "top:1:3",
+            "top:0:3",
+            "backRight:0:0",
+            "backRight:1:0"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "left:3:0",
+            "left:2:0",
+            "backLeft:2:3",
+            "backLeft:1:3"
+          ]
+        },
+        {
+          "color": "rose",
+          "solution": [
+            "right:3:2",
+            "right:3:3",
+            "backRight:3:0",
+            "backRight:2:0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "pack": "meridian4",
+      "name": "桥上桥下",
+      "nameZh": "桥上桥下",
+      "gridSize": 4,
+      "blocked": [
+        "left:0:0",
+        "left:2:0",
+        "backLeft:1:3",
+        "left:0:2",
+        "top:3:1",
+        "right:2:1"
+      ],
+      "tracks": {
+        "left:1:1": "bridge"
+      },
+      "pairs": [
+        {
+          "color": "blue",
+          "solution": [
+            "left:1:0",
+            "left:1:1",
+            "left:1:2",
+            "left:1:3"
+          ]
+        },
+        {
+          "color": "orange",
+          "solution": [
+            "left:0:1",
+            "left:1:1",
+            "left:2:1",
+            "left:3:1"
+          ]
+        },
+        {
+          "color": "green",
+          "solution": [
+            "right:0:0",
+            "right:0:1",
+            "right:0:2",
+            "right:0:3",
+            "right:1:3",
+            "right:2:3",
+            "right:3:3"
+          ]
+        },
+        {
+          "color": "purple",
+          "solution": [
+            "top:0:1",
+            "top:0:2",
+            "top:0:3",
+            "top:1:3",
+            "top:2:3"
+          ]
+        },
+        {
+          "color": "gold",
+          "solution": [
+            "right:2:0",
+            "right:3:0",
+            "right:3:1",
+            "bottom:1:3",
+            "bottom:1:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "pack": "meridian4",
+      "name": "凌空飞渡",
+      "nameZh": "凌空飞渡",
+      "gridSize": 4,
+      "blocked": [
+        "right:2:0",
+        "right:3:1",
+        "right:1:1",
+        "right:3:3",
+        "bottom:2:3",
+        "right:1:0",
+        "backRight:1:1",
+        "bottom:3:3"
+      ],
+      "tracks": {
+        "right:2:2": "bridge"
+      },
+      "pairs": [
+        {
+          "color": "blue",
+          "solution": [
+            "right:2:1",
+            "right:2:2",
+            "right:2:3",
             "right:1:3",
             "right:0:3",
             "top:0:3",
@@ -1061,925 +1657,62 @@
           ]
         },
         {
-          "color": "green",
+          "color": "orange",
           "solution": [
-            "right:3:1",
             "right:3:2",
             "right:2:2",
-            "right:2:3"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "left:2:0",
-            "left:2:1",
-            "left:2:2",
-            "left:2:3",
-            "right:2:0",
-            "right:3:0"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "left:1:1",
-            "left:0:1",
-            "top:3:1",
-            "top:3:0",
+            "right:1:2",
+            "right:0:2",
+            "right:0:1",
+            "top:2:3",
+            "top:2:2",
+            "top:2:1",
             "top:2:0",
-            "top:1:0",
-            "top:0:0"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "pack": "corner4",
-      "name": "Crosswind",
-      "nameZh": "侧风折径",
-      "gridSize": 4,
-      "blocked": [
-        "top:3:3",
-        "top:0:0",
-        "backRight:1:3",
-        "backLeft:3:0",
-        "backLeft:0:2",
-        "left:1:3"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
+            "backLeft:0:2",
+            "backLeft:0:1",
+            "backLeft:0:0",
             "backLeft:1:0",
             "backLeft:2:0",
             "backRight:2:3",
-            "backRight:3:3",
-            "bottom:3:0",
-            "bottom:3:1",
-            "bottom:3:2",
-            "bottom:3:3",
-            "bottom:2:3"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "top:1:0",
-            "top:2:0",
-            "top:2:1",
-            "top:2:2",
-            "top:3:2",
-            "left:0:2",
-            "left:0:3",
-            "right:0:0",
-            "right:1:0"
+            "backRight:2:2",
+            "backRight:2:1",
+            "backRight:2:0"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "left:1:2",
-            "left:1:1",
-            "left:2:1",
-            "left:2:0",
-            "left:3:0",
-            "bottom:0:0",
+            "bottom:3:0",
+            "bottom:3:1",
+            "bottom:2:1",
+            "bottom:1:1",
             "bottom:0:1",
-            "bottom:0:2"
+            "left:3:1",
+            "left:2:1",
+            "left:1:1",
+            "left:0:1",
+            "top:3:1"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "backRight:0:3",
-            "backLeft:0:0",
-            "backLeft:0:1",
-            "backLeft:1:1",
-            "backLeft:1:2",
-            "backLeft:2:2",
-            "backLeft:3:2",
-            "backLeft:3:3"
+            "left:1:2",
+            "left:1:3",
+            "left:2:3",
+            "left:3:3"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "backRight:2:2",
-            "backRight:1:2",
-            "backRight:0:2",
-            "top:0:1",
-            "top:1:1",
-            "top:1:2",
-            "top:1:3",
-            "top:2:3",
-            "right:0:1"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "top:0:3",
-            "right:0:3",
-            "right:1:3",
-            "backRight:1:0",
-            "backRight:2:0",
-            "backRight:2:1",
-            "backRight:3:1",
-            "backRight:3:2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "pack": "corner4",
-      "name": "Quartz Vault",
-      "nameZh": "石英穹顶",
-      "gridSize": 4,
-      "blocked": [
-        "backRight:2:3",
-        "top:0:1",
-        "backRight:3:0",
-        "left:3:3",
-        "right:3:2",
-        "right:1:3",
-        "bottom:3:0"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "top:0:0",
+            "backRight:1:3",
             "backRight:0:3",
-            "backRight:0:2",
-            "backRight:0:1",
-            "top:0:2",
-            "top:1:2",
+            "top:0:0",
+            "top:1:0",
             "top:1:1",
-            "top:2:1",
-            "top:3:1",
-            "left:0:1"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "right:3:1",
-            "bottom:1:3",
-            "bottom:2:3",
-            "bottom:3:3",
-            "right:3:3",
-            "right:2:3",
-            "backRight:2:0",
-            "backRight:1:0",
-            "backRight:0:0"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "bottom:0:3",
-            "right:3:0",
-            "right:2:0",
-            "right:2:1",
-            "right:1:1",
-            "right:1:2",
-            "right:0:2",
+            "top:1:2",
             "top:1:3"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "backLeft:3:3",
-            "backLeft:2:3",
-            "left:2:0",
-            "left:2:1",
-            "left:1:1",
-            "left:1:2",
-            "left:0:2",
-            "left:0:3",
-            "right:0:0"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "left:2:2",
-            "left:3:2",
-            "bottom:0:2",
-            "bottom:0:1",
-            "bottom:1:1",
-            "bottom:2:1",
-            "bottom:3:1",
-            "backRight:3:2",
-            "backRight:3:3",
-            "backLeft:3:0",
-            "backLeft:3:1",
-            "backLeft:2:1"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "bottom:1:2",
-            "bottom:2:2",
-            "bottom:3:2",
-            "backRight:3:1",
-            "backRight:2:1",
-            "backRight:2:2",
-            "backRight:1:2",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "pack": "corner4",
-      "name": "Spiral Edge",
-      "nameZh": "旋边迷宫",
-      "gridSize": 4,
-      "blocked": [
-        "backLeft:1:1",
-        "right:3:3",
-        "backRight:2:3",
-        "bottom:2:1",
-        "backRight:3:1",
-        "bottom:3:0",
-        "top:1:3"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "bottom:2:0",
-            "backLeft:3:1",
-            "backLeft:3:2",
-            "backLeft:3:3",
-            "left:3:0",
-            "left:2:0",
-            "left:2:1",
-            "left:1:1",
-            "left:0:1"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "backRight:0:1",
-            "top:0:2",
-            "top:1:2",
-            "top:2:2",
-            "top:2:3",
-            "right:0:1",
-            "right:0:2",
-            "right:1:2",
-            "right:1:3",
-            "right:2:3",
-            "backRight:2:0",
-            "backRight:3:0",
-            "bottom:3:3"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "backLeft:2:3",
-            "backLeft:1:3",
-            "backLeft:0:3",
-            "top:3:0",
-            "top:2:0",
-            "top:2:1",
-            "top:1:1",
-            "top:0:1",
-            "top:0:0"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "right:0:0",
-            "left:0:3",
-            "left:1:3",
-            "left:2:3",
-            "right:2:0",
-            "right:3:0",
-            "bottom:0:3",
-            "bottom:0:2",
-            "bottom:1:2",
-            "bottom:1:1"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backLeft:3:0",
-            "backRight:3:3",
-            "backRight:3:2",
-            "bottom:3:1",
-            "bottom:3:2",
-            "bottom:2:2",
-            "bottom:2:3",
-            "right:3:2",
-            "right:2:2"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "backRight:2:1",
-            "backRight:2:2",
-            "backRight:1:2",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:2:1",
-            "backLeft:2:2",
-            "backLeft:1:2",
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "top:1:0"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "pack": "corner4",
-      "name": "Facet Drift",
-      "nameZh": "棱面漂移",
-      "gridSize": 4,
-      "blocked": [
-        "top:2:0",
-        "backLeft:1:1",
-        "backLeft:3:0",
-        "top:0:1",
-        "backRight:2:3",
-        "backRight:2:2",
-        "right:2:3",
-        "left:2:2"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "top:0:0",
-            "backRight:0:3",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "bottom:2:0",
-            "bottom:3:0",
-            "backRight:3:3",
-            "backRight:3:2",
-            "backRight:3:1",
-            "backRight:2:1"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "backLeft:3:2",
-            "bottom:1:0",
-            "bottom:1:1",
-            "bottom:0:1",
-            "left:3:1",
-            "left:2:1",
-            "left:1:1",
-            "left:1:2",
-            "left:1:3",
-            "right:1:0",
-            "right:2:0"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "left:3:2",
-            "bottom:0:2",
-            "bottom:1:2",
-            "bottom:1:3",
-            "bottom:2:3",
-            "right:3:2",
-            "right:3:3",
-            "backRight:3:0",
-            "backRight:2:0"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "bottom:0:0",
-            "left:3:0",
-            "left:2:0",
-            "backLeft:2:3",
-            "backLeft:2:2",
-            "backLeft:1:2",
-            "backLeft:0:2",
-            "backLeft:0:1"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "right:2:2",
-            "right:2:1",
-            "right:1:1",
-            "right:0:1",
-            "top:2:3",
-            "top:2:2",
-            "top:1:2",
-            "top:0:2",
-            "backRight:0:1",
-            "backRight:0:2",
-            "backRight:1:2"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "top:1:0",
-            "top:1:1",
-            "top:2:1",
-            "top:3:1",
-            "top:3:0",
-            "backLeft:0:3",
-            "backLeft:1:3",
-            "left:1:0"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 19,
-      "pack": "meridian4",
-      "name": "North South",
-      "nameZh": "南北子午",
-      "gridSize": 4,
-      "blocked": [
-        "backLeft:3:3",
-        "bottom:3:3",
-        "backLeft:2:0",
-        "backRight:0:1",
-        "backRight:1:1",
-        "bottom:0:2"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "backLeft:1:1",
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "backLeft:3:0",
-            "backRight:3:3",
-            "backRight:2:3",
-            "backRight:1:3",
-            "backRight:1:2",
-            "backRight:0:2",
-            "top:0:1",
-            "top:0:2"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "right:2:1",
-            "right:1:1",
-            "right:0:1",
-            "top:2:3",
-            "top:1:3",
-            "top:0:3",
-            "backRight:0:0",
-            "backRight:1:0",
-            "right:1:3",
-            "right:2:3",
-            "right:3:3",
-            "backRight:3:0",
-            "backRight:3:1"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "left:2:0",
-            "backLeft:2:3",
-            "backLeft:2:2",
-            "backLeft:1:2",
-            "backLeft:0:2",
-            "top:2:0",
-            "top:1:0",
-            "top:0:0",
-            "backRight:0:3"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "bottom:0:1",
-            "bottom:1:1",
-            "bottom:1:2",
-            "bottom:1:3",
-            "bottom:0:3",
-            "right:3:0",
-            "right:2:0",
-            "left:2:3",
-            "left:1:3",
-            "left:0:3"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "right:3:1",
-            "right:3:2",
-            "bottom:2:3",
-            "bottom:2:2",
-            "bottom:3:2",
-            "bottom:3:1",
-            "backRight:3:2",
-            "backRight:2:2",
-            "backRight:2:1",
-            "backRight:2:0"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "backLeft:0:3",
-            "top:3:0",
-            "top:3:1",
-            "left:0:1",
-            "left:0:2",
-            "left:1:2",
-            "left:2:2",
-            "left:2:1",
-            "left:3:1",
-            "left:3:0",
-            "bottom:0:0",
-            "bottom:1:0",
-            "backLeft:3:2"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 20,
-      "pack": "meridian4",
-      "name": "Prism Belt",
-      "nameZh": "棱镜星带",
-      "gridSize": 4,
-      "blocked": [
-        "backRight:3:2",
-        "top:0:3",
-        "right:0:2",
-        "backLeft:3:0",
-        "backRight:2:3",
-        "backLeft:2:3",
-        "bottom:0:0"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "top:3:3",
-            "left:0:3",
-            "left:1:3",
-            "left:2:3",
-            "left:3:3",
-            "bottom:0:3",
-            "bottom:0:2",
-            "bottom:1:2",
-            "bottom:2:2"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "backRight:3:3",
-            "bottom:3:0",
-            "bottom:3:1",
-            "bottom:3:2",
-            "backRight:3:1",
-            "backRight:2:1",
-            "backRight:2:2",
-            "backRight:1:2",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:2:1"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "right:0:3",
-            "backRight:0:0",
-            "backRight:0:1",
-            "top:0:2",
-            "top:1:2",
-            "top:1:3",
-            "top:2:3",
-            "right:0:1",
-            "right:1:1",
-            "right:1:2",
-            "right:2:2",
-            "right:3:2",
-            "bottom:2:3"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "left:0:0",
-            "backLeft:0:3",
-            "backLeft:1:3",
-            "backLeft:1:2",
-            "backLeft:2:2",
-            "backLeft:3:2",
-            "backLeft:3:3",
-            "left:3:0",
-            "left:2:0",
-            "left:2:1"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backLeft:3:1",
-            "bottom:2:0",
-            "bottom:1:0",
-            "bottom:1:1",
-            "bottom:0:1",
-            "left:3:1",
-            "left:3:2",
-            "left:2:2",
-            "left:1:2",
-            "left:0:2",
-            "top:3:2",
-            "top:2:2"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "backRight:0:3",
-            "backRight:0:2",
-            "top:0:1",
-            "top:1:1",
-            "top:2:1",
-            "top:3:1",
-            "left:0:1",
-            "left:1:1",
-            "left:1:0"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 21,
-      "pack": "meridian4",
-      "name": "Amber Gate",
-      "nameZh": "琥珀暗门",
-      "gridSize": 4,
-      "blocked": [
-        "left:3:1",
-        "backRight:3:0",
-        "right:2:0",
-        "backLeft:2:0",
-        "bottom:0:3",
-        "top:2:3"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "bottom:3:2",
-            "backRight:3:1",
-            "backRight:3:2",
-            "backRight:3:3",
-            "backLeft:3:0",
-            "backLeft:3:1",
-            "bottom:2:0",
-            "bottom:2:1",
-            "bottom:1:1"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "right:0:3",
-            "backRight:0:0",
-            "backRight:1:0",
-            "backRight:1:1",
-            "backRight:2:1",
-            "backRight:2:2",
-            "backRight:2:3",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:1:1",
-            "backLeft:2:1",
-            "backLeft:2:2"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "top:2:1",
-            "top:2:2",
-            "top:3:2",
-            "top:3:3",
-            "left:0:3",
-            "left:1:3",
-            "right:1:0",
-            "right:1:1",
-            "right:2:1"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "left:2:1",
-            "left:1:1",
-            "left:0:1",
-            "top:3:1",
-            "top:3:0",
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "backLeft:0:0"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "backRight:0:3",
-            "top:0:0",
-            "top:1:0",
-            "top:1:1",
-            "top:1:2",
-            "top:1:3",
-            "right:0:2",
-            "right:0:1",
-            "right:0:0"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "left:3:0",
-            "bottom:0:0",
-            "bottom:0:1",
-            "bottom:0:2",
-            "left:3:2",
-            "left:2:2",
-            "left:1:2",
-            "left:0:2"
-          ]
-        },
-        {
-          "color": "teal",
-          "solution": [
-            "backRight:2:0",
-            "right:2:3",
-            "right:3:3",
-            "bottom:3:3",
-            "bottom:2:3",
-            "bottom:1:3",
-            "right:3:1",
-            "right:3:0",
-            "left:3:3",
-            "left:2:3"
-          ]
-        }
-      ]
-    },
-    {
-      "id": 22,
-      "pack": "meridian4",
-      "name": "Orbital Knot",
-      "nameZh": "轨道绳结",
-      "gridSize": 4,
-      "blocked": [
-        "top:3:2",
-        "bottom:0:0",
-        "bottom:0:3",
-        "left:2:0",
-        "backLeft:1:2",
-        "right:1:1",
-        "backRight:1:1"
-      ],
-      "pairs": [
-        {
-          "color": "blue",
-          "solution": [
-            "right:1:2",
-            "right:0:2",
-            "top:1:3",
-            "top:0:3",
-            "backRight:0:0",
-            "backRight:1:0",
-            "backRight:2:0",
-            "backRight:3:0",
-            "right:3:3",
-            "right:3:2",
-            "bottom:2:3",
-            "bottom:1:3"
-          ]
-        },
-        {
-          "color": "orange",
-          "solution": [
-            "top:0:0",
-            "backLeft:0:0",
-            "backLeft:0:1",
-            "backLeft:0:2",
-            "backLeft:0:3",
-            "backLeft:1:3",
-            "left:1:0",
-            "left:1:1",
-            "left:1:2",
-            "left:1:3"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "backRight:0:1",
-            "top:0:2",
-            "top:1:2",
-            "top:2:2",
-            "top:2:1",
-            "top:3:1",
-            "left:0:1",
-            "left:0:2",
-            "left:0:3",
-            "top:3:3"
-          ]
-        },
-        {
-          "color": "purple",
-          "solution": [
-            "backLeft:3:0",
-            "backLeft:2:0",
-            "backRight:2:3",
-            "backRight:2:2",
-            "backRight:1:2",
-            "backRight:0:2",
-            "top:0:1",
-            "top:1:1"
-          ]
-        },
-        {
-          "color": "gold",
-          "solution": [
-            "right:3:0",
-            "left:3:3",
-            "left:3:2",
-            "bottom:0:2",
-            "bottom:0:1",
-            "bottom:1:1",
-            "bottom:2:1",
-            "bottom:3:1",
-            "backRight:3:2",
-            "backRight:3:3"
-          ]
-        },
-        {
-          "color": "rose",
-          "solution": [
-            "backLeft:2:3",
-            "backLeft:3:3",
-            "left:3:0",
-            "left:3:1",
-            "left:2:1",
-            "left:2:2",
-            "left:2:3",
-            "right:2:0",
-            "right:1:0",
-            "right:0:0",
-            "right:0:1",
-            "top:2:3"
-          ]
-        },
-        {
-          "color": "teal",
-          "solution": [
-            "bottom:1:0",
-            "backLeft:3:2",
-            "backLeft:2:2",
-            "backLeft:2:1",
-            "backLeft:1:1",
-            "backLeft:1:0",
-            "backRight:1:3",
-            "backRight:0:3"
           ]
         }
       ]
@@ -1987,118 +1720,103 @@
     {
       "id": 23,
       "pack": "meridian4",
-      "name": "Deep Horizon",
-      "nameZh": "深海地平",
+      "name": "空中接力",
+      "nameZh": "空中接力",
       "gridSize": 4,
       "blocked": [
-        "top:1:0",
-        "backLeft:3:1",
-        "bottom:3:0",
-        "backRight:0:3",
-        "right:1:3",
-        "right:3:3",
-        "backRight:0:0",
-        "bottom:1:1"
+        "right:2:0",
+        "left:3:3",
+        "left:1:3",
+        "left:3:1",
+        "bottom:0:2",
+        "left:1:1",
+        "backLeft:0:1",
+        "backRight:0:2",
+        "backRight:2:0"
       ],
+      "tracks": {
+        "left:2:2": "bridge"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "right:2:2",
           "solution": [
-            "left:3:1",
-            "bottom:0:1",
+            "left:2:3",
+            "left:2:2",
+            "left:2:1",
+            "left:2:0",
+            "left:3:0",
             "bottom:0:0",
-            "bottom:1:0",
-            "bottom:2:0",
-            "bottom:2:1",
-            "bottom:3:1",
-            "bottom:3:2"
+            "bottom:0:1",
+            "bottom:1:1",
+            "bottom:1:2",
+            "bottom:1:3",
+            "right:3:1",
+            "right:3:2",
+            "right:2:2",
+            "right:2:3",
+            "right:1:3",
+            "right:0:3"
           ]
         },
         {
           "color": "orange",
           "solution": [
-            "right:2:3",
-            "backRight:2:0",
-            "backRight:1:0",
-            "backRight:1:1",
-            "backRight:0:1",
-            "top:0:2",
-            "top:0:1",
-            "top:0:0",
-            "backLeft:0:0"
+            "left:3:2",
+            "left:2:2",
+            "left:1:2",
+            "left:0:2",
+            "left:0:3",
+            "top:3:3",
+            "top:2:3",
+            "top:2:2",
+            "top:2:1",
+            "top:2:0",
+            "backLeft:0:2"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "top:1:1",
-            "top:1:2",
-            "top:2:2",
-            "top:3:2",
-            "left:0:2",
-            "left:1:2",
-            "left:1:1",
-            "left:2:1",
-            "left:2:0",
-            "backLeft:2:3"
+            "bottom:2:0",
+            "bottom:2:1",
+            "bottom:2:2",
+            "bottom:3:2",
+            "backRight:3:1"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "backRight:3:0",
-            "bottom:3:3",
-            "bottom:2:3",
-            "right:3:2",
-            "right:2:2",
-            "right:2:1",
-            "right:2:0",
-            "left:2:3",
-            "left:2:2",
-            "left:3:2"
+            "backRight:1:3",
+            "backRight:0:3",
+            "top:0:0",
+            "top:0:1",
+            "top:0:2"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:0:1",
-            "backLeft:1:1",
-            "backLeft:2:1",
-            "backLeft:2:2",
-            "backLeft:3:2",
-            "backLeft:3:3",
-            "left:3:0"
+            "left:1:0",
+            "left:0:0",
+            "left:0:1",
+            "top:3:1",
+            "top:3:2"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "right:0:3",
-            "right:0:2",
-            "right:1:2",
-            "right:1:1",
             "right:1:0",
-            "left:1:3",
-            "left:0:3",
-            "top:3:3",
-            "top:2:3"
-          ]
-        },
-        {
-          "color": "teal",
-          "solution": [
-            "backRight:0:2",
-            "backRight:1:2",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:3:0",
-            "backRight:3:3",
-            "backRight:3:2",
-            "backRight:3:1",
-            "backRight:2:1"
+            "right:1:1",
+            "right:1:2",
+            "right:0:2",
+            "top:1:3",
+            "top:0:3",
+            "backRight:0:0",
+            "backRight:0:1"
           ]
         }
       ]
@@ -2106,370 +1824,359 @@
     {
       "id": 24,
       "pack": "meridian4",
-      "name": "Cobalt Axis",
-      "nameZh": "钴蓝轴线",
+      "name": "云端立交",
+      "nameZh": "云端立交",
       "gridSize": 4,
       "blocked": [
-        "left:1:0",
-        "left:3:3",
-        "top:3:0",
-        "backRight:2:3",
-        "backRight:0:3",
-        "right:3:3",
-        "bottom:0:2",
-        "backLeft:2:2"
+        "left:1:3",
+        "left:2:2",
+        "left:0:2",
+        "left:0:0",
+        "top:3:1",
+        "right:0:3",
+        "right:0:1",
+        "top:1:3",
+        "backLeft:3:2",
+        "top:0:1"
       ],
+      "tracks": {
+        "left:1:1": "bridge",
+        "right:1:2": "RU"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "left:2:0",
           "solution": [
-            "top:2:3",
-            "top:3:3",
-            "right:0:0",
-            "right:1:0",
-            "left:1:3",
             "left:1:2",
             "left:1:1",
-            "left:2:1",
-            "left:2:0"
+            "left:1:0",
+            "left:2:0",
+            "backLeft:2:3",
+            "backLeft:1:3",
+            "backLeft:0:3"
           ]
         },
         {
           "color": "orange",
           "solution": [
-            "right:3:1",
-            "right:3:2",
-            "right:2:2",
-            "right:2:3",
-            "backRight:2:0",
-            "backRight:2:1",
-            "backRight:3:1",
-            "bottom:3:2",
-            "bottom:3:3"
+            "left:0:1",
+            "left:1:1",
+            "left:2:1",
+            "left:3:1",
+            "left:3:0",
+            "bottom:0:0",
+            "bottom:1:0",
+            "bottom:2:0",
+            "backLeft:3:1",
+            "backLeft:3:0",
+            "backLeft:2:0"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "backLeft:0:3",
-            "left:0:0",
-            "left:0:1",
-            "top:3:1",
-            "top:3:2",
-            "top:2:2",
-            "top:1:2",
-            "top:0:2",
-            "backRight:0:1",
-            "backRight:0:0"
+            "right:0:2",
+            "right:1:2",
+            "right:1:3",
+            "right:2:3",
+            "right:2:2",
+            "right:3:2",
+            "bottom:2:3",
+            "bottom:2:2",
+            "bottom:2:1",
+            "bottom:1:1",
+            "bottom:0:1",
+            "bottom:0:2",
+            "bottom:0:3",
+            "left:3:3"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "bottom:0:3",
-            "right:3:0",
-            "right:2:0",
-            "left:2:3",
-            "left:2:2",
-            "left:3:2",
-            "left:3:1",
-            "bottom:0:1",
-            "bottom:0:0",
-            "bottom:1:0"
+            "top:1:1",
+            "top:2:1",
+            "top:2:2",
+            "top:3:2"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "backLeft:0:0",
-            "top:0:0",
-            "top:0:1",
-            "top:1:1",
-            "top:2:1",
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:1:2",
-            "backLeft:1:3",
-            "backLeft:2:3"
+            "bottom:1:2",
+            "bottom:1:3",
+            "right:3:1",
+            "right:2:1"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "right:1:2",
-            "right:1:3",
-            "backRight:1:0",
-            "backRight:1:1",
-            "backRight:1:2",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:3:0",
-            "backRight:3:3"
-          ]
-        },
-        {
-          "color": "teal",
-          "solution": [
             "top:1:0",
-            "backLeft:0:1",
-            "backLeft:1:1",
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "bottom:2:0",
-            "bottom:3:0",
-            "bottom:3:1",
-            "backRight:3:2"
+            "top:0:0",
+            "backRight:0:3",
+            "backRight:0:2",
+            "backRight:0:1",
+            "top:0:2",
+            "top:1:2"
           ]
         }
       ]
     },
     {
       "id": 25,
-      "pack": "meridian4",
-      "name": "Solstice",
-      "nameZh": "二至经线",
-      "gridSize": 4,
+      "pack": "master5",
+      "name": "五阶迷宫",
+      "nameZh": "五阶迷宫",
+      "gridSize": 5,
       "blocked": [
-        "top:2:3",
-        "bottom:0:1",
-        "bottom:0:3",
-        "right:0:3",
-        "left:1:2",
-        "backLeft:3:3",
-        "right:1:2",
-        "top:0:1",
-        "right:2:3"
+        "top:2:4",
+        "top:3:3",
+        "top:1:3",
+        "top:1:1",
+        "top:0:2",
+        "backRight:2:2",
+        "backRight:2:0",
+        "backRight:3:1",
+        "left:3:3",
+        "backRight:3:0",
+        "bottom:3:1",
+        "backRight:4:3"
       ],
+      "tracks": {
+        "top:2:2": "bridge",
+        "backRight:1:1": "DU"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "top:3:1",
           "solution": [
-            "backRight:0:1",
-            "top:0:2",
-            "top:1:2",
-            "top:1:1",
-            "top:1:0",
-            "backLeft:0:1",
-            "backLeft:0:2",
-            "backLeft:0:3",
+            "top:2:3",
+            "top:2:2",
+            "top:2:1",
+            "top:3:1",
             "top:3:0",
-            "top:3:1"
+            "top:4:0",
+            "left:0:0"
           ]
         },
         {
           "color": "orange",
+          "relay": "top:1:4",
           "solution": [
-            "right:1:3",
-            "backRight:1:0",
-            "backRight:0:0",
-            "top:0:3",
-            "top:1:3",
-            "right:0:2",
-            "right:0:1",
+            "top:1:2",
+            "top:2:2",
+            "top:3:2",
+            "top:4:2",
+            "top:4:3",
+            "top:4:4",
             "right:0:0",
-            "top:3:3"
+            "right:0:1",
+            "right:0:2",
+            "right:0:3",
+            "top:1:4",
+            "top:0:4",
+            "backRight:0:0"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "backLeft:3:2",
-            "bottom:1:0",
-            "bottom:1:1",
-            "bottom:1:2",
-            "bottom:0:2",
-            "left:3:2",
-            "left:2:2",
-            "left:2:3"
+            "backRight:2:1",
+            "backRight:1:1",
+            "backRight:0:1",
+            "backRight:0:2",
+            "backRight:0:3",
+            "backRight:0:4",
+            "backLeft:0:0",
+            "backLeft:0:1",
+            "backLeft:0:2",
+            "backLeft:0:3",
+            "backLeft:0:4",
+            "backLeft:1:4",
+            "left:1:0",
+            "left:1:1",
+            "left:1:2",
+            "left:1:3",
+            "left:1:4"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "bottom:0:0",
-            "left:3:0",
-            "left:3:1",
-            "left:2:1",
-            "left:1:1",
-            "left:0:1",
-            "left:0:2",
-            "top:3:2",
-            "top:2:2",
-            "top:2:1",
-            "top:2:0"
+            "bottom:1:3",
+            "bottom:1:2",
+            "bottom:1:1",
+            "bottom:1:0",
+            "backLeft:4:3"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "backRight:0:2",
-            "backRight:1:2",
-            "backRight:1:3",
-            "backLeft:1:0",
-            "backLeft:2:0",
-            "backLeft:3:0",
-            "bottom:3:0",
-            "bottom:2:0",
             "bottom:2:1",
-            "bottom:2:2"
+            "bottom:2:0",
+            "backLeft:4:2",
+            "backLeft:3:2",
+            "backLeft:3:3",
+            "backLeft:3:4",
+            "left:3:0",
+            "left:3:1",
+            "left:3:2",
+            "left:2:2"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "left:3:3",
-            "right:3:0",
-            "right:2:0",
-            "right:2:1",
-            "right:2:2",
-            "right:3:2",
-            "right:3:3",
-            "backRight:3:0",
-            "backRight:3:1"
-          ]
-        },
-        {
-          "color": "teal",
-          "solution": [
-            "right:3:1",
-            "bottom:1:3",
-            "bottom:2:3",
-            "bottom:3:3",
-            "bottom:3:2",
-            "bottom:3:1",
-            "backRight:3:2",
-            "backRight:2:2",
-            "backRight:2:1",
-            "backRight:1:1"
+            "backRight:1:2",
+            "backRight:1:3",
+            "backRight:1:4",
+            "backLeft:1:0",
+            "backLeft:2:0",
+            "backLeft:3:0",
+            "backLeft:4:0"
           ]
         }
       ]
     },
     {
       "id": 26,
-      "pack": "meridian4",
-      "name": "Crown Meridian",
-      "nameZh": "子午皇冠",
-      "gridSize": 4,
+      "pack": "master5",
+      "name": "曲径",
+      "nameZh": "曲径",
+      "gridSize": 5,
       "blocked": [
-        "top:1:1",
-        "bottom:0:2",
-        "left:3:3",
-        "left:3:0",
         "backRight:1:0",
-        "left:0:3",
-        "right:0:2",
-        "top:2:3",
-        "backLeft:2:1",
-        "bottom:3:0"
+        "right:2:4",
+        "right:0:4",
+        "right:2:2",
+        "right:3:3",
+        "bottom:0:4",
+        "bottom:0:2",
+        "left:4:3",
+        "backLeft:3:2",
+        "backLeft:3:3",
+        "left:3:0",
+        "right:4:2",
+        "left:1:3",
+        "right:4:1"
       ],
+      "tracks": {
+        "right:1:3": "bridge",
+        "bottom:1:3": "RU"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "right:0:2",
           "solution": [
-            "top:0:1",
-            "backRight:0:2",
-            "backRight:0:1",
-            "backRight:0:0",
-            "right:0:3",
+            "right:1:4",
             "right:1:3",
             "right:1:2",
-            "right:2:2",
-            "right:3:2",
-            "bottom:2:3"
+            "right:0:2",
+            "right:0:1",
+            "right:0:0",
+            "right:1:0"
           ]
         },
         {
           "color": "orange",
+          "relay": "backLeft:1:3",
           "solution": [
-            "right:3:0",
-            "bottom:0:3",
-            "bottom:1:3",
-            "bottom:1:2",
-            "bottom:2:2",
-            "bottom:2:1",
-            "bottom:2:0",
-            "backLeft:3:1",
-            "backLeft:3:0",
-            "backRight:3:3",
-            "backRight:3:2"
+            "right:2:3",
+            "right:1:3",
+            "right:0:3",
+            "top:1:4",
+            "top:1:3",
+            "top:1:2",
+            "top:2:2",
+            "top:3:2",
+            "top:4:2",
+            "left:0:2",
+            "left:0:1",
+            "left:0:0",
+            "left:1:0",
+            "backLeft:1:4",
+            "backLeft:1:3",
+            "backLeft:2:3",
+            "backLeft:2:2"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "backLeft:2:2",
-            "backLeft:1:2",
+            "bottom:0:3",
+            "bottom:1:3",
+            "bottom:1:4",
+            "bottom:2:4",
+            "bottom:2:3",
+            "bottom:3:3",
+            "bottom:3:2",
+            "bottom:3:1",
+            "bottom:3:0",
+            "backLeft:4:1",
+            "backLeft:3:1",
+            "backLeft:2:1",
             "backLeft:1:1",
-            "backLeft:0:1",
-            "top:1:0",
-            "top:0:0",
-            "backRight:0:3",
-            "backRight:1:3",
-            "backRight:1:2",
-            "backRight:2:2",
-            "backRight:2:1",
-            "backRight:2:0"
+            "backLeft:1:2",
+            "backLeft:0:2",
+            "backLeft:0:3",
+            "backLeft:0:4",
+            "top:4:0",
+            "top:4:1"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "left:0:0",
-            "backLeft:0:3",
-            "backLeft:0:2",
-            "top:2:0",
             "top:2:1",
-            "top:2:2",
-            "top:1:2",
-            "top:0:2",
-            "top:0:3"
+            "top:2:0",
+            "top:1:0",
+            "top:0:0",
+            "backRight:0:4",
+            "backRight:1:4",
+            "backRight:2:4"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "left:1:2",
-            "left:0:2",
-            "top:3:2",
-            "top:3:3",
-            "right:0:0",
-            "right:0:1",
-            "right:1:1",
-            "right:2:1",
-            "right:3:1"
+            "backRight:3:2",
+            "backRight:3:3",
+            "backRight:2:3",
+            "backRight:1:3",
+            "backRight:0:3",
+            "top:0:1",
+            "top:0:2",
+            "top:0:3",
+            "backRight:0:1",
+            "backRight:1:1"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "bottom:0:0",
-            "backLeft:3:3",
-            "backLeft:2:3",
-            "backLeft:1:3",
-            "left:1:0",
-            "left:1:1",
-            "left:0:1",
-            "top:3:1",
-            "top:3:0"
+            "backLeft:4:2",
+            "bottom:2:0",
+            "bottom:2:1",
+            "bottom:2:2"
           ]
         },
         {
           "color": "teal",
           "solution": [
-            "backLeft:3:2",
-            "bottom:1:0",
-            "bottom:1:1",
-            "bottom:0:1",
-            "left:3:1",
-            "left:3:2",
-            "left:2:2",
-            "left:2:3",
-            "right:2:0",
-            "right:1:0"
+            "bottom:4:3",
+            "bottom:4:4",
+            "backRight:4:0",
+            "backRight:3:0",
+            "backRight:2:0",
+            "backRight:2:1",
+            "backRight:2:2",
+            "backRight:1:2",
+            "backRight:0:2"
           ]
         }
       ]
@@ -2477,135 +2184,138 @@
     {
       "id": 27,
       "pack": "master5",
-      "name": "Grand Mosaic",
-      "nameZh": "宏伟嵌面",
+      "name": "折光长廊",
+      "nameZh": "折光长廊",
       "gridSize": 5,
       "blocked": [
-        "backLeft:4:3",
+        "left:3:0",
+        "left:4:1",
         "left:2:1",
-        "left:0:0",
-        "right:0:4",
-        "backLeft:2:3",
-        "backLeft:1:0",
-        "top:0:3",
-        "backRight:1:0",
-        "left:1:3",
-        "bottom:2:1"
+        "left:2:3",
+        "left:1:2",
+        "top:2:4",
+        "top:2:2",
+        "top:3:3",
+        "backRight:3:4",
+        "backRight:4:3",
+        "backRight:2:3",
+        "backRight:2:1",
+        "backLeft:0:3",
+        "top:4:2",
+        "top:0:2",
+        "bottom:0:0"
       ],
+      "tracks": {
+        "left:3:2": "bridge",
+        "top:1:3": "LD",
+        "backRight:3:2": "RL"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "left:4:3",
           "solution": [
-            "left:2:0",
-            "backLeft:2:4",
-            "backLeft:3:4",
-            "backLeft:3:3",
-            "backLeft:3:2",
-            "backLeft:4:2",
-            "bottom:2:0",
-            "bottom:3:0",
-            "bottom:3:1",
-            "bottom:4:1",
-            "backRight:4:3",
-            "backRight:3:3",
-            "backRight:2:3",
-            "backRight:1:3",
-            "backRight:1:4"
+            "left:3:1",
+            "left:3:2",
+            "left:3:3",
+            "left:4:3",
+            "bottom:0:3",
+            "bottom:1:3"
           ]
         },
         {
           "color": "orange",
+          "relay": "left:3:4",
           "solution": [
-            "backLeft:4:4",
-            "bottom:0:0",
-            "bottom:1:0",
-            "bottom:1:1",
-            "bottom:1:2",
-            "bottom:0:2",
+            "left:2:2",
+            "left:3:2",
             "left:4:2",
-            "left:4:3",
-            "left:3:3",
-            "left:2:3",
-            "left:2:4",
+            "bottom:0:2",
+            "bottom:1:2",
+            "bottom:2:2",
+            "bottom:2:3",
+            "bottom:2:4",
+            "bottom:1:4",
+            "bottom:0:4",
+            "left:4:4",
+            "left:3:4",
+            "right:3:0",
             "right:2:0",
-            "right:2:1",
-            "right:3:1"
+            "right:1:0",
+            "right:0:0"
           ]
         },
         {
           "color": "green",
+          "relay": "top:0:4",
           "solution": [
-            "bottom:4:0",
-            "backRight:4:4",
-            "backRight:3:4",
-            "backRight:2:4",
-            "backLeft:2:0",
-            "backLeft:2:1",
-            "backLeft:1:1",
-            "backLeft:0:1",
-            "top:1:0",
-            "top:1:1",
-            "top:1:2",
-            "top:1:3",
             "top:2:3",
-            "top:2:4",
-            "top:3:4"
+            "top:1:3",
+            "top:1:2",
+            "top:1:1",
+            "top:0:1",
+            "backRight:0:3",
+            "backRight:0:2",
+            "backRight:0:1",
+            "top:0:3",
+            "top:0:4",
+            "backRight:0:0",
+            "backRight:1:0"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "top:4:4",
-            "left:0:4",
-            "left:1:4",
-            "right:1:0",
-            "right:1:1",
-            "right:1:2",
-            "right:1:3",
-            "right:0:3",
-            "top:1:4",
-            "top:0:4",
-            "backRight:0:0",
-            "backRight:0:1",
-            "backRight:1:1"
+            "backRight:3:3",
+            "backRight:3:2",
+            "backRight:3:1",
+            "backRight:4:1",
+            "backRight:4:2",
+            "bottom:4:2",
+            "bottom:4:1",
+            "bottom:4:0",
+            "backLeft:4:0"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "left:4:0",
-            "left:3:0",
-            "left:3:1",
-            "left:3:2",
-            "left:2:2",
-            "left:1:2",
-            "left:1:1",
-            "left:1:0",
-            "backLeft:1:4",
-            "backLeft:0:4",
-            "top:4:0",
-            "top:3:0",
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:1:2",
-            "backLeft:2:2"
+            "backLeft:4:1",
+            "bottom:3:0",
+            "bottom:3:1",
+            "bottom:3:2",
+            "bottom:3:3",
+            "bottom:3:4",
+            "right:4:3",
+            "right:4:2",
+            "right:4:1",
+            "right:3:1",
+            "right:2:1",
+            "right:1:1",
+            "right:0:1",
+            "top:3:4",
+            "top:4:4",
+            "top:4:3"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "right:4:0",
-            "bottom:0:4",
-            "bottom:0:3",
-            "bottom:1:3",
-            "bottom:2:3",
-            "bottom:3:3",
-            "bottom:3:4",
-            "right:4:3",
-            "right:3:3",
-            "right:3:4",
-            "backRight:3:0",
-            "backRight:2:0"
+            "backLeft:3:2",
+            "backLeft:3:3",
+            "backLeft:3:4"
+          ]
+        },
+        {
+          "color": "teal",
+          "solution": [
+            "backLeft:2:0",
+            "backLeft:1:0",
+            "backLeft:1:1",
+            "backLeft:1:2",
+            "backLeft:1:3",
+            "backLeft:1:4",
+            "left:1:0"
           ]
         }
       ]
@@ -2613,134 +2323,133 @@
     {
       "id": 28,
       "pack": "master5",
-      "name": "Obsidian Grid",
-      "nameZh": "黑曜方阵",
+      "name": "双桥映照",
+      "nameZh": "双桥映照",
       "gridSize": 5,
       "blocked": [
-        "left:1:4",
-        "left:1:0",
-        "left:0:2",
-        "right:0:1",
-        "bottom:4:4",
-        "right:4:2",
         "backLeft:2:4",
-        "backLeft:1:1",
-        "top:4:0",
-        "bottom:3:0",
-        "backRight:4:4",
-        "top:0:0"
+        "left:3:0",
+        "left:1:0",
+        "left:1:2",
+        "left:0:1",
+        "backRight:1:3",
+        "backRight:2:2",
+        "backRight:0:2",
+        "backRight:2:0",
+        "backRight:3:1",
+        "top:4:3",
+        "right:4:2",
+        "backLeft:4:3",
+        "top:3:2",
+        "right:2:0"
       ],
+      "tracks": {
+        "left:2:1": "bridge",
+        "backRight:1:1": "bridge"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "left:3:2",
           "solution": [
-            "backLeft:1:4",
-            "backLeft:0:4",
-            "left:0:0",
-            "left:0:1",
-            "top:4:1",
-            "top:4:2",
-            "top:4:3",
+            "left:2:0",
+            "left:2:1",
+            "left:2:2",
+            "left:3:2",
+            "left:3:3",
+            "left:2:3",
+            "left:1:3",
             "left:0:3",
-            "left:0:4",
-            "right:0:0",
-            "right:1:0",
-            "right:1:1",
-            "right:2:1",
-            "right:2:2",
-            "right:2:3",
-            "right:2:4"
+            "left:0:2",
+            "top:4:2",
+            "top:4:1",
+            "top:4:0",
+            "top:3:0",
+            "top:2:0",
+            "top:1:0",
+            "top:0:0",
+            "backRight:0:4",
+            "backRight:1:4",
+            "backRight:2:4"
           ]
         },
         {
           "color": "orange",
+          "relay": "left:1:4",
           "solution": [
-            "left:4:0",
-            "bottom:0:0",
-            "bottom:0:1",
-            "bottom:1:1",
-            "bottom:2:1",
-            "bottom:2:0",
-            "backLeft:4:2",
-            "backLeft:4:1",
-            "backLeft:4:0",
-            "bottom:4:0",
-            "bottom:4:1",
-            "backRight:4:3",
-            "backRight:3:3"
+            "left:1:1",
+            "left:2:1",
+            "left:3:1",
+            "left:4:1",
+            "left:4:2",
+            "left:4:3",
+            "left:4:4",
+            "left:3:4",
+            "left:2:4",
+            "left:1:4",
+            "left:0:4",
+            "top:4:4"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "bottom:4:2",
-            "backRight:4:2",
-            "backRight:4:1",
-            "backRight:4:0",
-            "right:4:4",
-            "right:4:3",
-            "bottom:3:4",
-            "bottom:2:4",
-            "bottom:1:4",
-            "right:4:1",
-            "right:3:1",
-            "right:3:0",
-            "left:3:4"
+            "backRight:1:2",
+            "backRight:1:1",
+            "backRight:1:0",
+            "backRight:0:0",
+            "top:0:4",
+            "top:1:4",
+            "top:1:3",
+            "top:1:2"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "top:4:4",
-            "top:3:4",
-            "top:3:3",
-            "top:3:2",
-            "top:3:1",
-            "top:2:1",
-            "top:1:1",
+            "backRight:2:1",
+            "backRight:1:1",
+            "backRight:0:1",
+            "top:0:3",
+            "top:0:2",
             "top:0:1",
-            "backRight:0:3",
-            "backRight:0:4",
-            "backLeft:0:0",
-            "backLeft:0:1",
-            "backLeft:0:2",
-            "backLeft:1:2",
-            "backLeft:2:2",
-            "backLeft:2:1"
+            "top:1:1",
+            "top:2:1",
+            "top:2:2",
+            "top:2:3",
+            "top:2:4",
+            "right:0:2",
+            "right:1:2"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "backRight:0:2",
-            "top:0:2",
-            "top:1:2",
-            "top:2:2",
-            "top:2:3",
-            "top:2:4",
-            "right:0:2",
-            "right:1:2",
-            "right:1:3",
-            "right:1:4",
-            "right:0:4"
+            "backLeft:3:1",
+            "backLeft:3:0",
+            "backLeft:2:0",
+            "backLeft:1:0"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "bottom:1:0",
-            "backLeft:4:3",
-            "backLeft:4:4",
+            "backLeft:1:4",
+            "backLeft:1:3",
+            "backLeft:2:3",
+            "backLeft:3:3",
             "backLeft:3:4",
-            "left:3:0",
-            "left:2:0",
-            "left:2:1",
-            "left:1:1",
-            "left:1:2",
-            "left:1:3",
-            "left:2:3",
-            "left:2:4",
-            "right:2:0"
+            "backLeft:4:4",
+            "bottom:0:0"
+          ]
+        },
+        {
+          "color": "teal",
+          "solution": [
+            "backLeft:3:2",
+            "backLeft:4:2",
+            "backLeft:4:1",
+            "bottom:3:0"
           ]
         }
       ]
@@ -2748,153 +2457,134 @@
     {
       "id": 29,
       "pack": "master5",
-      "name": "Labyrinth V",
-      "nameZh": "五阶迷宫",
+      "name": "交叠天穹",
+      "nameZh": "交叠天穹",
       "gridSize": 5,
       "blocked": [
-        "right:2:1",
-        "left:3:4",
-        "left:2:3",
-        "right:4:0",
-        "right:0:1",
-        "top:2:2",
-        "left:0:2",
+        "right:2:4",
+        "right:3:3",
+        "right:1:3",
+        "right:1:1",
+        "right:0:2",
+        "backLeft:0:3",
+        "top:4:0",
+        "top:2:0",
+        "top:4:2",
+        "left:0:1",
+        "backRight:1:4",
+        "backRight:0:3",
+        "backLeft:4:2",
         "backRight:1:3",
-        "backRight:2:4",
-        "backLeft:0:1",
-        "top:1:4",
-        "backRight:0:0"
+        "bottom:0:1"
       ],
+      "tracks": {
+        "right:2:2": "bridge",
+        "top:3:1": "bridge"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "right:3:1",
           "solution": [
-            "left:2:4",
-            "left:1:4",
-            "left:1:3",
-            "left:0:3",
-            "top:4:3",
-            "top:4:2",
-            "top:4:1",
-            "left:0:1",
-            "left:1:1",
-            "left:2:1",
-            "left:2:2",
-            "left:3:2",
-            "left:3:3",
-            "left:4:3",
-            "bottom:0:3"
+            "right:2:3",
+            "right:2:2",
+            "right:2:1",
+            "right:3:1",
+            "right:4:1",
+            "bottom:1:4",
+            "bottom:1:3"
           ]
         },
         {
           "color": "orange",
+          "relay": "top:2:4",
           "solution": [
-            "top:2:4",
-            "right:0:2",
-            "right:0:3",
-            "right:0:4",
-            "top:0:4",
-            "top:0:3",
-            "backRight:0:1",
-            "backRight:1:1",
-            "backRight:2:1",
-            "backRight:3:1",
-            "backRight:4:1",
-            "bottom:4:3",
-            "bottom:4:4",
+            "right:1:2",
+            "right:2:2",
+            "right:3:2",
+            "right:4:2",
+            "right:4:3",
             "right:4:4",
-            "right:3:4"
-          ]
-        },
-        {
-          "color": "green",
-          "solution": [
-            "backRight:3:2",
-            "backRight:3:3",
-            "backRight:3:4",
-            "backLeft:3:0",
-            "backLeft:3:1",
-            "backLeft:2:1",
-            "backLeft:1:1",
-            "backLeft:1:2",
-            "backLeft:0:2",
-            "top:2:0",
-            "top:2:1",
-            "top:3:1",
-            "top:3:2",
-            "top:3:3",
+            "right:3:4",
+            "backRight:3:0",
+            "backRight:2:0",
+            "backRight:1:0",
+            "backRight:0:0",
+            "top:0:4",
+            "top:1:4",
+            "top:2:4",
             "top:3:4",
             "top:4:4"
           ]
         },
         {
+          "color": "green",
+          "solution": [
+            "top:3:0",
+            "top:3:1",
+            "top:3:2",
+            "top:3:3",
+            "top:4:3",
+            "left:0:3",
+            "left:0:2",
+            "left:1:2",
+            "left:1:1"
+          ]
+        },
+        {
           "color": "purple",
           "solution": [
-            "backLeft:1:0",
-            "backRight:1:4",
-            "backRight:0:4",
-            "top:0:0",
-            "top:1:0",
+            "top:4:1",
+            "top:3:1",
+            "top:2:1",
             "top:1:1",
-            "top:1:2",
-            "top:0:2",
-            "backRight:0:2",
-            "backRight:1:2",
-            "backRight:2:2",
-            "backRight:2:3"
+            "top:1:0",
+            "backLeft:0:1",
+            "backLeft:1:1",
+            "backLeft:2:1",
+            "backLeft:3:1",
+            "backLeft:3:0",
+            "backRight:3:4",
+            "backRight:3:3",
+            "backRight:3:2",
+            "backRight:4:2",
+            "bottom:4:2",
+            "bottom:4:3"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "right:4:2",
-            "bottom:2:4",
-            "bottom:2:3",
-            "bottom:1:3",
-            "bottom:1:2",
-            "bottom:0:2",
-            "left:4:2",
-            "left:4:1",
-            "left:4:0",
-            "backLeft:4:4",
-            "backLeft:3:4",
-            "backLeft:2:4",
-            "left:2:0"
+            "top:1:3",
+            "top:1:2",
+            "top:0:2",
+            "top:0:1",
+            "top:0:0",
+            "backLeft:0:0",
+            "backLeft:1:0",
+            "backLeft:2:0"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "bottom:0:0",
-            "bottom:1:0",
-            "backLeft:4:3",
-            "backLeft:4:2",
-            "backLeft:4:1",
-            "bottom:3:0",
-            "bottom:3:1",
-            "bottom:3:2",
-            "bottom:4:2",
-            "backRight:4:2",
-            "backRight:4:3"
+            "bottom:2:3",
+            "bottom:2:4",
+            "bottom:3:4",
+            "bottom:4:4",
+            "backRight:4:0",
+            "backRight:4:1"
           ]
         },
         {
           "color": "teal",
           "solution": [
-            "left:4:4",
-            "bottom:0:4",
-            "bottom:1:4",
-            "right:4:1",
-            "right:3:1",
-            "right:3:0",
-            "right:2:0",
-            "right:1:0",
-            "right:1:1",
-            "right:1:2",
-            "right:2:2",
-            "right:2:3",
-            "right:2:4",
-            "backRight:2:0"
+            "bottom:0:2",
+            "bottom:1:2",
+            "bottom:1:1",
+            "bottom:2:1",
+            "bottom:3:1",
+            "bottom:4:1"
           ]
         }
       ]
@@ -2902,149 +2592,145 @@
     {
       "id": 30,
       "pack": "master5",
-      "name": "Celestial Loom",
-      "nameZh": "天穹织网",
+      "name": "棱镜堡垒",
+      "nameZh": "棱镜堡垒",
       "gridSize": 5,
       "blocked": [
-        "bottom:0:3",
-        "left:4:4",
-        "bottom:4:4",
-        "backLeft:2:3",
-        "top:3:0",
-        "left:0:3",
-        "backLeft:3:1",
-        "backRight:0:0",
-        "top:0:1",
-        "backLeft:0:0",
-        "top:1:4",
-        "left:2:1",
-        "right:2:2",
-        "right:3:2"
+        "backLeft:2:4",
+        "left:3:0",
+        "left:1:0",
+        "left:1:2",
+        "left:0:1",
+        "backRight:3:0",
+        "backRight:4:1",
+        "backRight:2:1",
+        "backRight:4:3",
+        "bottom:4:2",
+        "top:3:3",
+        "top:3:1",
+        "top:4:2",
+        "right:2:0",
+        "left:0:4",
+        "bottom:1:3"
       ],
+      "tracks": {
+        "left:2:1": "bridge",
+        "backRight:3:2": "bridge",
+        "top:2:2": "RD"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "left:4:0",
           "solution": [
-            "left:4:2",
+            "left:2:0",
+            "left:2:1",
+            "left:2:2",
+            "left:2:3",
+            "left:2:4",
+            "left:3:4",
+            "right:3:0",
+            "right:4:0",
+            "bottom:0:4",
+            "bottom:0:3",
             "bottom:0:2",
-            "bottom:1:2",
-            "bottom:1:1",
-            "bottom:1:0",
-            "backLeft:4:3",
-            "backLeft:3:3",
-            "backLeft:3:2",
-            "backLeft:2:2",
-            "backLeft:1:2",
-            "backLeft:1:1",
-            "backLeft:0:1",
-            "top:1:0",
-            "top:1:1"
+            "bottom:0:1",
+            "bottom:0:0",
+            "left:4:0",
+            "backLeft:4:4",
+            "backLeft:3:4"
           ]
         },
         {
           "color": "orange",
+          "relay": "left:4:1",
           "solution": [
-            "backLeft:2:4",
-            "left:2:0",
-            "left:1:0",
             "left:1:1",
-            "left:0:1",
-            "left:0:2",
-            "top:4:2",
-            "top:4:3",
-            "top:4:4",
-            "left:0:4",
-            "left:1:4",
-            "left:2:4",
-            "left:2:3",
-            "left:2:2"
+            "left:2:1",
+            "left:3:1",
+            "left:4:1",
+            "left:4:2",
+            "left:4:3",
+            "left:4:4"
           ]
         },
         {
           "color": "green",
+          "relay": "backRight:1:1",
           "solution": [
+            "backRight:3:1",
             "backRight:3:2",
-            "backRight:4:2",
-            "bottom:4:2",
-            "bottom:4:3",
-            "bottom:3:3",
-            "bottom:3:4",
-            "bottom:2:4",
-            "right:4:2",
-            "right:4:1",
-            "right:3:1",
-            "right:2:1"
+            "backRight:3:3",
+            "backRight:3:4",
+            "backLeft:3:0",
+            "backLeft:2:0",
+            "backLeft:1:0",
+            "backLeft:0:0",
+            "backRight:0:4",
+            "backRight:0:3",
+            "backRight:1:3",
+            "backRight:1:2",
+            "backRight:1:1",
+            "backRight:1:0",
+            "backRight:0:0",
+            "top:0:4",
+            "top:0:3"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "bottom:2:1",
-            "bottom:2:0",
-            "backLeft:4:2",
-            "backLeft:4:1",
-            "backLeft:4:0",
-            "backLeft:3:0",
-            "backRight:3:4",
-            "backRight:3:3",
+            "backRight:4:2",
+            "backRight:3:2",
+            "backRight:2:2",
             "backRight:2:3",
-            "backRight:1:3",
-            "backRight:0:3",
-            "backRight:0:4",
-            "top:0:0"
+            "backRight:2:4",
+            "backRight:1:4"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "right:1:2",
-            "right:0:2",
-            "top:2:4",
-            "top:3:4",
-            "top:3:3",
             "top:3:2",
-            "top:3:1",
-            "top:2:1",
-            "top:2:0",
-            "backLeft:0:2",
-            "backLeft:0:3"
+            "top:2:2",
+            "top:2:3",
+            "top:1:3",
+            "top:1:2",
+            "top:0:2",
+            "backRight:0:2",
+            "backRight:0:1"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "backRight:3:1",
-            "backRight:4:1",
-            "backRight:4:0",
-            "right:4:4",
-            "right:4:3",
-            "right:3:3",
             "right:2:3",
-            "right:1:3",
-            "right:0:3",
-            "right:0:4",
-            "top:0:4",
-            "top:0:3",
-            "backRight:0:1",
-            "backRight:0:2"
+            "right:2:2",
+            "right:3:2",
+            "right:4:2",
+            "bottom:2:4",
+            "bottom:2:3",
+            "bottom:2:2",
+            "bottom:2:1",
+            "bottom:2:0",
+            "bottom:1:0",
+            "backLeft:4:3",
+            "backLeft:3:3",
+            "backLeft:2:3",
+            "backLeft:1:3",
+            "backLeft:1:4",
+            "backLeft:0:4"
           ]
         },
         {
           "color": "teal",
           "solution": [
-            "bottom:3:0",
-            "bottom:3:1",
-            "bottom:3:2",
-            "bottom:2:2",
-            "bottom:2:3",
-            "bottom:1:3",
-            "bottom:1:4",
-            "bottom:0:4",
-            "right:4:0",
-            "right:3:0",
-            "left:3:4",
-            "left:3:3",
-            "left:4:3"
+            "backLeft:0:3",
+            "backLeft:0:2",
+            "backLeft:1:2",
+            "backLeft:2:2",
+            "backLeft:3:2",
+            "backLeft:4:2"
           ]
         }
       ]
@@ -3052,159 +2738,144 @@
     {
       "id": 31,
       "pack": "master5",
-      "name": "Prism Citadel",
-      "nameZh": "棱镜堡垒",
+      "name": "光路交织",
+      "nameZh": "光路交织",
       "gridSize": 5,
       "blocked": [
-        "left:3:0",
-        "backRight:2:0",
-        "backLeft:2:4",
-        "bottom:4:1",
-        "top:4:3",
+        "top:2:1",
+        "top:3:2",
+        "top:1:2",
+        "top:1:4",
+        "top:0:3",
+        "bottom:2:4",
+        "bottom:3:3",
+        "bottom:1:3",
+        "backLeft:1:3",
+        "left:2:0",
         "right:1:1",
-        "backLeft:4:0",
-        "bottom:1:1",
-        "right:4:4",
-        "left:2:4",
-        "backLeft:4:3",
-        "bottom:3:0",
-        "bottom:0:0",
-        "top:1:1",
-        "top:3:2"
+        "left:4:1",
+        "backLeft:0:3",
+        "backRight:0:0"
       ],
+      "tracks": {
+        "top:2:3": "bridge",
+        "bottom:2:2": "RU"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "top:4:2",
           "solution": [
-            "bottom:2:2",
-            "bottom:1:2",
-            "bottom:0:2",
-            "bottom:0:1",
-            "left:4:1",
-            "left:4:0",
-            "backLeft:4:4",
-            "backLeft:3:4",
-            "backLeft:3:3",
-            "backLeft:2:3",
-            "backLeft:2:2",
-            "backLeft:2:1",
-            "backLeft:1:1",
-            "backLeft:1:0",
-            "backRight:1:4"
+            "top:2:2",
+            "top:2:3",
+            "top:2:4",
+            "right:0:2",
+            "right:0:3",
+            "right:0:4",
+            "right:1:4",
+            "backRight:1:0",
+            "backRight:1:1",
+            "backRight:1:2",
+            "backRight:1:3",
+            "backRight:1:4",
+            "backRight:0:4",
+            "top:0:0",
+            "top:1:0",
+            "top:2:0",
+            "top:3:0",
+            "top:3:1",
+            "top:4:1",
+            "top:4:2",
+            "left:0:2",
+            "left:0:3",
+            "left:1:3"
           ]
         },
         {
           "color": "orange",
+          "relay": "top:4:3",
           "solution": [
-            "right:3:3",
-            "right:3:4",
-            "backRight:3:0",
-            "backRight:4:0",
-            "bottom:4:4",
-            "bottom:4:3",
-            "bottom:4:2",
-            "bottom:3:2",
-            "bottom:3:1",
-            "bottom:2:1",
-            "bottom:2:0",
-            "backLeft:4:2",
-            "backLeft:3:2",
-            "backLeft:3:1",
-            "backLeft:3:0",
-            "backRight:3:4",
-            "backRight:4:4",
-            "bottom:4:0"
+            "top:1:3",
+            "top:2:3",
+            "top:3:3",
+            "top:4:3",
+            "top:4:4",
+            "right:0:0"
           ]
         },
         {
           "color": "green",
           "solution": [
-            "top:1:0",
-            "backLeft:0:1",
-            "backLeft:0:2",
-            "backLeft:1:2",
-            "backLeft:1:3",
+            "bottom:2:3",
+            "bottom:2:2",
+            "bottom:1:2",
+            "bottom:1:1",
+            "bottom:1:0",
+            "bottom:2:0",
+            "bottom:3:0",
+            "bottom:4:0",
+            "backLeft:4:0",
+            "backLeft:3:0",
+            "backLeft:3:1",
+            "backLeft:3:2",
+            "backLeft:3:3",
+            "backLeft:2:3",
+            "backLeft:2:4",
             "backLeft:1:4",
             "left:1:0",
-            "left:2:0",
-            "left:2:1",
-            "left:3:1",
-            "left:3:2",
-            "left:4:2"
+            "left:0:0",
+            "left:0:1"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "backLeft:0:4",
-            "backLeft:0:3",
-            "top:3:0",
-            "top:2:0",
-            "top:2:1",
-            "top:2:2",
-            "top:1:2",
-            "top:0:2",
-            "backRight:0:2",
-            "backRight:0:1",
-            "backRight:1:1",
-            "backRight:2:1",
-            "backRight:3:1",
+            "right:2:0",
+            "right:2:1",
+            "right:2:2",
+            "right:2:3",
+            "right:3:3",
+            "right:4:3",
+            "right:4:4",
+            "backRight:4:0",
             "backRight:4:1",
-            "backRight:4:2",
-            "backRight:4:3"
+            "backRight:3:1"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "top:3:3",
-            "top:2:3",
-            "top:1:3",
-            "top:0:3",
-            "top:0:4",
-            "backRight:0:0",
-            "backRight:1:0",
-            "right:1:4",
-            "right:2:4",
-            "right:2:3",
-            "right:2:2",
-            "right:2:1",
-            "right:2:0",
-            "right:1:0"
+            "backLeft:4:1",
+            "backLeft:4:2",
+            "backLeft:4:3",
+            "backLeft:4:4",
+            "backLeft:3:4",
+            "left:3:0",
+            "left:3:1",
+            "left:2:1",
+            "left:1:1"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "left:2:2",
-            "left:2:3",
-            "left:3:3",
-            "left:3:4",
-            "right:3:0",
-            "right:3:1",
-            "right:3:2",
-            "right:4:2",
-            "bottom:2:4",
-            "bottom:2:3",
-            "bottom:1:3",
-            "bottom:0:3",
-            "bottom:0:4"
+            "bottom:2:1",
+            "bottom:3:1",
+            "bottom:3:2",
+            "bottom:4:2"
           ]
         },
         {
           "color": "teal",
           "solution": [
-            "top:4:2",
-            "left:0:2",
-            "left:0:3",
-            "left:0:4",
-            "right:0:0",
-            "right:0:1",
-            "top:3:4",
-            "top:2:4",
-            "top:1:4",
-            "right:0:3",
-            "right:0:4"
+            "backLeft:2:0",
+            "backRight:2:4",
+            "backRight:2:3",
+            "backRight:2:2",
+            "backRight:2:1",
+            "backRight:2:0",
+            "right:2:4",
+            "right:3:4"
           ]
         }
       ]
@@ -3212,157 +2883,159 @@
     {
       "id": 32,
       "pack": "master5",
-      "name": "Apex Infinity",
+      "name": "无尽之巅",
       "nameZh": "无尽之巅",
       "gridSize": 5,
       "blocked": [
-        "bottom:2:3",
-        "bottom:3:4",
-        "backLeft:3:4",
-        "backLeft:1:1",
-        "right:4:4",
-        "backLeft:0:0",
-        "bottom:0:4",
-        "backRight:2:4",
+        "right:1:3",
+        "right:2:2",
+        "right:0:2",
+        "right:2:0",
+        "right:3:1",
         "top:1:1",
-        "backRight:3:2",
-        "left:2:3",
-        "right:4:1",
-        "top:4:2",
-        "backLeft:4:3",
-        "right:3:2",
-        "top:3:1"
+        "top:2:2",
+        "top:0:2",
+        "top:2:4",
+        "top:3:3",
+        "bottom:1:4",
+        "bottom:2:3",
+        "bottom:0:3",
+        "bottom:3:1",
+        "right:1:4",
+        "left:3:4"
       ],
+      "tracks": {
+        "right:1:1": "bridge",
+        "top:1:3": "bridge",
+        "bottom:1:2": "RD"
+      },
       "pairs": [
         {
           "color": "blue",
+          "relay": "left:1:4",
           "solution": [
-            "backRight:3:3",
-            "backRight:3:4",
-            "backLeft:3:0",
-            "backLeft:2:0",
-            "backLeft:1:0",
-            "backRight:1:4",
-            "backRight:0:4",
-            "top:0:0",
-            "top:1:0",
-            "backLeft:0:1",
-            "backLeft:0:2",
-            "backLeft:0:3",
-            "backLeft:0:4",
-            "left:0:0"
+            "right:1:2",
+            "right:1:1",
+            "right:1:0",
+            "left:1:4",
+            "left:1:3",
+            "left:0:3",
+            "left:0:2"
           ]
         },
         {
           "color": "orange",
+          "relay": "right:4:1",
           "solution": [
-            "bottom:0:2",
-            "left:4:2",
-            "left:4:1",
-            "left:3:1",
-            "left:2:1",
+            "right:2:1",
+            "right:1:1",
+            "right:0:1",
+            "right:0:0",
+            "top:4:4",
+            "top:4:3",
+            "top:4:2",
+            "top:4:1",
+            "left:0:1",
             "left:1:1",
-            "left:1:0",
-            "backLeft:1:4",
-            "backLeft:1:3",
-            "backLeft:1:2",
-            "backLeft:2:2",
-            "backLeft:2:1",
-            "backLeft:3:1",
-            "backLeft:4:1"
+            "left:1:2",
+            "left:2:2",
+            "left:2:3",
+            "left:3:3",
+            "left:4:3",
+            "left:4:4",
+            "right:4:0",
+            "right:4:1",
+            "right:4:2",
+            "right:4:3",
+            "right:3:3"
           ]
         },
         {
           "color": "green",
+          "relay": "top:2:0",
           "solution": [
-            "right:3:0",
-            "right:4:0",
-            "left:4:4",
-            "left:4:3",
-            "bottom:0:3",
-            "bottom:1:3",
-            "bottom:1:4",
-            "bottom:2:4",
-            "right:4:2",
-            "right:4:3",
-            "right:3:3",
-            "right:3:4",
-            "backRight:3:0",
-            "backRight:2:0"
+            "top:1:2",
+            "top:1:3",
+            "top:1:4",
+            "top:0:4",
+            "backRight:0:0",
+            "backRight:1:0",
+            "backRight:2:0",
+            "backRight:2:1",
+            "backRight:2:2",
+            "backRight:2:3",
+            "backRight:2:4",
+            "backRight:1:4",
+            "backRight:0:4",
+            "top:0:0",
+            "top:1:0",
+            "top:2:0",
+            "top:2:1",
+            "top:3:1",
+            "top:3:2"
           ]
         },
         {
           "color": "purple",
           "solution": [
-            "top:3:4",
-            "top:2:4",
-            "right:0:2",
-            "right:1:2",
-            "right:2:2",
-            "right:2:1",
-            "right:2:0",
-            "left:2:4",
-            "left:3:4",
-            "left:3:3",
-            "left:3:2",
-            "left:2:2",
-            "left:1:2"
+            "top:2:3",
+            "top:1:3",
+            "top:0:3",
+            "backRight:0:1",
+            "backRight:1:1"
           ]
         },
         {
           "color": "gold",
           "solution": [
-            "top:3:0",
-            "top:4:0",
-            "top:4:1",
-            "left:0:1",
-            "left:0:2",
-            "left:0:3",
-            "top:4:3",
-            "top:3:3",
-            "top:2:3",
-            "top:1:3",
-            "top:0:3",
-            "backRight:0:1"
+            "bottom:1:3",
+            "bottom:1:2",
+            "bottom:2:2",
+            "bottom:2:1",
+            "bottom:1:1",
+            "bottom:0:1",
+            "left:4:1",
+            "left:3:1",
+            "left:3:0",
+            "backLeft:3:4",
+            "backLeft:3:3",
+            "backLeft:3:2",
+            "backLeft:3:1",
+            "backLeft:3:0",
+            "backRight:3:4",
+            "backRight:3:3",
+            "backRight:3:2",
+            "backRight:3:1"
           ]
         },
         {
           "color": "rose",
           "solution": [
-            "bottom:4:4",
+            "backRight:3:0",
             "backRight:4:0",
-            "backRight:4:1",
-            "backRight:3:1",
-            "backRight:2:1",
-            "backRight:2:2",
-            "backRight:2:3",
-            "backRight:1:3",
-            "backRight:0:3",
-            "top:0:1",
-            "top:0:2",
-            "top:1:2",
-            "top:2:2",
-            "top:2:1",
-            "top:2:0"
+            "bottom:4:4",
+            "bottom:3:4",
+            "bottom:3:3",
+            "bottom:3:2",
+            "bottom:4:2",
+            "bottom:4:1",
+            "bottom:4:0",
+            "bottom:3:0"
           ]
         },
         {
           "color": "teal",
           "solution": [
-            "backLeft:4:4",
             "left:4:0",
-            "left:3:0",
-            "left:2:0",
-            "backLeft:2:4",
-            "backLeft:2:3",
-            "backLeft:3:3",
-            "backLeft:3:2",
+            "backLeft:4:4",
+            "backLeft:4:3",
             "backLeft:4:2",
-            "bottom:2:0",
-            "bottom:2:1",
-            "bottom:2:2",
-            "bottom:3:2",
-            "bottom:3:3",
+            "backLeft:4:1",
+            "backLeft:4:0",
+            "backRight:4:4",
+            "backRight:4:3",
+            "backRight:4:2",
+            "backRight:4:1",
             "bottom:4:3"
           ]
         }

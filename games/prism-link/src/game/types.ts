@@ -104,7 +104,13 @@ export interface TileGeometryInfo {
   neighbors: TileId[];
 }
 
+// Ports are local to a face. R/L follow columns and D/U follow rows.
+export const TRACKS = ['RL', 'DU', 'RD', 'RU', 'LD', 'LU', 'bridge'] as const;
+export type Track = typeof TRACKS[number];
+export type Tracks = Partial<Record<TileId, Track>>;
+
 export interface CoursePair {
+  relay?: TileId;
   color: PairColorId;
   start: TileId;
   end: TileId;
@@ -118,8 +124,10 @@ export interface CourseDataEntry {
   nameZh: string;
   gridSize: number;
   blocked: string[];
+  tracks: Tracks;
   pairs: {
     color: PairColorId;
+    relay?: TileId;
     solution: string[];
   }[];
 }
@@ -131,6 +139,7 @@ export interface CourseDefinition {
   nameZh: string;
   gridSize: number;
   blocked: TileId[];
+  tracks: Tracks;
   pairs: CoursePair[];
 }
 
