@@ -50,8 +50,6 @@ button.ui-preview:disabled { opacity: .65; }
 }
 @media (min-aspect-ratio: 7/5) and (max-height: 540px) {
   .tower-score { max-width: 34%; }
-  .tower-controls { width: 100%; justify-content: flex-end; }
-  .tower-controls > :nth-child(2) { margin-right: auto; }
   .tower-stage { --hud-bottom: 0px; --hud-top: 0px; }
   .tower-hud .ui-hint { display: none; }
   .brick-guide > div { margin-top: 6px; flex-direction: row; }

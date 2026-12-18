@@ -1,20 +1,7 @@
 /* 同一套控制器，颜色来自场景。 */
+.cube-layout, .tower-layout { --accent: #ffdda4; --shade: #af571e; }
 .cube-layout {
-  --accent: #a7f4ff;
-  --shade: #207e9c;
-  background:
-    radial-gradient(ellipse 90% 70% at 0% 35%, #296b9c9c, transparent 86%),
-    radial-gradient(ellipse 90% 60% at 100% 72%, #6955c689, transparent 90%),
-    linear-gradient(168deg, #0e1a3a, #26396a 53%, #121732);
-}
-.tower-layout { --accent: #ffdda4; --shade: #af571e; }
-.cube-layout::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(1px 1px at 30% 26%, #bddeff80, transparent) 0 0 / 97px 131px,
-    radial-gradient(1.6px 1.6px at 74% 58%, #b2d1ff66, transparent) 0 0 / 181px 157px;
+  background: linear-gradient(#0f3775, #1b5098 15%, #2968bb 30%, #266cc5 50%, #2776d0 80%, #1e5ba1);
 }
 .tower-stage::after {
   content: "";
@@ -48,41 +35,11 @@
 }
 .ui-score p { margin: 5px 0 0; color: #f2f6ff; font-variant-numeric: tabular-nums; }
 .ui-score .meter { background: var(--accent); transition: width .3s; }
-.cube-stage { container-type: size; isolation: isolate; }
-.cube-stage canvas { position: relative; }
-.cube-stage::before, .cube-stage::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 94cqmin;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.cube-stage::before {
-  background: radial-gradient(circle, #55beff54, #5587ff25 46%, transparent 70%);
-  border: 1px solid #90d7ff21;
-}
-.cube-stage::after {
-  z-index: -1;
-  background: conic-gradient(from 50deg, #71f9ff, transparent 15%, #8187ff8c 40%, transparent 50%, #70fffcd1 60%, transparent 74%, #71f9ff);
-  mask: radial-gradient(closest-side, transparent 95%, black 95.2% 95.6%, transparent 96%);
-}
-.cube-layout:has(dialog[data-result]) .cube-stage canvas {
+.cube-stage canvas {
   mask-image: linear-gradient(black 96%, transparent);
 }
 .cube-layout .ui-panel[data-result]::backdrop {
   background: radial-gradient(ellipse at 50% 50%, transparent 36%, #030a215e);
-}
-.cube-layout:has(dialog[data-result]) { background: radial-gradient(ellipse at center, #355f91, #182853 52%, #0a122c); }
-@media (min-aspect-ratio: 6/5) {
-  .cube-layout:has(dialog[data-result]) { background: radial-gradient(circle at 28% 52%, #315d94, #16254a 41%, #090f26 81%); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cube-stage::after { animation: orbit-light 4s ease-in-out alternate infinite; }
-  @keyframes orbit-light { from { opacity: .24; } to { opacity: .75; } }
 }
 .sockets { gap: 4px; }
 .sockets svg { background: #091536a6; border-radius: 50%; }
