@@ -160,7 +160,7 @@ export function LevelDrawerModal({
       aria-modal="true"
       aria-labelledby="level-modal-title"
     >
-      <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border-2 border-[#e8a352]/65 bg-[#0c274f] text-white shadow-[0_24px_54px_rgba(4,14,32,0.72)]">
+      <div className="level-drawer flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-xl border-2 border-[#e8a352]/65 bg-[#0c274f] text-white shadow-[0_24px_54px_rgba(4,14,32,0.72)]">
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-4 border-b border-white/12 px-5 py-4 sm:px-6">
           <div>
@@ -175,7 +175,7 @@ export function LevelDrawerModal({
             type="button"
             onClick={onClose}
             aria-label="关闭关卡面板"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-[#092042] text-sm font-bold text-[#d8e8fa] transition-colors hover:bg-[#17417d] hover:text-white cursor-pointer"
+            className="flex shrink-0 h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-[#092042] text-sm font-bold text-[#d8e8fa] transition-colors hover:bg-[#17417d] hover:text-white cursor-pointer"
           >
             ✕
           </button>
@@ -219,7 +219,7 @@ export function LevelDrawerModal({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+        <div className="level-content min-h-0 overflow-y-auto p-5 sm:p-6">
           {tab === 'campaign' ? (
             <div className="flex flex-col gap-6">
               {chapters.map((chapter) => {
@@ -300,7 +300,7 @@ export function LevelDrawerModal({
                               </div>
                             </div>
 
-                            <p className="text-xs text-[#bdd4f0] line-clamp-1">{lvl.subtitle}</p>
+                            <p className="text-xs text-[#bdd4f0] leading-normal">{lvl.subtitle}</p>
 
                             <div className="flex w-full items-center justify-between pt-0.5 font-hud-mono text-[11px] text-[#9ebce0]">
                               <span>
@@ -384,8 +384,8 @@ export function LevelDrawerModal({
               )}
 
               {simRows.length > 0 && (
-                <div className="flex flex-col gap-2">
-                  <div className="grid grid-cols-[96px_64px_64px_64px_1fr] items-center gap-2 px-2 font-hud-mono text-[11px] font-semibold text-[#9ebde2]">
+                <div className="flex flex-col gap-2 overflow-x-auto">
+                  <div className="grid min-w-[450px] grid-cols-[96px_64px_64px_64px_1fr] items-center gap-2 px-2 font-hud-mono text-[11px] font-semibold text-[#9ebde2]">
                     <span>关卡</span>
                     <span className="text-right">求解通关</span>
                     <span className="text-right">容错通关</span>
@@ -401,7 +401,7 @@ export function LevelDrawerModal({
                     return (
                       <div
                         key={solver.levelId}
-                        className="grid grid-cols-[96px_64px_64px_64px_1fr] items-center gap-2 rounded-lg border border-white/14 bg-[#0e2e5e] px-2.5 py-2 text-xs"
+                        className="grid min-w-[450px] grid-cols-[96px_64px_64px_64px_1fr] items-center gap-2 rounded-lg border border-white/14 bg-[#0e2e5e] px-2.5 py-2 text-xs"
                       >
                         <div className="min-w-0">
                           <span className="font-hud-mono font-bold text-[#ffe2ad]">

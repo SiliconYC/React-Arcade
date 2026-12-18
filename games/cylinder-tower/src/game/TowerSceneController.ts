@@ -171,8 +171,8 @@ export class TowerSceneController {
 
     this.scene = new THREE.Scene();
 
-    const width = Math.max(container.clientWidth, 320);
-    const height = Math.max(container.clientHeight, 320);
+    const width = Math.max(container.clientWidth, 1);
+    const height = Math.max(container.clientHeight, 1);
 
     // Camera framed to reveal ~13 full rows below the carved rim AND a comfortable falling corridor above the red ceiling
     this.camera = new THREE.PerspectiveCamera(38, width / height, 0.2, 160);
@@ -657,6 +657,7 @@ export class TowerSceneController {
   public setMode(mode: GameModeState): void {
     const prev = this.mode;
     this.mode = mode;
+    this.fitView();
     if (prev === 'title' && mode === 'playing') {
       // Smoothly transition from turntable angle to active front column
       this.currentTowerYaw = this.towerGroup.rotation.y;
@@ -1333,12 +1334,28 @@ export class TowerSceneController {
     }
   }
 
+  // 在完整天空背景上平移投影，让出生点和落点避开手机上下两排按钮。
+  private fitView(): void {
+    const width = this.container.clientWidth;
+    const height = this.container.clientHeight;
+    if (!width || !height) return;
+    const style = getComputedStyle(this.container);
+    const title = this.mode === 'title';
+    const top = title ? 0 : parseFloat(style.getPropertyValue('--hud-top')) || 0;
+    const bottom = title ? 0 : parseFloat(style.getPropertyValue('--hud-bottom')) || 0;
+    const available = Math.max(height * 0.4, height - top - bottom);
+    const narrow = width / height < 0.78;
+    const scale = title ? 1 : narrow ? 1.02 : 0.84;
+    this.camera.zoom = Math.min(scale * available / height, 2.1 * width / height);
+    const moveDown = title ? 0 : (top - bottom) / 2 + available * (narrow ? 0.05 : 0.095);
+    this.camera.setViewOffset(width, height, 0, -moveDown, width, height);
+  }
+
   public handleResize(): void {
     if (this.disposed) return;
-    const width = Math.max(this.container.clientWidth, 320);
-    const height = Math.max(this.container.clientHeight, 320);
-    this.camera.aspect = width / height;
-    this.camera.updateProjectionMatrix();
+    const width = Math.max(this.container.clientWidth, 1);
+    const height = Math.max(this.container.clientHeight, 1);
+    this.fitView();
     this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(
       this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2),

@@ -48,22 +48,22 @@ export function PlayingHud({
   const progressPct = Math.min(100, Math.round((hud.clearedRows / Math.max(1, hud.targetRows)) * 100));
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3.5 sm:p-6">
+    <div className="tower-hud pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3.5 sm:p-6">
       {/* Top Perimeter Clusters — faithful to the clean video layout */}
-      <div className="flex items-start justify-between gap-2 sm:gap-4">
+      <div className="tower-stats flex items-start justify-between gap-2 sm:gap-4">
         {/* Top-Left: Level + Progress + Score */}
-        <div className="flex min-w-0 flex-col gap-1 sm:gap-1.5">
-          <div className="flex items-baseline gap-2">
-            <span className="font-hud-mono whitespace-nowrap text-base font-bold tracking-tight text-white hud-text-shadow sm:text-2xl">
+        <div className="tower-score flex min-w-0 flex-col gap-1 sm:gap-1.5">
+          <div className="tower-level flex items-baseline gap-2">
+            <span className="font-hud-mono truncate text-base font-bold tracking-tight text-white hud-text-shadow sm:text-2xl">
               level: {hud.levelId}
             </span>
-            <span className="hidden whitespace-nowrap text-xs font-semibold text-[#ffe0a8] hud-text-shadow sm:inline">
+            <span className="hidden truncate text-xs font-semibold text-[#ffe0a8] hud-text-shadow sm:inline">
               {hud.levelName}
             </span>
           </div>
 
           {/* World-matched ceramic progress bar */}
-          <div className="flex items-center gap-2">
+          <div className="tower-progress flex items-center gap-2">
             <div
               className="h-1.5 w-20 overflow-hidden rounded-full border border-[#5c2d0c]/80 bg-[#0b274d]/75 sm:h-2 sm:w-36"
               aria-label={`消除进度 ${hud.clearedRows} / ${hud.targetRows}`}
@@ -78,7 +78,7 @@ export function PlayingHud({
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 text-[11px] font-semibold text-white/95 hud-text-shadow sm:text-xs">
+          <div className="tower-points flex flex-wrap items-center gap-x-2.5 text-[11px] font-semibold text-white/95 hud-text-shadow sm:text-xs">
             <span className="font-hud-mono whitespace-nowrap">得分 {Math.round(hud.score)}</span>
             {hud.combo >= 2 && (
               <span className="font-display whitespace-nowrap font-bold text-[#ffd26a]">
@@ -131,12 +131,12 @@ export function PlayingHud({
         </div>
 
         {/* Top-Right: Speed + Utility Buttons + Compact Next Piece */}
-        <div className="flex shrink-0 flex-col items-end gap-1.5 sm:gap-2">
+        <div className="tower-speed flex shrink-0 flex-col items-end gap-1.5 sm:gap-2">
           <span className="font-hud-mono whitespace-nowrap text-base font-bold tracking-tight text-white hud-text-shadow sm:text-2xl">
             speed: {speedText}
           </span>
 
-          <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2">
+          <div className="tower-tools pointer-events-auto flex items-center gap-1.5 sm:gap-2">
             {/* Compact Hold / Swap Piece Button */}
             <button
               type="button"
@@ -147,7 +147,7 @@ export function PlayingHud({
                 e.currentTarget.blur();
                 onHold();
               }}
-              className={`flex h-9 items-center gap-1 rounded-lg border px-2 py-0.5 shadow-[0_4px_10px_rgba(9,24,52,0.35)] transition-colors sm:h-10 sm:gap-1.5 sm:px-2.5 cursor-pointer ${
+              className={`flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg border px-2 py-0.5 shadow-[0_4px_10px_rgba(9,24,52,0.35)] transition-colors sm:h-10 sm:gap-1.5 sm:px-2.5 cursor-pointer ${
                 hud.canHold
                   ? 'border-[#ffd89c]/40 bg-[#0c2a54]/84 hover:border-[#ffdca2] hover:bg-[#153e78]'
                   : 'border-white/15 bg-[#091f40]/75 opacity-60'
@@ -230,7 +230,7 @@ export function PlayingHud({
       {/* Bottom Perimeter: Touch buttons on mobile, whisper-quiet left-aligned sky hint on desktop */}
       <div className="flex flex-col items-center gap-2 sm:items-start">
         {/* Touch-friendly ergonomic controls for mobile & tablets */}
-        <div className="pointer-events-auto flex items-center gap-2 sm:hidden">
+        <div className="tower-controls pointer-events-auto flex items-center gap-2 sm:hidden">
           <button
             type="button"
             tabIndex={-1}
@@ -301,7 +301,7 @@ export function PlayingHud({
         </div>
 
         {/* Quiet desktop inline control hint over calm left cobalt sky */}
-        <p className="hidden text-xs font-medium text-white/88 hud-text-shadow sm:block">
+        <p className="tower-keys hidden text-xs font-medium text-white/88 hud-text-shadow sm:block">
           ← / → 转塔 · ↑ 旋转 · ↓ 加速 · 空格 瞬降 · C 暂存 · P 暂停
         </p>
       </div>

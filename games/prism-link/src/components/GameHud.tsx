@@ -44,10 +44,10 @@ export function GameHud({
   const courseTitle = locale === 'zh' ? course.nameZh : course.name;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-10 flex flex-col justify-between p-4 sm:p-6">
+    <div className="cube-hud">
       {/* Top Bar: Course HUD Card (left) + Pause Button (right) */}
-      <div className="flex items-start justify-between gap-3 w-full max-w-5xl mx-auto">
-        <div className="pointer-events-auto rounded-2xl bg-[#12192e]/90 border border-white/12 px-4 py-3 shadow-lg min-w-[210px] sm:min-w-[248px]">
+      <div className="cube-info flex items-start justify-between gap-2 w-full max-w-5xl mx-auto">
+        <div className="pointer-events-auto rounded-2xl bg-[#12192e]/90 border border-white/12 px-4 py-3 shadow-lg min-w-0 sm:min-w-[248px]">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-slate-300/80 uppercase">
             <span>{copy.coursePrefix(course.id)}</span>
             <span aria-hidden="true">·</span>
@@ -78,10 +78,11 @@ export function GameHud({
           </div>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="cube-actions pointer-events-auto flex items-center gap-2">
           {solved && victoryDismissed && (
             <button
               type="button"
+              aria-label={copy.viewResult}
               onClick={onReopenVictory}
               className="flex items-center gap-2 rounded-xl bg-[#f2cb4c] hover:bg-[#f7d86e] text-[#131a30] font-semibold text-sm px-4 py-2.5 shadow-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
@@ -92,6 +93,7 @@ export function GameHud({
 
           <button
             type="button"
+            aria-label={copy.pause}
             onClick={onPause}
             className="flex items-center gap-2 rounded-xl bg-[#12192e]/90 hover:bg-[#1d2848] border border-white/15 text-slate-100 font-semibold text-sm px-4 py-2.5 shadow-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -103,7 +105,7 @@ export function GameHud({
 
       {/* Bottom Two-Row Control Dock (Faithful to Video) */}
       {(!solved || victoryDismissed) && (
-        <div className="w-full max-w-[360px] mx-auto pb-1 sm:pb-2 flex flex-col gap-2.5">
+        <div className="cube-dock w-full max-w-[360px] mx-auto flex flex-col gap-2.5">
           {/* Row 1: Draw | Orbit */}
           <div className="pointer-events-auto grid grid-cols-2 gap-2.5">
             <button

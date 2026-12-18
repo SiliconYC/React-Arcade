@@ -587,7 +587,7 @@ export default function App() {
         onPointerCancel={() => {
           dragStateRef.current.active = false;
         }}
-        className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing"
+        className="tower-stage absolute inset-0 h-full w-full touch-none cursor-grab active:cursor-grabbing"
       />
 
       {/* Title Screen */}

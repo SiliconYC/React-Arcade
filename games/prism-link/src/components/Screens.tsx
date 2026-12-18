@@ -28,7 +28,7 @@ export function TitleOverlay({
   onToggleLocale,
 }: TitleOverlayProps) {
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-5 sm:p-8">
+    <div className="cube-title">
       {/* Top Right Utility Controls */}
       <div className="flex items-center justify-between w-full max-w-5xl mx-auto">
         <div className="text-xs font-semibold tracking-wider text-slate-300/75 uppercase">
@@ -56,7 +56,7 @@ export function TitleOverlay({
       </div>
 
       {/* Lower-Center Focal Title Card (Leaves the rotating 3D cube clearly framed above) */}
-      <div className="pointer-events-auto w-full max-w-[380px] mx-auto mb-3 sm:mb-6 rounded-3xl bg-[#131b32]/92 border border-white/14 p-6 text-center shadow-2xl">
+      <div className="pointer-events-auto w-full max-w-[380px] mx-auto rounded-3xl bg-[#131b32]/92 border border-white/14 p-6 text-center shadow-2xl">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Prism Link
         </h1>
@@ -120,9 +120,9 @@ export function SelectCubeScreen({
   ];
 
   return (
-    <div className="fixed inset-0 z-30 bg-[#12192e]/96 flex flex-col overflow-hidden">
+    <div className="cube-select fixed inset-0 z-30 bg-[#12192e]/96 flex flex-col overflow-hidden">
       {/* Header */}
-      <header className="flex items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-white/10 max-w-5xl w-full mx-auto">
+      <header className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-8 py-4 border-b border-white/10 max-w-5xl w-full mx-auto">
         <button
           type="button"
           onClick={onBack}
@@ -197,7 +197,7 @@ export function SelectCubeScreen({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/8">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/8">
                   <div className="flex items-center gap-1.5">
                     {course.pairs.map((p) => (
                       <span

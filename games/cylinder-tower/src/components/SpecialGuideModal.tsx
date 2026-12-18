@@ -29,7 +29,7 @@ export function SpecialGuideModal({
       aria-labelledby="special-guide-title"
       data-testid="special-guide-modal"
     >
-      <div className="w-full max-w-md rounded-xl border-2 border-[#e8a352]/75 bg-[#0c274f] p-6 text-white shadow-[0_24px_54px_rgba(4,14,32,0.72)]">
+      <div className="brick-guide w-full max-w-md rounded-xl border-2 border-[#e8a352]/75 bg-[#0c274f] p-6 text-white shadow-[0_24px_54px_rgba(4,14,32,0.72)]">
         <div className="flex items-center justify-between gap-2">
           <span className="font-hud-mono text-xs font-bold tracking-wider text-[#ffdca2]">
             新手指引 · {levelId} {levelName}

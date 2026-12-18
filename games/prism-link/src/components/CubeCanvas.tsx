@@ -145,12 +145,15 @@ export function CubeCanvas({
     const aspect = width / Math.max(1, height);
 
     const camera = new THREE.PerspectiveCamera(34, aspect, 0.1, 100);
-    const getDefaultCameraPos = (currentAspect: number): THREE.Vector3 => {
-      // Pull camera slightly further back on narrow mobile portrait viewports
-      const scale = currentAspect < 0.78 ? 1.28 : currentAspect < 1.0 ? 1.12 : 1.0;
-      return new THREE.Vector3(4.35 * scale, 3.65 * scale, 4.35 * scale);
+    const defaultCameraPos = new THREE.Vector3(4.35, 3.65, 4.35);
+    camera.position.copy(defaultCameraPos);
+    // 按画布短边取景，给魔方旋转到对角线时留出余量。改变投影不会重置玩家的视角和缩放。
+    const fitCamera = (ratio: number) => {
+      camera.aspect = ratio;
+      camera.zoom = 1.13 * Math.min(1, ratio);
+      camera.updateProjectionMatrix();
     };
-    camera.position.copy(getDefaultCameraPos(aspect));
+    fitCamera(aspect);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
@@ -680,9 +683,8 @@ export function CubeCanvas({
     const handleResize = () => {
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
-      camera.aspect = w / Math.max(1, h);
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      fitCamera(w / Math.max(1, h));
+      renderer.setSize(w, h, false);
     };
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
@@ -755,7 +757,7 @@ export function CubeCanvas({
       }
 
       if (recenterActive) {
-        const targetPos = getDefaultCameraPos(camera.aspect);
+        const targetPos = defaultCameraPos;
         const lambda = 7.5;
         camera.position.x = THREE.MathUtils.damp(camera.position.x, targetPos.x, lambda, dt);
         camera.position.y = THREE.MathUtils.damp(camera.position.y, targetPos.y, lambda, dt);
@@ -853,7 +855,7 @@ export function CubeCanvas({
   return (
     <div
       ref={mountRef}
-      className="fixed inset-0 w-full h-full z-0"
+      className="cube-stage relative min-w-0 min-h-0 overflow-hidden touch-none"
       aria-label="Interactive 3D puzzle cube"
     />
   );

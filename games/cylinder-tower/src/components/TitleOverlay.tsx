@@ -22,13 +22,13 @@ export function TitleOverlay({
   onOpenCustomEditor,
 }: TitleOverlayProps) {
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-6 sm:p-10 lg:p-14">
+    <div className="tower-title fixed inset-0 z-20 flex flex-col justify-between overflow-y-auto p-6 sm:p-10 lg:p-14">
       {/* Main negative-space region: left third on desktop, top sky on mobile */}
-      <div className="mt-4 flex max-w-md flex-col items-start gap-6 sm:mt-10 lg:mt-20">
+      <div className="flex max-w-md flex-col items-start gap-6">
         <TitleEmblem />
 
         <div className="flex flex-col gap-1.5 text-sm text-[#e3effd] hud-text-shadow">
-          <div className="flex items-center gap-2 font-hud-mono text-xs text-[#ffdca2]">
+          <div className="flex flex-wrap items-center gap-2 font-hud-mono text-xs text-[#ffdca2]">
             <span>当前关卡 {selectedLevel.id}</span>
             <span aria-hidden="true">·</span>
             <span>{selectedLevel.name}</span>
@@ -45,7 +45,7 @@ export function TitleOverlay({
         </div>
 
         {/* Primary CTA + Secondary Actions (<= 3 menu actions total) */}
-        <div className="pointer-events-auto flex flex-col items-start gap-3 pt-1">
+        <div className="tower-menu flex flex-col items-start gap-3 pt-1">
           <button
             type="button"
             data-start="true"
@@ -81,9 +81,10 @@ export function TitleOverlay({
 
       {/* Single flat borderless inline control hint in bottom safe margin */}
       <div className="flex items-center justify-center sm:justify-start">
-        <p className="text-xs font-medium tracking-wide text-white/85 hud-text-shadow">
+        <p className="tower-keys text-xs font-medium tracking-wide text-white/85 hud-text-shadow">
           A / D 或 ← / → 旋转圆塔 · W / ↑ 旋转方块 · S / ↓ 加速 · 空格 瞬降 · 拖拽屏幕亦可旋转
         </p>
+        <p className="tower-gestures text-xs hud-text-shadow">左右滑动转塔 · 点按旋转方块 · 下滑瞬降</p>
       </div>
     </div>
   );

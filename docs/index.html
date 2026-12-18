@@ -3,1188 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>React-Arcade · 独立 React 小游戏橱窗</title>
-  <meta name="description" content="React-Arcade 是一个独立 React 小游戏橱窗：Prism Link（3D 魔方连线）与圆塔方块 Cylinder Tower（3D 圆柱砖塔消除），打开浏览器即可游玩，无需安装与登录。">
-  <meta property="og:title" content="React-Arcade · 独立 React 小游戏橱窗">
-  <meta property="og:description" content="Prism Link（3D 魔方连线）与圆塔方块 Cylinder Tower（3D 圆柱砖塔消除），打开浏览器即可游玩。">
+  <title>React Arcade · 游戏大厅</title>
+  <meta name="description" content="在魔方上连线，或让方块落入圆塔。棱镜连线和圆塔方块，两款开浏览器就能玩的 3D 益智游戏。">
+  <meta property="og:title" content="React Arcade · 游戏大厅">
+  <meta property="og:description" content="棱镜连线与圆塔方块，打开浏览器即可游玩。">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#070b18">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23111a36'/%3E%3Cpath d='M20 7 32.5 14.2v14.4L20 35.8 7.5 28.6V14.2z' fill='none' stroke='%23f2cb4c' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M20 7v28.8M7.5 14.2l25 14.4M32.5 14.2 7.5 28.6' stroke='%235bb8ff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#060527">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff497a' d='M1 4h2V2h4v2h2V2h4v2h2v6h-2v2h-2v2H9v2H7v-2H5v-2H3v-2H1z'/%3E%3C/svg%3E">
   <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-/* React-Arcade 橱窗样式：零外部依赖，字体自托管，兼容 GitHub Pages 子路径与 WorkBuddy 根路径。 */
-
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('./assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('./assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
-}
-
-:root {
-  color-scheme: dark;
-  --bg: #070b18;
-  --bg-soft: #0b1124;
-  --panel: rgba(16, 23, 46, 0.72);
-  --panel-solid: #101730;
-  --line: rgba(148, 163, 255, 0.14);
-  --line-strong: rgba(148, 163, 255, 0.26);
-  --text: #eef2ff;
-  --muted: #9aa7c9;
-  --faint: #6f7da3;
-  --amber: #f2cb4c;
-  --orange: #f08a3c;
-  --sky: #5bb8ff;
-  --violet: #a78bfa;
-  --mint: #5eead4;
-  --radius-lg: 26px;
-  --radius-md: 18px;
-  --radius-sm: 12px;
-  --shadow-card: 0 30px 80px -30px rgba(2, 6, 23, 0.9), 0 12px 30px -18px rgba(2, 6, 23, 0.8);
-  --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --wrap: 1160px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-/* 背景光晕与网格 */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(900px 620px at 12% -8%, rgba(91, 184, 255, 0.2), transparent 62%),
-    radial-gradient(820px 560px at 92% 4%, rgba(240, 138, 60, 0.17), transparent 60%),
-    radial-gradient(760px 640px at 50% 108%, rgba(167, 139, 250, 0.14), transparent 64%),
-    linear-gradient(180deg, #080d1d 0%, #070b18 46%, #060915 100%);
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(148, 163, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 255, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-h1,
-h2,
-h3,
-p,
-dl,
-dd,
-figure {
-  margin: 0;
-}
-
-:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.skip-link {
-  position: absolute;
-  left: 16px;
-  top: -60px;
-  z-index: 50;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: var(--amber);
-  color: #131a30;
-  font-weight: 700;
-  transition: top 0.2s ease;
-}
-
-.skip-link:focus {
-  top: 16px;
-}
-
-/* ---------- 顶栏 ---------- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: rgba(7, 11, 24, 0.72);
-  border-bottom: 1px solid rgba(148, 163, 255, 0.08);
-}
-
-.site-header .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 68px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 800;
-  font-size: 1.08rem;
-  letter-spacing: -0.01em;
-}
-
-.brand svg {
-  width: 34px;
-  height: 34px;
-  flex: none;
-}
-
-.brand small {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--amber);
-  padding: 3px 7px;
-  border: 1px solid rgba(242, 203, 76, 0.36);
-  border-radius: 999px;
-  transform: translateY(-1px);
-}
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  color: var(--muted);
-  transition: color 0.18s ease, background 0.18s ease;
-}
-
-.site-nav a:hover {
-  color: var(--text);
-  background: rgba(148, 163, 255, 0.1);
-}
-
-.site-nav a.nav-cta {
-  color: #131a30;
-  background: var(--amber);
-  margin-left: 6px;
-}
-
-.site-nav a.nav-cta:hover {
-  background: #f7d768;
-  color: #131a30;
-}
-
-/* ---------- Hero ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  align-items: center;
-  gap: 40px;
-  padding-top: 64px;
-  padding-bottom: 40px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 14px 7px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(16, 23, 46, 0.6);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #c7d2f5;
-}
-
-.eyebrow .pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.18);
-}
-
-.hero h1 {
-  margin-top: 22px;
-  font-size: clamp(2.2rem, 4.6vw, 3.65rem);
-  line-height: 1.12;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.grad {
-  background: linear-gradient(100deg, var(--amber) 0%, var(--orange) 42%, #ff9d7a 70%, var(--sky) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.lede {
-  margin-top: 20px;
-  max-width: 34em;
-  color: var(--muted);
-  font-size: 1.03rem;
-  line-height: 1.8;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  height: 50px;
-  padding: 0 24px;
-  border-radius: 14px;
-  font-weight: 700;
-  font-size: 0.98rem;
-  border: 1px solid transparent;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-}
-
-.btn svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
-}
-
-.btn-primary {
-  color: #131a30;
-  background: linear-gradient(180deg, #f7d768, var(--amber));
-  box-shadow: 0 14px 34px -14px rgba(242, 203, 76, 0.7);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px -14px rgba(242, 203, 76, 0.78);
-}
-
-.btn-ghost {
-  color: var(--text);
-  background: rgba(16, 23, 46, 0.7);
-  border-color: var(--line-strong);
-}
-
-.btn-ghost:hover {
-  transform: translateY(-2px);
-  background: rgba(30, 41, 82, 0.85);
-  border-color: rgba(148, 163, 255, 0.42);
-}
-
-.hero-stats {
-  display: flex;
-  gap: 34px;
-  margin-top: 40px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
-}
-
-.hero-stats div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 2px;
-}
-
-.hero-stats dt {
-  font-size: 0.8rem;
-  color: var(--faint);
-  letter-spacing: 0.02em;
-}
-
-.hero-stats dd {
-  font-size: 1.7rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.hero-stats dd small {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--muted);
-  letter-spacing: 0;
-  margin-left: 2px;
-}
-
-/* Hero 舞台：两张倾斜的实机截图 */
-.hero-stage {
-  position: relative;
-  min-height: 430px;
-}
-
-.stage-glow {
-  position: absolute;
-  inset: 8% 4% 8% 6%;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side at 32% 38%, rgba(91, 184, 255, 0.36), transparent 72%),
-    radial-gradient(closest-side at 72% 66%, rgba(240, 138, 60, 0.34), transparent 72%);
-  filter: blur(46px);
-  opacity: 0.9;
-}
-
-.stage-ring {
-  position: absolute;
-  inset: 4% 6%;
-  border-radius: 50%;
-  border: 1px dashed rgba(148, 163, 255, 0.22);
-  transform: rotate(-12deg);
-}
-
-.stage-card {
-  position: absolute;
-  width: 76%;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #0d142b;
-  box-shadow: var(--shadow-card);
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.stage-card img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
-
-.stage-card figcaption {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: #f4f6ff;
-  background: rgba(8, 12, 26, 0.74);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.stage-card--a {
-  left: 0;
-  top: 5%;
-  transform: rotate(-6deg);
-  z-index: 2;
-}
-
-.stage-card--b {
-  right: 0;
-  bottom: 6%;
-  transform: rotate(4.5deg);
-  z-index: 3;
-}
-
-.hero-stage:hover .stage-card--a {
-  transform: rotate(-7.5deg) translate(-6px, -6px);
-}
-
-.hero-stage:hover .stage-card--b {
-  transform: rotate(6deg) translate(6px, -4px);
-}
-
-.stage-chip {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #eef2ff;
-  background: rgba(13, 19, 40, 0.88);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 16px 30px -18px rgba(2, 6, 23, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  animation: float 6s ease-in-out infinite;
-}
-
-.stage-chip i {
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  flex: none;
-}
-
-.stage-chip--a {
-  left: 2%;
-  bottom: 9%;
-  animation-delay: -1.4s;
-}
-
-.stage-chip--a i {
-  background: var(--sky);
-  box-shadow: 0 0 12px rgba(91, 184, 255, 0.8);
-}
-
-.stage-chip--b {
-  right: 3%;
-  top: 4%;
-  animation-delay: -3.6s;
-}
-
-.stage-chip--b i {
-  background: var(--orange);
-  box-shadow: 0 0 12px rgba(240, 138, 60, 0.8);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-/* ---------- 特性条 ---------- */
-.features {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  padding-top: 18px;
-  padding-bottom: 26px;
-}
-
-.feature {
-  display: flex;
-  gap: 13px;
-  align-items: flex-start;
-  padding: 18px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: var(--panel);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.feature-icon {
-  flex: none;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: rgba(148, 163, 255, 0.1);
-  border: 1px solid var(--line);
-  color: var(--amber);
-}
-
-.feature-icon svg {
-  width: 19px;
-  height: 19px;
-}
-
-.feature h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.feature p {
-  margin-top: 3px;
-  font-size: 0.82rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-/* ---------- 游戏列表 ---------- */
-.games {
-  padding-top: 58px;
-  padding-bottom: 30px;
-}
-
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 26px;
-}
-
-.section-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: var(--amber);
-  text-transform: uppercase;
-}
-
-.section-head h2 {
-  margin-top: 8px;
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.section-head p {
-  max-width: 26em;
-  color: var(--muted);
-  font-size: 0.92rem;
-  text-align: right;
-}
-
-.game-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.game-card {
-  min-width: 0;
-}
-
-.game-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(20, 28, 56, 0.86), rgba(12, 18, 38, 0.9));
-  box-shadow: 0 24px 60px -34px rgba(2, 6, 23, 0.95);
-  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.28s ease, box-shadow 0.28s ease;
-}
-
-.game-link:hover {
-  transform: translateY(-6px);
-  border-color: rgba(242, 203, 76, 0.45);
-  box-shadow: 0 36px 80px -34px rgba(2, 6, 23, 1), 0 0 0 1px rgba(242, 203, 76, 0.12);
-}
-
-.game-cover {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  background: #0b1124;
-}
-
-.game-cover img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.game-cover .cover-alt {
-  opacity: 0;
-}
-
-.game-link:hover .cover-main,
-.game-link:focus-visible .cover-main {
-  opacity: 0;
-  transform: scale(1.04);
-}
-
-.game-link:hover .cover-alt,
-.game-link:focus-visible .cover-alt {
-  opacity: 1;
-  transform: scale(1.04);
-}
-
-.game-cover::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(7, 11, 24, 0.34) 0%, transparent 34%, transparent 62%, rgba(7, 11, 24, 0.78) 100%);
-  pointer-events: none;
-}
-
-.game-badge,
-.game-index,
-.game-play {
-  position: absolute;
-  z-index: 2;
-}
-
-.game-badge {
-  left: 16px;
-  top: 16px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #131a30;
-  background: var(--amber);
-  box-shadow: 0 10px 24px -12px rgba(242, 203, 76, 0.8);
-}
-
-.game-index {
-  right: 18px;
-  top: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: rgba(238, 242, 255, 0.72);
-}
-
-.game-play {
-  right: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #131a30;
-  background: #f4f6ff;
-  transform: translateY(6px);
-  opacity: 0;
-  transition: transform 0.28s ease, opacity 0.28s ease, background 0.2s ease;
-}
-
-.game-play svg {
-  width: 15px;
-  height: 15px;
-}
-
-.game-link:hover .game-play,
-.game-link:focus-visible .game-play {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.game-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 12px;
-  padding: 22px 24px 24px;
-}
-
-.game-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.game-title-row h3 {
-  font-size: 1.42rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
-.game-title-row h3 span {
-  font-weight: 600;
-  font-size: 1rem;
-  color: #c7d2f5;
-  margin-left: 6px;
-  letter-spacing: 0;
-}
-
-.game-meta {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--muted);
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(148, 163, 255, 0.06);
-  white-space: nowrap;
-}
-
-.game-body > p {
-  color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.75;
-}
-
-.game-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 6px;
-}
-
-.game-tags li {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #c7d2f5;
-  padding: 5px 11px;
-  border-radius: 8px;
-  background: rgba(148, 163, 255, 0.09);
-  border: 1px solid rgba(148, 163, 255, 0.1);
-}
-
-/* 第二张卡片用暖色强调，与游戏主色呼应 */
-.game-card--tower .game-badge {
-  color: #fff7ea;
-  background: linear-gradient(180deg, #f39a4a, #e27a2c);
-  box-shadow: 0 10px 24px -12px rgba(240, 138, 60, 0.85);
-}
-
-.game-card--tower .game-link:hover {
-  border-color: rgba(240, 138, 60, 0.5);
-}
-
-.game-card--prism .game-link:hover {
-  border-color: rgba(91, 184, 255, 0.5);
-}
-
-.game-card--prism .game-badge {
-  color: #0b1a30;
-  background: linear-gradient(180deg, #8fd0ff, #5bb8ff);
-  box-shadow: 0 10px 24px -12px rgba(91, 184, 255, 0.85);
-}
-
-/* ---------- 手机也能玩 ---------- */
-.mobile {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 48px;
-  margin-top: 54px;
-  padding-top: 44px;
-  padding-bottom: 44px;
-  border-top: 1px solid var(--line);
-}
-
-.mobile h2 {
-  margin-top: 8px;
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.mobile .lede {
-  margin-top: 16px;
-  font-size: 0.96rem;
-}
-
-.check-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.check-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.92rem;
-  color: #cdd6f4;
-}
-
-.check-list svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 4px;
-  color: var(--mint);
-}
-
-.phones {
-  display: flex;
-  gap: 22px;
-  align-items: flex-end;
-  padding: 10px 22px;
-}
-
-.phone {
-  position: relative;
-  width: 196px;
-  padding: 7px;
-  border-radius: 34px;
-  background: linear-gradient(160deg, #2a3765, #131b36 55%, #0d142b);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.phone::before {
-  content: '';
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  width: 62px;
-  height: 15px;
-  border-radius: 999px;
-  background: #070b18;
-  transform: translateX(-50%);
-  z-index: 2;
-  opacity: 0.85;
-}
-
-.phone img {
-  width: 100%;
-  aspect-ratio: 390 / 844;
-  object-fit: cover;
-  border-radius: 27px;
-}
-
-.phone figcaption {
-  position: absolute;
-  left: 50%;
-  bottom: -34px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.phone--a {
-  transform: rotate(-4deg);
-}
-
-.phone--b {
-  transform: rotate(4deg) translateY(-14px);
-}
-
-.phones:hover .phone--a {
-  transform: rotate(-2deg) translateY(-4px);
-}
-
-.phones:hover .phone--b {
-  transform: rotate(2deg) translateY(-18px);
-}
-
-/* ---------- 页脚 ---------- */
-.site-footer {
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-  background: rgba(6, 10, 22, 0.72);
-}
-
-.site-footer .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 28px;
-  padding-top: 40px;
-  padding-bottom: 44px;
-}
-
-.footer-brand p {
-  margin-top: 12px;
-  max-width: 30em;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-.footer-cols {
-  display: flex;
-  gap: 48px;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.footer-col h3 {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-.footer-col ul {
-  display: grid;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 0.9rem;
-}
-
-.footer-col a {
-  color: #cdd6f4;
-  transition: color 0.18s ease;
-}
-
-.footer-col a:hover {
-  color: var(--amber);
-}
-
-.footer-note {
-  grid-column: 1 / -1;
-  padding-top: 20px;
-  border-top: 1px solid rgba(148, 163, 255, 0.08);
-  font-size: 0.8rem;
-  color: var(--faint);
-}
-
-/* ---------- 响应式 ---------- */
-@media (max-width: 1020px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    padding-top: 46px;
-  }
-
-  .hero-stage {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-    max-width: 620px;
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stage-chip--a {
-    left: 1%;
-    bottom: 1%;
-  }
-}
-
-@media (max-width: 820px) {
-  .game-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .section-head p {
-    text-align: left;
-  }
-
-  .mobile {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .phones {
-    justify-content: center;
-    padding-bottom: 40px;
-  }
-
-  .site-footer .wrap {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-cols {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 560px) {
-  .wrap {
-    padding: 0 18px;
-  }
-
-  .site-header .wrap {
-    height: 60px;
-    gap: 10px;
-  }
-
-  .brand {
-    font-size: 1rem;
-    gap: 9px;
-    white-space: nowrap;
-  }
-
-  .brand svg {
-    width: 30px;
-    height: 30px;
-  }
-
-  .brand small {
-    display: none;
-  }
-
-  .site-nav {
-    gap: 2px;
-    font-size: 0.88rem;
-  }
-
-  .site-nav a {
-    padding: 8px 10px;
-    white-space: nowrap;
-  }
-
-  .site-nav a[href='#mobile'] {
-    display: none;
-  }
-
-  .site-nav a.nav-cta {
-    margin-left: 0;
-  }
-
-  .hero {
-    padding-top: 34px;
-  }
-
-  .hero-stats {
-    gap: 24px;
-  }
-
-  .hero-stats dd {
-    font-size: 1.45rem;
-  }
-
-  .hero-stage {
-    aspect-ratio: 1 / 1;
-  }
-
-  .stage-card {
-    width: 74%;
-    border-radius: 14px;
-  }
-
-  .stage-card--a {
-    left: 0;
-    top: 0;
-  }
-
-  .stage-card--b {
-    right: 0;
-    bottom: 0;
-  }
-
-  .stage-card figcaption {
-    left: 8px;
-    bottom: 8px;
-    padding: 4px 9px;
-    font-size: 0.68rem;
-  }
-
-  .stage-chip {
-    display: none;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-  }
-
-  .game-body {
-    padding: 18px 18px 20px;
-  }
-
-  .game-play {
-    opacity: 1;
-    transform: none;
-  }
-
-  .phone {
-    width: 150px;
-    border-radius: 28px;
-  }
-
-  .phone img {
-    border-radius: 22px;
-  }
-
-  .phones {
-    gap: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+    @font-face {
+      font-family: Jakarta;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: #060527;
+      color: white;
+      font: 600 16px/1.5 Jakarta, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      -webkit-text-size-adjust: 100%;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: url('./assets/banners/night-pixel.webp') center bottom / 100% 100% no-repeat;
+    }
+    a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid #ffde61; outline-offset: 5px; }
+    h1, h2, p { margin: 0; }
+    svg, img { display: block; }
+    header, nav, nav > *, .lives, .select, .details, .play, .count, footer {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      justify-content: space-between;
+      padding: 20px clamp(20px, 4vw, 80px);
+      color: #e3dfff;
+    }
+    .lives { gap: 6px; }
+    .lives svg { width: 23px; }
+    nav { gap: 24px; font-size: 14px; }
+    nav > * { gap: 8px; min-height: 44px; }
+    nav > *:hover { color: #ffda5e; }
+    nav svg { width: 19px; height: 19px; }
+    nav::before { content: ""; width: 1px; height: 16px; background: #625e8a; }
+    nav button { order: -1; }
+    main {
+      width: min(90%, 1020px, max(810px, 121vh));
+      margin: auto;
+      padding: 22px 0 42px;
+    }
+    h1 { width: min(76%, 710px); margin: auto; }
+    h1 svg { width: 100%; filter: drop-shadow(0 5px 0 #100729); }
+    .select {
+      justify-content: center;
+      gap: 16px;
+      color: #f6f3ff;
+      letter-spacing: .26em;
+      font-size: 17px;
+      line-height: 1.4;
+      margin: clamp(18px, 3vh, 32px) auto clamp(24px, 4vh, 42px);
+    }
+    .select svg { width: 76px; }
+    .select svg:last-child { transform: scaleX(-1); }
+    .games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 2.6vw, 36px); }
+    .game {
+      --accent: #71dbff;
+      --frame: #a1a1ff;
+      display: block;
+      min-width: 0;
+      position: relative;
+      transition: transform .16s ease;
+      filter: drop-shadow(0 6px 0 #0b0925) drop-shadow(0 14px 18px #03021b73);
+    }
+    .game.tower { --accent: #ffb988; --frame: #e6a5ed; }
+    .cartridge {
+      border: 3px solid var(--frame);
+      border-radius: 18px;
+      background: #191839;
+      overflow: hidden;
+      padding: 7px;
+      box-shadow: inset 0 -5px #343264, inset 0 3px #ffffff24, 0 0 0 4px #0c0929;
+    }
+    .art { position: relative; overflow: hidden; border-radius: 10px 10px 4px 4px; background: #282449; }
+    .art img { width: 100%; height: auto; aspect-ratio: 2; }
+    .count {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #0c0c30e6;
+      border: 1px solid #ffffff60;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .count svg { width: 14px; height: 14px; color: var(--accent); }
+    .details { justify-content: space-between; padding: 18px 14px 20px; gap: 10px; }
+    h2 { font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: .05em; }
+    h2 small {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+    .play {
+      background: #ffda54;
+      border: 2px solid #ffed9b;
+      color: #24152d;
+      font-weight: 800;
+      gap: 9px;
+      border-radius: 8px;
+      box-shadow: inset 0 -3px #ffb835, 0 5px #b75a26, 0 7px 0 2px #0a0823;
+      padding: 10px 20px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+    .play svg { width: 14px; }
+    @media (hover:hover) {
+      .game:hover { transform: translateY(-6px); }
+      .game:hover .cartridge { border-color: var(--accent); }
+      .game:hover .play { background: #ffea84; }
+    }
+    .game:active .play { transform: translateY(4px); box-shadow: 0 2px #b75a26; }
+    footer {
+      justify-content: center;
+      margin: 0 auto;
+      padding: 16px 0 30px;
+      gap: 8px;
+      font-size: 13px;
+      color: #e1d5ff;
+      text-shadow: 0 2px 2px #080520, 0 0 4px #080520, 0 0 12px #080520;
+    }
+    footer svg { width: 16px; }
+    dialog {
+      background: #191839;
+      color: #f6f4ff;
+      width: min(460px, 92vw);
+      max-height: 88vh;
+      max-height: 88dvh;
+      padding: 24px;
+      border: 3px solid #a1a1ff;
+      border-radius: 16px;
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop { background: #05031acf; }
+    dialog button { float: right; width: 40px; height: 40px; font-size: 24px; }
+    dialog h2 { font-size: 23px; }
+    dialog h3 { color: #71dbff; margin-bottom: 6px; }
+    dialog h3:last-of-type { color: #ffb988; }
+    dialog p { font-weight: 400; color: #e3dfff; line-height: 1.8; font-size: 15px; }
+    dialog a { display: inline-block; font-size: 13px; margin: 18px 18px 0 0; color: #ffda54; }
+
+    @media (max-height: 740px) {
+      header { padding-block: 8px; }
+      main { padding-block: 8px 24px; }
+      .select { margin-block: 12px 22px; }
+      footer { padding-block: 10px 16px; }
+    }
+    @media (max-width: 760px) {
+      nav { gap: 14px; font-size: 13px; }
+      .lives { gap: 4px; }
+      .lives svg { width: 18px; }
+      .details { padding: 12px 8px 14px; }
+      h2 { font-size: 20px; }
+      h2 small { font-size: 10px; letter-spacing: .12em; }
+      .play { font-size: 14px; padding: 9px 13px; gap: 6px; }
+      .play svg { width: 11px; }
+      .count { top: 8px; left: 8px; font-size: 11px; padding: 4px 7px; }
+      .cartridge { padding: 5px; border-width: 2px; border-radius: 14px; }
+    }
+    @media (max-width: 640px) and (max-aspect-ratio: 6/5), (max-width: 479px) {
+      body::before { background-size: auto 100%; }
+      header { padding: 6px 5%; }
+      main { width: min(89%, 410px); padding: 16px 0 20px; }
+      h1 { width: 100%; }
+      .select { font-size: 14px; margin-block: 14px 20px; gap: 12px; }
+      .select svg { width: 52px; }
+      .games { grid-template-columns: 1fr; gap: 22px; }
+      footer { padding-block: 10px 18px; font-size: 12px; }
+    }
+    @media (max-height: 470px) and (min-width: 480px) {
+      main { padding: 0 0 12px; width: min(92%, max(440px, 192svh)); }
+      header { padding-block: 0; }
+      h1 { width: 44%; }
+      .select { margin-block: 6px 12px; font-size: 13px; }
+      .details { padding: 8px; }
+      h2 { font-size: 17px; }
+      h2 small { font-size: 9px; }
+      .play { font-size: 13px; padding: 6px 10px; }
+    }
+    @media (max-width: 640px) and (max-height: 740px) and (max-aspect-ratio: 6/5) {
+      header { padding-block: 0; }
+      main { width: min(90%, max(276px, 49svh)); padding: 6px 0 12px; }
+      .select { margin-block: 8px 12px; }
+      .games { gap: 16px; }
+      .details { padding: 7px 6px 9px; }
+      h2 { font-size: 18px; }
+      .play { padding: 7px 12px; }
+    }
+    @media (max-width: 479px) and (max-height: 540px) {
+      .cartridge { display: grid; grid-template-columns: 1fr 116px; }
+      .art { border-radius: 9px; }
+      .art img { height: calc(100% - 24px); object-fit: cover; }
+      .count { position: static; justify-content: center; border: 0; background: transparent; }
+      .details { flex-direction: column; text-align: center; padding: 5px; }
+      h2 small { font-size: 9px; }
+      .play { padding-inline: 8px; }
+    }
+    @media (min-width: 480px) and (max-width: 559px) and (min-aspect-ratio: 6/5) {
+      .games { gap: 14px; }
+      .play { font-size: 12px; padding: 6px; gap: 4px; }
+      .details { gap: 4px; padding-inline: 4px; }
+      h2 small { font-size: 8px; letter-spacing: .08em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .game { transition: none; }
+    }
   </style>
   <!-- 访问统计脚本在页面 load 之后动态注入：jsDelivr 在中国大陆常被 DNS 污染，若直接写在页面里会把 load 事件拖住，浏览器一直转圈。 -->
   <script>
@@ -1197,250 +248,123 @@ figure {
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#games">跳到游戏列表</a>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="React-Arcade 首页">
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f7d768" />
-              <stop offset="1" stop-color="#f08a3c" />
-            </linearGradient>
-          </defs>
-          <rect width="40" height="40" rx="11" fill="#111a36" />
-          <rect x="0.5" y="0.5" width="39" height="39" rx="10.5" fill="none" stroke="rgba(148,163,255,0.3)" />
-          <path d="M20 7 32.5 14.2v14.4L20 35.8 7.5 28.6V14.2z" fill="none" stroke="url(#brand-grad)" stroke-width="2.4" stroke-linejoin="round" />
-          <path d="M20 7v28.8M7.5 14.2l25 14.4M32.5 14.2 7.5 28.6" stroke="#5bb8ff" stroke-width="1.8" opacity="0.85" />
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="heart">
+        <path fill="#b22360" d="M1 2h1V1h3v1h1v1h1V2h1V1h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4v-1H3V9H2V8H1V7H0V3h1z"/>
+        <path fill="#ff4c79" d="M1 2h1V1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1z"/>
+        <path fill="#ffc1dc" d="M2 3h1V2h2v1H3v2H2z"/>
+      </g>
+      <path id="flag" fill="currentColor" d="M1 1h2v1h4v1h5V2h2v8h-1v1H8v-1H3v5H1z"/>
+      <path id="triangle" fill="currentColor" d="M1 0h3v2h3v2h3v2h3v3h-3v2H7v2H4v2H1z"/>
+      <g id="stripe" fill="#a29de8">
+        <path d="M0 6h46v2H0z" opacity=".5"/>
+        <path d="M50 2h4l5 5-5 5h-4l5-5z"/>
+        <path d="M60 0h4l7 7-7 7h-4l7-7z" fill="#ffdc5a"/>
+      </g>
+    </defs>
+  </svg>
+  <header>
+    <div class="lives" aria-hidden="true">
+      <svg viewBox="0 0 13 14"><use href="#heart"/></svg>
+      <svg viewBox="0 0 13 14"><use href="#heart"/></svg>
+      <svg viewBox="0 0 13 14"><use href="#heart"/></svg>
+    </div>
+    <nav aria-label="游戏信息">
+      <button type="button" aria-haspopup="dialog" onclick="document.getElementById('guide').showModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.2.8-2 1-2 3M12 16v2"/>
         </svg>
-        <span>React-Arcade</span>
-        <small>ARCADE</small>
+        玩法说明
+      </button>
+      <a href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.44 9.79 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.29c0 .32.21.69.82.58A12 12 0 0 0 24 12.5C24 5.9 18.6.5 12 .5Z"/>
+        </svg>
+        GitHub
       </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#games">游戏</a>
-        <a href="#mobile">手机游玩</a>
-        <a class="nav-cta" href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">
-          GitHub
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg>
-        </a>
-      </nav>
-    </div>
+    </nav>
   </header>
-
   <main>
-    <!-- Hero -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>独立 React 小游戏橱窗 · 2 款已上架</p>
-        <h1 id="hero-title">打开浏览器，<span class="grad">马上就能玩</span>的小游戏合集</h1>
-        <p class="lede">React-Arcade 里的每款游戏都独立开发、共用同一个 pnpm 工作区，并构建成可独立打开的静态站点。无需安装、无需登录，电脑和手机都能直接开玩。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#games">
-            浏览游戏
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.2.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" /></svg>
-            查看源代码
-          </a>
+    <h1 aria-label="React Arcade">
+      <svg viewBox="-12 -2 115 14" aria-hidden="true" shape-rendering="crispEdges">
+        <defs>
+          <linearGradient id="ice" x2="0" y2="1">
+            <stop offset=".54" stop-color="#fff"/><stop offset=".54" stop-color="#e5deff"/><stop offset="1" stop-color="#bbaaff"/>
+          </linearGradient>
+          <linearGradient id="gold" x2="0" y2="1">
+            <stop stop-color="#fff694"/><stop offset=".54" stop-color="#ffe453"/><stop offset=".54" stop-color="#ffc337"/><stop offset="1" stop-color="#ff9939"/>
+          </linearGradient>
+          <path id="R" fill-rule="evenodd" d="M0 0h6v1h1v4H6v1H5v1h1v1h1v1H4V8H3V6H2v3H0zM2 2v2h3V2z"/>
+          <path id="E" d="M0 0h7v2H2v1.5h4v2H2V7h5v2H0z"/>
+          <path id="A" fill-rule="evenodd" d="M0 2h1V1h1V0h3v1h1v1h1v7H5V6H2v3H0zM2 2v2h3V2z"/>
+          <path id="C" d="M1 0h5v1h1v2H5V2H2v5h3V6h2v2H6v1H1V8H0V1h1z"/>
+          <g id="react">
+            <use href="#R"/><use href="#E" x="8"/><use href="#A" x="16"/><use href="#C" x="24"/>
+            <path d="M32 0h7v2h-2.4v7h-2.2V2H32z"/>
+          </g>
+          <g id="arcade">
+            <use href="#A" x="44"/><use href="#R" x="52"/><use href="#C" x="60"/><use href="#A" x="68"/>
+            <path fill-rule="evenodd" d="M76 0h5v1h1v1h1v5h-1v1h-1v1h-5zM78 2v5h2V6h1V3h-1V2z"/>
+            <use href="#E" x="84"/>
+          </g>
+          <path id="spark" d="M2 0h1v1.5h.5V2H5v1H3.5v.5H3V5H2V3.5h-.5V3H0V2h1.5v-.5H2z"/>
+        </defs>
+        <use href="#react" y="1.2" fill="#7144c4"/><use href="#arcade" y="1.2" fill="#c54452"/>
+        <use href="#react" fill="url(#ice)"/><use href="#arcade" fill="url(#gold)"/>
+        <use href="#spark" x="-9" y="1" fill="#ffda54"/>
+        <use href="#spark" transform="translate(-5 7) scale(.5)" fill="#ba92ff"/>
+        <use href="#spark" transform="translate(94 0) scale(.5)" fill="#ba92ff"/>
+        <use href="#spark" x="95" y="4" fill="#ffda54"/>
+      </svg>
+    </h1>
+    <p class="select">
+      <svg viewBox="0 0 72 14" aria-hidden="true"><use href="#stripe"/></svg>
+      选择游戏
+      <svg viewBox="0 0 72 14" aria-hidden="true"><use href="#stripe"/></svg>
+    </p>
+    <div class="games">
+      <a class="game" href="./games/prism-link/">
+        <div class="cartridge">
+          <div class="art">
+            <img src="./assets/banners/prism-pixel.webp" width="640" height="320" alt="在魔方的不同面上连接同色端点">
+            <span class="count"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#flag"/></svg>32 关</span>
+          </div>
+          <div class="details">
+            <h2>棱镜连线<small>Prism Link</small></h2>
+            <span class="play"><svg viewBox="0 0 14 15" aria-hidden="true"><use href="#triangle"/></svg>开始游戏</span>
+          </div>
         </div>
-        <dl class="hero-stats">
-          <div><dt>已上架游戏</dt><dd>2<small>款</small></dd></div>
-          <div><dt>关卡总数</dt><dd>45<small>关</small></dd></div>
-          <div><dt>安装步骤</dt><dd>0<small>步</small></dd></div>
-        </dl>
-      </div>
-
-      <div class="hero-stage" aria-hidden="true">
-        <span class="stage-glow"></span>
-        <span class="stage-ring"></span>
-        <figure class="stage-card stage-card--a">
-          <img src="./assets/banners/prism-link-cover.webp" width="1280" height="800" alt="">
-          <figcaption>Prism Link</figcaption>
-        </figure>
-        <figure class="stage-card stage-card--b">
-          <img src="./assets/banners/cylinder-tower-cover.webp" width="1280" height="800" alt="">
-          <figcaption>圆塔方块 · Cylinder Tower</figcaption>
-        </figure>
-        <span class="stage-chip stage-chip--a"><i></i>3D 魔方连线</span>
-        <span class="stage-chip stage-chip--b"><i></i>圆柱砖塔消除</span>
-      </div>
-    </section>
-
-    <!-- 特性 -->
-    <section class="features wrap" aria-label="站点特性">
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" /></svg>
-        </span>
-        <div>
-          <h3>打开即玩</h3>
-          <p>纯静态站点，不用装客户端、不用注册账号，点开链接直接进入游戏。</p>
+      </a>
+      <a class="game tower" href="./games/cylinder-tower/">
+        <div class="cartridge">
+          <div class="art">
+            <img src="./assets/banners/tower-pixel.webp" width="640" height="320" alt="旋转圆塔，让下落的方块填满整圈">
+            <span class="count"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#flag"/></svg>13 关</span>
+          </div>
+          <div class="details">
+            <h2>圆塔方块<small>Cylinder Tower</small></h2>
+            <span class="play"><svg viewBox="0 0 14 15" aria-hidden="true"><use href="#triangle"/></svg>开始游戏</span>
+          </div>
         </div>
-      </div>
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M4 8a12 12 0 0 1 16 0M7.5 11.5a7 7 0 0 1 9 0M10 15a2.5 2.5 0 0 1 4 0" /></svg>
-        </span>
-        <div>
-          <h3>零外部请求</h3>
-          <p>游戏脚本、字体、素材全部随站点托管，运行时不访问任何第三方域名。</p>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>
-        </span>
-        <div>
-          <h3>本地存档</h3>
-          <p>通关进度与最佳成绩保存在浏览器本地，下次打开接着玩。</p>
-        </div>
-      </div>
-      <div class="feature">
-        <span class="feature-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
-        </span>
-        <div>
-          <h3>手机触屏适配</h3>
-          <p>竖屏布局与拖拽、滑动、点按手势完整支持，键盘同样可玩。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 游戏列表 -->
-    <section class="games wrap" aria-labelledby="games-title">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">Games / 游戏列表</p>
-          <h2 id="games-title">挑一款，马上开玩</h2>
-        </div>
-        <p>两款游戏均为纯前端 3D 解谜，全部关卡可离线游玩；代码以 MIT 协议开源。</p>
-      </div>
-
-      <ul id="games" class="game-grid" aria-label="游戏列表">
-        <li class="game-card game-card--prism">
-          <a class="game-link" href="./games/prism-link/">
-            <div class="game-cover">
-              <img class="cover-main" src="./assets/banners/prism-link-cover.webp" width="1280" height="800" alt="Prism Link 实机画面：深蓝背景中的白色 3D 魔方，表面分布着彩色圆形端点与叉号障碍">
-              <img class="cover-alt" src="./assets/banners/prism-link-title.webp" width="1280" height="800" loading="lazy" fetchpriority="low" decoding="async" alt="" aria-hidden="true">
-              <span class="game-badge">3D 解谜</span>
-              <span class="game-index">01</span>
-              <span class="game-play">立即游玩
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </span>
-            </div>
-            <div class="game-body">
-              <div class="game-title-row">
-                <h3>Prism Link <span>棱镜连线</span></h3>
-                <span class="game-meta">32 关 · 中 / 英</span>
-              </div>
-              <p>自由旋转六面立体魔方，从一个端点拖拽出发，跨过 90° 棱边，把所有同色图标无交叉地两两连通。</p>
-              <ul class="game-tags" aria-label="游戏标签">
-                <li>路径连线</li>
-                <li>六面魔方</li>
-                <li>4 种规格</li>
-                <li>鼠标 / 触屏</li>
-              </ul>
-            </div>
-          </a>
-        </li>
-
-        <li class="game-card game-card--tower">
-          <a class="game-link" href="./games/cylinder-tower/">
-            <div class="game-cover">
-              <img class="cover-main" src="./assets/banners/cylinder-tower-cover.webp" width="1280" height="800" alt="圆塔方块实机画面：蓝天背景下由暖金色砖块砌成的 3D 圆柱塔，顶部有方块正在下落">
-              <img class="cover-alt" src="./assets/banners/cylinder-tower-title.webp" width="1280" height="800" loading="lazy" fetchpriority="low" decoding="async" alt="" aria-hidden="true">
-              <span class="game-badge">3D 消除</span>
-              <span class="game-index">02</span>
-              <span class="game-play">立即游玩
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </span>
-            </div>
-            <div class="game-body">
-              <div class="game-title-row">
-                <h3>圆塔方块 <span>Cylinder Tower</span></h3>
-                <span class="game-meta">13 关 · 自定义关卡</span>
-              </div>
-              <p>方块绕着圆柱塔身下落：旋转塔身把砖块嵌进刻槽，填满整圈即可引爆碎裂，还能导入自己写的关卡 JSON。</p>
-              <ul class="game-tags" aria-label="游戏标签">
-                <li>圆柱俄罗斯方块</li>
-                <li>数据驱动关卡</li>
-                <li>特殊砖块</li>
-                <li>键盘 / 触屏</li>
-              </ul>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 手机也能玩 -->
-    <section id="mobile" class="mobile wrap" aria-labelledby="mobile-title">
-      <div>
-        <p class="section-kicker">On the go / 手机游玩</p>
-        <h2 id="mobile-title">手机上也能玩</h2>
-        <p class="lede">两个游戏都按竖屏重新排过版：操作按钮移到拇指够得着的位置，3D 画面自动适配屏幕比例，打开网页就能上手。</p>
-        <ul class="check-list">
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            <span>Prism Link：拖拽端点连线，拖拽空白处旋转魔方，双击端点清除连线</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            <span>圆塔方块：左右滑动转塔，下滑加速、快速下滑瞬降，点按旋转方块</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            <span>存档只保存在本机浏览器里，不上传服务器，也不需要登录</span>
-          </li>
-        </ul>
-      </div>
-      <div class="phones" aria-hidden="true">
-        <figure class="phone phone--a">
-          <img src="./assets/banners/prism-link-mobile.webp" width="390" height="844" loading="lazy" alt="">
-          <figcaption>Prism Link</figcaption>
-        </figure>
-        <figure class="phone phone--b">
-          <img src="./assets/banners/cylinder-tower-mobile.webp" width="390" height="844" loading="lazy" alt="">
-          <figcaption>圆塔方块</figcaption>
-        </figure>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-brand">
-        <a class="brand" href="./" aria-label="React-Arcade 首页">
-          <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-            <rect width="40" height="40" rx="11" fill="#111a36" />
-            <path d="M20 7 32.5 14.2v14.4L20 35.8 7.5 28.6V14.2z" fill="none" stroke="#f2cb4c" stroke-width="2.4" stroke-linejoin="round" />
-            <path d="M20 7v28.8M7.5 14.2l25 14.4M32.5 14.2 7.5 28.6" stroke="#5bb8ff" stroke-width="1.8" opacity="0.85" />
-          </svg>
-          <span>React-Arcade</span>
-        </a>
-        <p>独立 React 小游戏橱窗。每个游戏都是可独立打开的静态站点，共用同一个 pnpm 工作区。</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h3>游戏</h3>
-          <ul>
-            <li><a href="./games/prism-link/">Prism Link · 棱镜连线</a></li>
-            <li><a href="./games/cylinder-tower/">圆塔方块 · Cylinder Tower</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h3>项目</h3>
-          <ul>
-            <li><a href="https://github.com/SiliconYC/React-Arcade" target="_blank" rel="noopener noreferrer">查看源代码</a></li>
-            <li><a href="https://github.com/SiliconYC/React-Arcade/blob/dev/README.md" target="_blank" rel="noopener noreferrer">新增游戏指南</a></li>
-            <li><a href="https://github.com/SiliconYC/React-Arcade/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="footer-note">仓库代码以 MIT 协议开源；Plus Jakarta Sans、JetBrains Mono、Chakra Petch 字体以 SIL Open Font License 1.1 授权。页面内游戏画面均为实机截图；整站为纯静态构建，可托管在 GitHub Pages、WorkBuddy 页面等任意静态空间。</p>
+      </a>
     </div>
+  </main>
+  <footer>
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M1 1h12v1h1v1h1v12H1zM4 1v5h7V1zM4 9v5h8V9z"/><path d="M8 2h2v3H8zM5 10h6v1H5zm0 2h6v1H5z"/>
+    </svg>
+    通关记录保存在当前浏览器
   </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2 id="guide-title">玩法说明</h2>
+    <h3>棱镜连线</h3>
+    <p>从圆点拖到同色圆点，连线可以跨过棱边，但不能交叉。拖动空白处旋转魔方，双击端点清除连线。点暂停可以选关或切换中英文。</p>
+    <h3>圆塔方块</h3>
+    <p>左右滑动转塔，点按旋转方块，向下滑动瞬降。填满一圈就能消除。用键盘时，按左右键转塔，上键旋转，下键加速，空格瞬降。</p>
+    <a href="https://github.com/SiliconYC/React-Arcade/blob/dev/README.md" target="_blank" rel="noopener noreferrer">项目说明 ↗</a>
+    <a href="https://github.com/SiliconYC/React-Arcade/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>
+  </dialog>
 </body>
 </html>

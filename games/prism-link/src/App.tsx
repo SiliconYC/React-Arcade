@@ -523,8 +523,8 @@ export default function App() {
   }, [handleCenter, handleHint, handleUndo, paused, screen, solved]);
 
   return (
-    <main className="relative w-full h-full overflow-hidden select-none">
-      {/* Full-Viewport 3D Cube Scene */}
+    <main data-screen={screen} className="cube-layout relative w-full h-full overflow-hidden select-none">
+      {/* 3D Cube Scene */}
       <CubeCanvas
         course={course}
         paths={paths}
