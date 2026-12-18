@@ -651,12 +651,6 @@ export default function App() {
           onResume={mode === 'paused' ? handlePauseToggle : undefined}
           onRestart={handleRestartCurrent}
           onNext={runSummary?.outcome === 'victory' && hasNextCampaignLevel ? handleNextCampaignLevel : undefined}
-          onTitle={() => {
-            engineRef.current?.setSoftDrop(false);
-            setGuideOpen(false);
-            setRunSummary(null);
-            setMode('title');
-          }}
         />
       )}
 

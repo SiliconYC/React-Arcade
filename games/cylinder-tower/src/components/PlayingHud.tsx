@@ -51,7 +51,7 @@ export function PlayingHud({
           <p>已消 {hud.clearedRows}/{hud.targetRows} 圈 · 速度 {Math.round(hud.speed)}</p>
           <p>得分 {Math.round(hud.score)} · 红线余量 {hud.headroomToDeath} 格</p>
           <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/20">
-            <div className="h-full bg-emerald-300" style={{ width: (100 * hud.clearedRows / hud.targetRows) + '%' }} />
+            <div className="meter h-full" style={{ width: (100 * hud.clearedRows / hud.targetRows) + '%' }} />
           </div>
           {hud.combo >= 2 && <p>连消 ×{hud.combo}</p>}
           {hasOnboarding && onOpenGuide && (

@@ -590,7 +590,6 @@ export default function App() {
           onResume={() => paused ? setPaused(false) : setVictoryDismissed(true)}
           onRestart={handleReplay}
           onNext={solved && !paused && course !== COURSES.at(-1) ? handleNextCourse : undefined}
-          onTitle={() => { setPaused(false); setScreen('title'); }}
         />
       )}
 

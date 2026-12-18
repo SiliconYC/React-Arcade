@@ -1,4 +1,4 @@
-import { Crosshair, Lightbulb, RotateCcw } from 'lucide-react';
+import { Pencil, Orbit, Crosshair, Lightbulb, RotateCcw } from 'lucide-react';
 import { GameActions } from '@arcade/game-ui';
 import { CourseDefinition, InteractionTool, PairColorId } from '../game/types';
 import { PairSymbolIcon } from './PairSymbolIcon';
@@ -51,13 +51,13 @@ export function GameHud({
         <div className="ui-score">
           <h1>第 {course.id} 关 · {course.nameZh}</h1>
           <p>已连 {linkedCount}/{totalPairs} · {moves} 步</p>
-          <div className="flex flex-wrap gap-1.5 mt-1.5" aria-label="连线进度">
+          <div className="sockets flex flex-wrap mt-1.5" aria-label="连线进度">
             {course.pairs.map((pair) => (
               <PairSymbolIcon
                 key={pair.color}
                 color={pair.color}
                 linked={!!linkedMap[pair.color]}
-                size={16}
+                size={18}
               />
             ))}
           </div>
@@ -69,8 +69,8 @@ export function GameHud({
 
       {(!solved || victoryDismissed) && (
         <div className="cube-dock ui-dock">
-          <button onClick={() => onToolChange('draw')} aria-pressed={tool === 'draw'}>连线</button>
-          <button onClick={() => onToolChange('orbit')} aria-pressed={tool === 'orbit'}>旋转</button>
+          <button onClick={() => onToolChange('draw')} aria-pressed={tool === 'draw'}><Pencil />连线</button>
+          <button onClick={() => onToolChange('orbit')} aria-pressed={tool === 'orbit'}><Orbit />旋转</button>
           <button onClick={onUndo} disabled={!canUndo}><RotateCcw />撤销</button>
           <button onClick={onHint} disabled={solved}><Lightbulb />提示</button>
           <button onClick={onCenter}><Crosshair />回正</button>

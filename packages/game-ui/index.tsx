@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  ArrowLeft, ArrowRight, BookOpen, Check, CircleAlert, Grid2X2, Pause, Play,
+  ArrowLeft, ArrowRight, BookOpen, Check, House, Grid2X2, Pause, Play,
   RotateCcw, Trophy, Volume2, VolumeX, X,
 } from 'lucide-react';
+import { Emblem, type Result } from './Emblem';
 import './ui.css';
+import './play.css';
 
 export function formatDuration(seconds: number) {
   const total = Math.max(0, Math.floor(seconds));
@@ -59,8 +61,8 @@ export function StartScreen(props: StartProps) {
   );
 }
 
-export function Panel({ title, onClose, children, wide = false }: {
-  title: string; onClose?: Action; children: ReactNode; wide?: boolean;
+export function Panel({ title, onClose, children, result, wide = false }: {
+  title: string; onClose?: Action; children: ReactNode; wide?: boolean; result?: Result;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -69,8 +71,9 @@ export function Panel({ title, onClose, children, wide = false }: {
     return () => dialog.close();
   }, []);
   return (
-    <dialog ref={ref} aria-label={title} className={wide ? 'ui-panel wide' : 'ui-panel'}
+    <dialog ref={ref} data-result={result} aria-label={title} className={wide ? 'ui-panel wide' : 'ui-panel'}
       onCancel={e => { e.preventDefault(); onClose?.(); }}>
+      {result && <Emblem state={result} />}
       <div className="ui-heading">
         <h2>{title}</h2>
         {onClose && <button className="ui-icon" aria-label="关闭" onClick={onClose}><X /></button>}
@@ -81,25 +84,22 @@ export function Panel({ title, onClose, children, wide = false }: {
 }
 
 type StatusProps = MenuProps & {
-  state: 'paused' | 'victory' | 'defeat';
+  state: Result;
   stats: Record<string, string | number>;
   tip?: string;
   onResume?: Action;
   onRestart: Action;
   onNext?: Action;
-  onTitle: Action;
 };
 
 export function StatusPanel(props: StatusProps) {
-  const { state, onResume, onRestart, onNext, onLevels, onTitle } = props;
+  const { state, onResume, onRestart, onNext, onLevels } = props;
   const paused = state === 'paused';
   const won = state === 'victory';
   const title = paused ? '游戏暂停' : won ? '关卡通过' : '挑战失败';
   return (
-    <Panel title={title} onClose={onResume}>
-      <p className="ui-level">
-        {paused ? <Pause /> : won ? <Trophy /> : <CircleAlert />}{props.level}
-      </p>
+    <Panel result={state} title={title} onClose={onResume}>
+      <p className="ui-level">{props.level}</p>
       <dl className="ui-stats">
         {Object.entries(props.stats).map(([label, value]) =>
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -114,7 +114,7 @@ export function StatusPanel(props: StatusProps) {
         <button className="ui-btn" onClick={onLevels}><Grid2X2 />选择关卡</button>
       </div>
       <div className="ui-tail">
-        <button onClick={onTitle}><ArrowLeft />返回开始画面</button>
+        <a href="../../"><House />返回大厅</a>
         <SoundButton {...props} />
       </div>
     </Panel>

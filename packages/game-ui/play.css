@@ -1,0 +1,159 @@
+/* 对局面板和按键共用材质，金色突出当前操作。 */
+.ui-panel[data-result], .ui-score, .ui-preview {
+  background: linear-gradient(155deg, #354e8c, #1d2d60 55%, #151e46);
+  color: white;
+  border: 2px solid #798fcd;
+  border-radius: 20px;
+  box-shadow: inset 0 2px 0 #ffffff29, inset 0 -3px 0 #10163880, 0 3px 0 #0d173d, 0 7px 14px #020a2540;
+  font-weight: 700;
+}
+.ui-score h1 {
+  color: #ffdc74;
+  text-shadow: 0 2px #112046;
+  font-weight: 900;
+}
+.ui-score p { color: #f4f8ff; font-variant-numeric: tabular-nums; }
+.ui-score svg { filter: drop-shadow(0 1px 1px #0a1239); }
+.ui-preview { border-radius: 14px; }
+.ui-tools button, .ui-dock button, .ui-btn, .ui-panel .ui-icon {
+  --face: linear-gradient(#7799f9, #5274dd 48%, #4160c6 52%, #526fdb);
+  --rim: #9fc4ff;
+  --edge: #273c94;
+  background: var(--face);
+  color: white;
+  border: 2px solid var(--rim);
+  border-radius: 16px;
+  font-weight: 800;
+  text-shadow: 0 2px 1px #142f81;
+  box-shadow: inset 0 2px 1px #ffffff50, 0 3px var(--edge), 0 5px 0 #0e183f, 0 8px 10px #04102e55;
+  transition: transform .1s, filter .14s;
+}
+.ui-tools button, .ui-panel .ui-icon { border-radius: 50%; }
+.ui-tools button:last-child {
+  --face: linear-gradient(#80efff,#2cc6f4 48%,#13a7e9 52%,#26bafa);
+  --rim: #a4f3ff;
+  --edge: #096ab6;
+}
+.ui-dock button[aria-pressed=true], .ui-dock .ui-primary, .ui-btn.primary {
+  --face: linear-gradient(#fff095, #ffce44 48%, #ffb323 52%, #ffc944);
+  --edge: #cb680e;
+  --rim: #fff2ac;
+  color: #5b280c;
+  text-shadow: 0 1px #fff7a5;
+}
+.ui-tools svg, .ui-dock svg, [data-result] button svg {
+  stroke-width: 2.6;
+  filter: drop-shadow(0 1px 1px #15234b50);
+}
+.ui-dock button:disabled { filter: grayscale(.5); }
+@media (hover: hover) {
+  :is(.ui-dock,.ui-tools,[data-result]) button:enabled:hover, .ui-btn:enabled:hover { transform: translateY(-2px); filter: brightness(1.12); }
+}
+:is(.ui-tools,.ui-dock,[data-result]) button:enabled:active, .ui-btn:active, button.ui-preview:enabled:active {
+  transform: translateY(3px) scale(.96);
+  filter: brightness(.93);
+}
+.ui-panel[data-result] {
+  --glow: #33bcff66;
+  --light: #91eaff;
+  position: fixed;
+  padding: 18px 26px;
+  border: 3px solid var(--light);
+  border-radius: 32px;
+  text-align: center;
+  background: radial-gradient(ellipse 85% 48% at 50% 0%, var(--glow), transparent),
+              linear-gradient(#334e93,#1e2c63 60%,#192553);
+  box-shadow: inset 0 0 0 4px #ffffff1a, inset 0 -6px #0d143955, 0 6px #101940, 0 20px 60px #03072299;
+}
+.ui-panel[data-result]::backdrop { background: #040d30a6; backdrop-filter: blur(4px); }
+.ui-panel[data-result=victory] { --glow: #8553ffbb; --light: #ffdf75; }
+.ui-panel[data-result=defeat] { --glow: #fc486d80; --light: #ff9f90; }
+.ui-panel .emblem {
+  display: block;
+  width: 200px;
+  height: 108px;
+  margin: auto;
+  filter: drop-shadow(0 5px 0 #0f164c55) drop-shadow(0 0 15px var(--glow));
+}
+.ui-panel[data-result] .ui-heading { justify-content: center; }
+.ui-panel[data-result] .ui-icon { border-radius: 50%; width: 36px; height: 36px; }
+[data-result] .ui-heading button { position: absolute; top: 16px; right: 16px; }
+.ui-panel[data-result] h2 {
+  font-size: 34px;
+  letter-spacing: .08em;
+  font-weight: 1000;
+  line-height: 1.25;
+  color: var(--light);
+  text-shadow: 0 3px #0c1c52, 0 4px 5px #0b164d;
+  transform: skewX(-6deg);
+}
+.ui-panel[data-result] .ui-level { justify-content: center; color: #f8fbff; margin: 8px 0; }
+.ui-stats { background: #0815448c; box-shadow: inset 0 2px 5px #091430aa, 0 1px #859eee66; }
+.ui-stats div + div { border-left: 1px solid #6478b2; }
+.ui-stats dt, .ui-tip, .ui-tail { color: #cfddff; }
+.ui-stats dd { color: #ffdf75; font-size: 21px; font-weight: 900; }
+.ui-panel[data-result] .ui-btn { font-size: 16px; }
+.ui-panel[data-result] .ui-btn.primary { font-size: 19px; min-height: 52px; }
+.ui-panel[data-result] .ui-row { margin-top: 14px; }
+.ui-tail { margin-top: 18px; }
+.ui-tip { font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-result][open] { animation: reveal .28s ease-out; }
+  [data-result] .emblem { animation: pop .45s cubic-bezier(.2,1.6,.45,1); }
+  .confetti { animation: flutter 1.6s ease-in-out infinite alternate; }
+  @keyframes reveal { from { opacity: .2; translate: 0 12px; } }
+  @keyframes pop { from { scale: .4; } }
+  @keyframes flutter { to { translate: 0 7px; } }
+}
+@media (max-height: 600px), (max-width: 360px) {
+  .ui-panel[data-result] { padding: 12px 14px; }
+  .ui-panel[data-result] .emblem { height: 70px; width: 135px; }
+  .ui-panel[data-result] h2 { font-size: 26px; }
+  .ui-panel[data-result] .ui-btn { font-size: 14px; }
+  .ui-panel[data-result] .ui-btn.primary { min-height: 40px; font-size: 16px; }
+  .ui-stats { padding: 6px 0; margin: 12px 0; }
+  .ui-stats dd { font-size: 17px; }
+  .ui-tip { margin: 8px 0; font-size: 12px; }
+  .ui-tail { margin-top: 12px; }
+}
+@media (max-height: 460px) {
+  .ui-panel[data-result][open] {
+    display: grid;
+    width: min(94vw, 640px);
+    grid-template-columns: 42% 55%;
+    column-gap: 3%;
+    align-items: center;
+    padding: 16px;
+  }
+  [data-result] .emblem, [data-result] .ui-heading, [data-result] .ui-level, [data-result] .ui-stats { grid-column: 1; }
+  [data-result] .ui-btn.primary { grid-area: 1 / 2; align-self: end; }
+  .ui-panel[data-result] .ui-row { grid-area: 2 / 2 / 4; margin-top: 6px; }
+  [data-result] .ui-tail { grid-area: 4 / 2; margin: 0; }
+  [data-result] .ui-tip { display: none; }
+  [data-result] .ui-heading button { top: 12px; left: 12px; width: 30px; height: 30px; }
+  [data-result] .ui-stats { margin: 0; }
+  [data-result] .ui-stats dd { font-size: 14px; }
+  .ui-panel[data-result] .ui-btn { gap: 4px; padding: 5px; }
+}
+.ui-panel:not([data-result]), .ui-intro {
+  background: linear-gradient(white, #eef4ff);
+  color: #18295e;
+}
+.ui-tabs button, .ui-list button {
+  background: #fff;
+  box-shadow: 0 2px 0 #ccdaef;
+  border: 1px solid #d5dff2;
+}
+.ui-tabs button[aria-pressed=true] { color: white; background: #4160c6; box-shadow: 0 2px 0 #24377f; }
+.ui-list button[aria-current=true] { background: #fff6cf; border-color: #f5b127; box-shadow: 0 2px #efab32; }
+.ui-copy .ui-row { margin-top: 12px; }
+.ui-score .sockets { gap: 3px; }
+.sockets svg { border-radius: 50%; background: #091641a8; box-shadow: 0 1px #879cef77; }
+.ui-score .meter {
+  background: repeating-linear-gradient(110deg, #ffe165 0 6px, #ffbc29 6px 12px);
+  transition: width .28s ease;
+}
+@media (max-height: 620px) {
+  .ui-copy .ui-row { margin-top: 8px; }
+  .ui-copy .ui-btn { padding: 5px; }
+}

@@ -34,7 +34,9 @@
     }
     a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
     button { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; }
-    :focus-visible { outline: 3px solid #5266dc; outline-offset: 4px; }
+    * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+    :focus { outline: none; }
+    :is(a,button):focus-visible { color: #6174ed; }
     h1, h2, p { margin: 0; }
     svg, img { display: block; }
     header, main { width: min(90%, 1152px); margin-inline: auto; }
@@ -57,8 +59,8 @@
     main { margin-block: auto; padding-block: 20px; }
     .games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.3vw, 34px); }
     .game-link::after { content: ""; position: absolute; inset: 0; }
-    .game:has(.game-link:focus-visible) { outline: 3px solid #5266dc; outline-offset: 4px; }
-    .game-link:focus-visible { outline: none; }
+    .game:has(.game-link:focus-visible) img { transform: scale(1.025); }
+    .game .play:focus-visible { background: #455ed6; color: white; }
     .game {
       position: relative;
       display: block;
