@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>每日玩</title>
   <meta name="description" content="在魔方上连线，或让方块落入圆塔。虫虫魔方和旋转高塔，两款开浏览器就能玩的 3D 益智游戏。">
   <meta property="og:title" content="每日玩">
@@ -10,6 +10,9 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#f5f6f8">
   <meta name="application-name" content="每日玩">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="每日玩">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16.png?v=2">
@@ -25,8 +28,10 @@
     }
 
     * { box-sizing: border-box; }
+    html { background: #f5f6f8; }
     body {
       margin: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       min-height: 100vh;
       min-height: 100svh;
       display: flex;

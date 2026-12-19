@@ -20,7 +20,9 @@
 
 两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管。
 
-三个页面（每日玩、虫虫魔方、旋转高塔）都可以添加到手机主屏幕：各自提供 180×180 的 `apple-touch-icon.png`（iPhone）、`favicon-32/16.png`、`icon-192/512.png` 与 `manifest.webmanifest`（Android / 桌面浏览器）。主屏幕名称取短名：`每日玩`、`虫虫魔方`、`旋转高塔`（`apple-mobile-web-app-title` 与 manifest 的 `short_name`），浏览器标签标题同名。图标为项目自有素材：512×512 源图为各 `icons/` 目录下的 `icon-512.png`，其余尺寸由源图缩放生成，并压平为不透明背景以适配 iOS 主屏幕，详见各 `icons/NOTICE.txt`。游戏图标源文件在 `games/<game-id>/static/icons/`，由构建复制到 `docs/games/<game-id>/icons/`；首页图标直接放在 `docs/assets/icons/`。页面与 manifest 里的图标、manifest 链接带 `?v=2` 版本号：以后更换图标或主屏幕名称时，把三处页面的图标与 manifest 链接以及两份 manifest 的图标 `src` 一起递增 `?v=`，避免 iOS 主屏幕和浏览器沿用旧缓存；Firebase 上 `.webmanifest` 与 `icons/*.png` 已设为 `no-cache`。游戏目录与 URL 路径沿用 `games/prism-link/`、`games/cylinder-tower/`，中文名用于页面标题、文案与主屏幕名称。
+三个页面（每日玩、虫虫魔方、旋转高塔）都可以添加到手机主屏幕：各自提供 180×180 的 `apple-touch-icon.png`（iPhone）、`favicon-32/16.png`、`icon-192/512.png` 与 `manifest.webmanifest`（Android / 桌面浏览器）。主屏幕名称取短名：`每日玩`、`虫虫魔方`、`旋转高塔`（`apple-mobile-web-app-title` 与 manifest 的 `short_name`），浏览器标签标题同名。图标为项目自有素材：512×512 源图为各 `icons/` 目录下的 `icon-512.png`，其余尺寸由源图缩放生成，并压平为不透明背景以适配 iOS 主屏幕，详见各 `icons/NOTICE.txt`。游戏图标源文件在 `games/<game-id>/static/icons/`，由构建复制到 `docs/games/<game-id>/icons/`；首页图标直接放在 `docs/assets/icons/`。页面与 manifest 里的图标、manifest 链接带 `?v=2` 版本号：以后更换图标或主屏幕名称时，把三处页面的图标与 manifest 链接以及两份 manifest 的图标 `src` 一起递增 `?v=`，避免 iOS 主屏幕和浏览器沿用旧缓存；Firebase 上 `.webmanifest` 与 `icons/*.png` 已设为 `no-cache`。
+
+三个页面都配置为可安装的全屏 Web App：`viewport-fit=cover`、`apple-mobile-web-app-capable`、`apple-mobile-web-app-status-bar-style`（游戏页 `black-translucent`，让 3D 天空/渐变延伸到刘海与底部指示条后面；首页浅色底用 `default`），manifest 为 `display: standalone`。布局用 `env(safe-area-inset-*)` 避让安全区；旋转高塔相机把 `--hud-inset-top` 计入顶部预留；iOS Safari 标签页内底部悬浮地址栏由 `display-mode: browser` 下的额外下边距避让。修改这些配置后，需要删除旧的主屏幕图标并重新「添加到主屏幕」才会以独立全屏模式启动。游戏目录与 URL 路径沿用 `games/prism-link/`、`games/cylinder-tower/`，中文名用于页面标题、文案与主屏幕名称。
 
 **发布规矩：每次改动网站后，都要把 `dev` 分支推送到 GitHub（仓库与 GitHub Pages 随之更新）、执行 `firebase deploy --only hosting:react-arcade` 更新 Firebase Hosting，并同步 WorkBuddy 页面（以 Node 运行时执行 `node server.js` 发布 `docs/`），确认三端内容一致、`docs/` 压缩包保持在 1MB 以内。**
 

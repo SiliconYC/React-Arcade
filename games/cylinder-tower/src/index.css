@@ -11,11 +11,16 @@
     overflow: hidden;
     font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     overscroll-behavior: none;
+    background: #175bb2;
   }
 }
 
 .font-hud-mono { font-family: 'JetBrains Mono', Consolas, monospace; }
-.tower-hud { padding: clamp(10px, 2vmin, 24px); }
+.tower-hud {
+  padding:
+    max(clamp(10px, 2vmin, 24px), env(safe-area-inset-top)) max(clamp(10px, 2vmin, 24px), env(safe-area-inset-right)) max(clamp(10px, 2vmin, 24px), env(safe-area-inset-bottom)) max(clamp(10px, 2vmin, 24px), env(safe-area-inset-left));
+}
+.tower-stage { --hud-inset-top: env(safe-area-inset-top); }
 .tower-stats { width: min(100%, 1024px); margin-inline: auto; }
 .tower-score { max-width: 40vw; }
 .tower-score h1 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -52,7 +57,7 @@ button.ui-preview:disabled { opacity: .65; }
 }
 @media (min-aspect-ratio: 7/5) and (max-height: 540px) {
   .tower-score { max-width: 34%; }
-  .tower-stage { --hud-bottom: 0px; --hud-top: 0px; }
+  .tower-stage { --hud-bottom: 0px; --hud-top: 0px; --hud-inset-top: 0px; }
   .tower-hud .ui-hint { display: none; }
   .brick-guide > div { margin-top: 6px; flex-direction: row; }
   .brick-guide svg { width: 112px; height: 66px; }
