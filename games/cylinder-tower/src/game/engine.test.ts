@@ -186,6 +186,35 @@ test('stacking bricks up to fixed deathLineRow triggers immediate defeat without
   assert.equal(finalOutcome, 'defeat');
 });
 
+test('rotating never changes piece height and rapid taps cannot keep it hovering', () => {
+  const level = makeTestLevel({
+    columns: 20,
+    openingPieces: ['T', 'T', 'T'],
+    piecePool: [{ type: 'T', weight: 1 }],
+  });
+  const engine = new CylindricalTowerEngine(level, { seed: 23 });
+  const piece = engine.activePiece!;
+  const startRow = piece.row;
+
+  // 每 0.05 秒点一次旋转，持续 1.5 秒：方块必须照常下落，且转向不得改变高度
+  for (let i = 0; i < 90; i++) {
+    engine.step(1 / 60);
+    if (i % 3 === 0) {
+      const rowBefore = engine.activePiece!.row;
+      const visualBefore = engine.activePiece!.visualRow;
+      engine.rotatePiece(1);
+      assert.equal(engine.activePiece!.row, rowBefore, 'rotation must not change logical row');
+      assert.ok(
+        engine.activePiece!.visualRow <= visualBefore + 1e-9,
+        'rotation must not snap the smooth fall position upward',
+      );
+    }
+  }
+
+  assert.equal(engine.activePiece, piece, 'piece should still be falling, not locked');
+  assert.ok(engine.activePiece!.row <= startRow - 1, 'piece should keep falling while tapping');
+});
+
 test('rotation with wall-kick works near channel edge', () => {
   const level = makeTestLevel({
     columns: 20,
@@ -199,9 +228,11 @@ test('rotation with wall-kick works near channel edge', () => {
   });
   const engine = new CylindricalTowerEngine(level, { seed: 11 });
   assert.equal(engine.activePiece?.type, 'I');
+  const rowBefore = engine.activePiece!.row;
   const rotated = engine.rotatePiece(1);
   assert.equal(rotated, true);
   assert.equal(engine.activePiece?.rotation, 1);
+  assert.equal(engine.activePiece?.row, rowBefore, 'wall-kick must keep the same height');
 });
 
 test('game survives first few seconds without player input', () => {

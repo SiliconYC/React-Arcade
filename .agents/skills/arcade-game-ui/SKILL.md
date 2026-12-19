@@ -12,6 +12,7 @@ description: 在每日玩工作区新增游戏、接入或修改游戏公共界�
 - 在游戏的 `package.json` 中声明 `"@arcade/game-ui": "workspace:*"`，在根目录执行 `pnpm install`。包直接导出 TSX，由各游戏的 Vite 编译，样式随入口导入。沿用仓库的 React 19、Tailwind 4 基础样式和本地字体。
 - 使用铺满视口的 `<main>` 作为游戏根节点，公共颜色和毛玻璃变量在此继承。新游戏可以用自己的类覆盖 `--mist`、`--action` 来适配封面。保留对局按键的统一高亮。画布、相机和关卡状态由游戏自己管理。
 - 橱窗卡片进入开始画面，`?autostart=1` 直接开局。大厅相对链接为 `../../`，对应 `docs/games/<游戏目录>/`。保持子路径发布、资源本地化和已有分包策略。
+- 在 `main.tsx` 入口调用一次 `installTouchGuards()`（来自 `@arcade/game-ui`）：配合 `ui.css` 的 `user-select: none` / `-webkit-touch-callout: none`，屏蔽 iOS / Android 长按搓动时的文字选择、放大镜与系统菜单；按钮、链接、输入框和 `.ui-start` / `.ui-panel` 滚动面板不受影响。
 
 ## 底部五键栏
 

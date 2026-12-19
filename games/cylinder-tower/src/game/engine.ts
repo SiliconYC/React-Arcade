@@ -642,18 +642,15 @@ export class CylindricalTowerEngine {
       return false;
     }
     const nextRot = (((this.activePiece.rotation + dir) % 4) + 4) % 4;
+    // 旋转只在同一高度尝试水平微调（绕塔身换列），绝不抬高或降低方块；
+    // 也不回弹 visualRow，保证平滑下落不受连点影响、不会悬在空中。
     for (const kick of ROTATION_KICKS) {
       const testCol = this.wrapCol(this.activePiece.col + kick.dc);
-      const testRow = this.activePiece.row + kick.dr;
-      if (this.canPlace(this.activePiece.type, nextRot, testCol, testRow)) {
+      if (this.canPlace(this.activePiece.type, nextRot, testCol, this.activePiece.row)) {
         this.activePiece.rotation = nextRot;
         this.activePiece.col = testCol;
-        this.activePiece.row = testRow;
         if (kick.dc !== 0) {
           this.viewCol += kick.dc;
-        }
-        if (this.activePiece.visualRow < testRow) {
-          this.activePiece.visualRow = testRow;
         }
         this.tryResetLockTimer();
         this.callbacks.onRotatePiece?.();

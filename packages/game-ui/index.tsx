@@ -9,6 +9,7 @@ import './play.css';
 import './glass.css';
 
 export { GameDock, type DockAction, type DockActions } from './GameDock';
+export { installTouchGuards } from './touch';
 
 type Result = 'victory' | 'paused' | 'defeat';
 
