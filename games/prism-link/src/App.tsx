@@ -443,7 +443,7 @@ export default function App() {
 
       {screen === 'title' && (
         <StartScreen {...menu}
-          title="棱镜连线"
+          title="虫虫魔方"
           cover={import.meta.env.DEV ? '/prism-3d.webp' : '../../assets/banners/prism-3d.webp'}
           completed={Object.keys(progress.records).length}
           total={COURSES.length}

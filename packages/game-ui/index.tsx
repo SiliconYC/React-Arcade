@@ -57,7 +57,7 @@ export function StartScreen(props: StartProps) {
       <div className="ui-intro">
         <div className="ui-hero">
           <img src={props.cover} alt="" />
-          <a href="../../"><ArrowLeft /> 游戏大厅</a>
+          <a href="../../"><ArrowLeft /> 每日玩</a>
           <SoundButton {...props} />
         </div>
         <div className="ui-copy">

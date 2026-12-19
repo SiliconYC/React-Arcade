@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * React-Arcade 站点服务器（零依赖，仅用 Node 内置模块）。
+ * 每日玩站点服务器（零依赖，仅用 Node 内置模块）。
  *
  * 为什么需要它：WorkBuddy 页面网关不会压缩 text/javascript，900KB 的 3D 游戏脚本
  * 原样传输在慢速链路上要一两分钟。这里在启动时把可压缩资源预压缩成 brotli / gzip，
@@ -218,7 +218,7 @@ server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 
 server.listen(PORT, HOST, () => {
-  console.log(`react-arcade site ready on http://${HOST}:${PORT} (pre-compressed ${cache.size} files in ${Date.now() - startedAt} ms)`);
+  console.log(`每日玩 site ready on http://${HOST}:${PORT} (pre-compressed ${cache.size} files in ${Date.now() - startedAt} ms)`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

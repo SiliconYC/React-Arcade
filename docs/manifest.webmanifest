@@ -1,7 +1,7 @@
 {
-  "name": "ReactArcade · 游戏大厅",
-  "short_name": "ReactArcade",
-  "description": "在魔方上连线，或让方块落入圆塔。棱镜连线和圆塔方块，两款开浏览器就能玩的 3D 益智游戏。",
+  "name": "每日玩",
+  "short_name": "每日玩",
+  "description": "在魔方上连线，或让方块落入圆塔。虫虫魔方和旋转高塔，两款开浏览器就能玩的 3D 益智游戏。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
@@ -9,6 +9,12 @@
   "background_color": "#f5f6f8",
   "theme_color": "#f5f6f8",
   "icons": [
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "assets/icons/icon-192.png",
       "sizes": "192x192",

@@ -593,7 +593,7 @@ export default function App() {
       {/* Title Screen */}
       {mode === 'title' && (
         <StartScreen {...menu}
-          title="圆塔方块"
+          title="旋转高塔"
           cover={import.meta.env.DEV ? '/tower-3d.webp' : '../../assets/banners/tower-3d.webp'}
           completed={CAMPAIGN_LEVELS.filter(l => progress.clearedLevelIds.includes(l.id)).length}
           total={CAMPAIGN_LEVELS.length}
