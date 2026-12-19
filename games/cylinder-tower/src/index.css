@@ -36,10 +36,11 @@ button.ui-preview:disabled { opacity: .65; }
 .level-content { overflow-y: auto; overflow-wrap: anywhere; padding: 4px; }
 .level-content textarea { font-size: 16px; }
 .brick-guide { margin-top: 12px; }
+/* 底部五键栏按需开启：HUD 带 has-dock（见 PlayingHud 的 SHOW_DOCK）时才显示并预留下沿高度。 */
 @media (any-pointer: coarse), (max-width: 639px) {
   .tower-hud .ui-hint { display: none; }
-  .tower-hud .tower-controls { display: flex; align-self: center; }
-  .tower-stage { --hud-bottom: 76px; }
+  .tower-hud.has-dock .tower-controls { display: flex; align-self: center; }
+  main.tower-layout:has(.tower-hud.has-dock) .tower-stage { --hud-bottom: 76px; }
 }
 @media (max-aspect-ratio: 7/5) {
   .tower-stage { --hud-top: 118px; }

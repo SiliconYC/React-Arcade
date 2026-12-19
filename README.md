@@ -20,7 +20,7 @@
 
 两个游戏运行时不发起任何外部网络请求，字体随构建产物自托管。
 
-三个页面（每日玩、虫虫魔方、旋转高塔）都可以添加到手机主屏幕：各自提供 180×180 的 `apple-touch-icon.png`（iPhone）、`favicon-32/16.png`、`icon-192/512.png` 与 `manifest.webmanifest`（Android / 桌面浏览器）。主屏幕名称取短名：`每日玩`、`虫虫魔方`、`旋转高塔`（`apple-mobile-web-app-title` 与 manifest 的 `short_name`），浏览器标签标题同名。图标为项目自有素材：512×512 源图为各 `icons/` 目录下的 `icon-512.png`，其余尺寸由源图缩放生成，并压平为不透明背景以适配 iOS 主屏幕，详见各 `icons/NOTICE.txt`。游戏图标源文件在 `games/<game-id>/static/icons/`，由构建复制到 `docs/games/<game-id>/icons/`；首页图标直接放在 `docs/assets/icons/`。游戏目录与 URL 路径沿用 `games/prism-link/`、`games/cylinder-tower/`，中文名用于页面标题、文案与主屏幕名称。
+三个页面（每日玩、虫虫魔方、旋转高塔）都可以添加到手机主屏幕：各自提供 180×180 的 `apple-touch-icon.png`（iPhone）、`favicon-32/16.png`、`icon-192/512.png` 与 `manifest.webmanifest`（Android / 桌面浏览器）。主屏幕名称取短名：`每日玩`、`虫虫魔方`、`旋转高塔`（`apple-mobile-web-app-title` 与 manifest 的 `short_name`），浏览器标签标题同名。图标为项目自有素材：512×512 源图为各 `icons/` 目录下的 `icon-512.png`，其余尺寸由源图缩放生成，并压平为不透明背景以适配 iOS 主屏幕，详见各 `icons/NOTICE.txt`。游戏图标源文件在 `games/<game-id>/static/icons/`，由构建复制到 `docs/games/<game-id>/icons/`；首页图标直接放在 `docs/assets/icons/`。页面与 manifest 里的图标、manifest 链接带 `?v=2` 版本号：以后更换图标或主屏幕名称时，把三处页面的图标与 manifest 链接以及两份 manifest 的图标 `src` 一起递增 `?v=`，避免 iOS 主屏幕和浏览器沿用旧缓存；Firebase 上 `.webmanifest` 与 `icons/*.png` 已设为 `no-cache`。游戏目录与 URL 路径沿用 `games/prism-link/`、`games/cylinder-tower/`，中文名用于页面标题、文案与主屏幕名称。
 
 **发布规矩：每次改动网站后，都要把 `dev` 分支推送到 GitHub（仓库与 GitHub Pages 随之更新）、执行 `firebase deploy --only hosting:react-arcade` 更新 Firebase Hosting，并同步 WorkBuddy 页面（以 Node 运行时执行 `node server.js` 发布 `docs/`），确认三端内容一致、`docs/` 压缩包保持在 1MB 以内。**
 
@@ -30,7 +30,7 @@
 
 虫虫魔方的关卡设计、参考游戏和后续玩法见[游戏设计档案](games/prism-link/design/README.md)。
 
-接入开始画面、暂停结算和底部五键栏时，参见 [公共组件 Skill](.agents/skills/arcade-game-ui/SKILL.md)。两款游戏共用 `GameDock`，新增游戏只需配置五个图标和操作。
+接入开始画面、暂停结算和底部五键栏时，参见 [公共组件 Skill](.agents/skills/arcade-game-ui/SKILL.md)。两款游戏共用 `GameDock`，新增游戏只需配置五个图标和操作。底部五键栏按游戏开关：虫虫魔方开启；旋转高塔在 `games/cylinder-tower/src/components/PlayingHud.tsx` 里以 `SHOW_DOCK = false` 关闭，手机端不渲染按钮排、也不再预留 `--hud-bottom`，画面用满整屏。
 
 1. 在 `games/<game-id>/` 新建子目录，放该游戏的源码、素材和 `package.json`。只声明本游戏使用的依赖（如 `react`、`react-dom`）。在仓库根目录运行 `pnpm install`，共用根目录的 `pnpm-lock.yaml`，不为每个游戏另建锁文件。当前初始化以 Node.js 24 与 pnpm 11 验证。
 2. 只运行或构建需要的游戏，例如 `pnpm --filter ./games/<game-id> dev` 或 `pnpm --filter ./games/<game-id> build`；命令由各游戏的 `scripts` 定义。
