@@ -402,3 +402,41 @@ test('holdActivePiece preserves specialKind and specialCellIndex across swaps', 
   assert.equal(engine.heldSpecial, firstSpec);
   assert.equal(engine.heldSpecialCellIndex, firstIdx);
 });
+
+test('快速落块有连续加速的中间帧，仅落地时计分、触发撞击和生成下一块', () => {
+  const engine = new CylindricalTowerEngine(makeTestLevel(), { seed: 42 });
+  const reference = new CylindricalTowerEngine(makeTestLevel(), { seed: 42 });
+  const piece = engine.activePiece!;
+  const start = piece.visualRow;
+  const target = engine.getGhostRow();
+  let impacts = 0;
+  engine.setCallbacks({ onPieceLocked: () => impacts++ });
+  engine.startHardDrop();
+  engine.step(0.03);
+  const mid = piece.visualRow;
+  assert.ok(mid < start && mid > target);
+  assert.equal(engine.moveHorizontal(1), false);
+  assert.equal(engine.rotatePiece(), false);
+  assert.equal(engine.holdActivePiece(), false);
+  engine.startHardDrop();
+  engine.step(0.03);
+  assert.ok(mid - piece.visualRow > start - mid);
+  assert.equal(impacts, 0);
+  assert.equal(engine.score, 0);
+  for (let i = 0; i < 10; i++) engine.step(0.02);
+  reference.hardDrop();
+  assert.equal(impacts, 1);
+  assert.notEqual(engine.activePiece, piece);
+  assert.equal(engine.score, reference.score);
+  assert.deepEqual(engine.grid, reference.grid);
+});
+
+test('飞行途中重开不会把新方块砸下去', () => {
+  const engine = new CylindricalTowerEngine(makeTestLevel());
+  engine.startHardDrop();
+  engine.step(0.04);
+  engine.reset(makeTestLevel());
+  for (let i = 0; i < 8; i++) engine.step(0.05);
+  assert.equal(engine.piecesPlaced, 0);
+  assert.ok(engine.moveHorizontal(1));
+});

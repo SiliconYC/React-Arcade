@@ -11,17 +11,17 @@ function trace(...points: Point[]) {
   ).filter(action => action !== null);
 }
 
-test('下滑跨过数个横向格距，或起手先向侧面划弧，都只瞬降一次', () => {
+test('下滑起手先向侧面划弧可以甩落，偏斜过大时不锁砖', () => {
   for (const side of [-1, 1]) {
     assert.deepEqual(trace([32 * side, 8, 18], [48 * side, 55, 35], [86 * side, 144, 76]), ['drop']);
-    assert.deepEqual(trace([8, 28, 32], [40 * side, 67, 66], [72 * side, 92, 103]), ['drop']);
+    assert.deepEqual(trace([8, 28, 32], [40 * side, 67, 66], [72 * side, 92, 103]), []);
   }
 });
 
 test('采样稀疏时也根据抬手位置区分快甩、慢短滑与横移', () => {
-  assert.deepEqual(trace([16, 44, 80]), ['drop']);
+  assert.deepEqual(trace([16, 44, 80]), []);
   assert.deepEqual(trace([16, 44, 300]), []);
-  assert.deepEqual(trace([34, 64, 400]), ['drop']);
+  assert.deepEqual(trace([34, 64, 400]), []);
   assert.deepEqual(trace([-65, 11, 22]), [2]);
 });
 
@@ -42,4 +42,21 @@ test('只跟踪开始手势的指针', () => {
   const gesture = new TowerGesture(start);
   assert.ok(gesture.owns(start));
   assert.ok(!gesture.owns({ ...start, pointerId: 2 }));
+});
+
+test('下滑后改向，按转弯后的横向距离实时转塔，松手绝不再降', () => {
+  for (const side of [-1, 1]) {
+    assert.deepEqual(trace([0, 105, 60], [31 * side, 110, 85], [61 * side, 140, 120]), [-side, -side]);
+    assert.deepEqual(trace([0, 90, 55], [18 * side, 92, 76]), []);
+    assert.deepEqual(trace([0, 120, 75], [35 * side, 124, 90]), [-side]);
+    assert.deepEqual(trace([0, 120, 75], [12 * side, 124, 170], [23 * side, 124, 270], [31 * side, 124, 370]), [-side]);
+  }
+});
+
+test('仅快速明确的下甩落块，停住、慢拖、回拉和斜滑均不落块', () => {
+  assert.deepEqual(trace([19, 71, 92]), ['drop']);
+  assert.deepEqual(trace([0, 92, 70], [0, 92, 250]), []);
+  assert.deepEqual(trace([0, 106, 55], [0, 85, 90]), []);
+  assert.deepEqual(trace([0, 145, 510]), []);
+  assert.deepEqual(trace([36, 52, 44], [82, 102, 85]), []);
 });

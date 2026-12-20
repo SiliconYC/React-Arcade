@@ -478,7 +478,7 @@ export default function App() {
       if (code === 'Space') {
         e.preventDefault();
         if (!e.repeat) {
-          engineRef.current?.hardDrop();
+          engineRef.current?.startHardDrop();
         }
       }
     };
@@ -554,7 +554,7 @@ export default function App() {
     const action = gesture.current.update(e, ending);
     if (ending) gesture.current = null;
 
-    if (action === 'drop') engineRef.current?.hardDrop();
+    if (action === 'drop') engineRef.current?.startHardDrop();
     else if (action === 'rotate') engineRef.current?.rotatePiece(1);
     else if (typeof action === 'number') {
       for (let i = 0; i < Math.abs(action); i++) {
@@ -598,7 +598,7 @@ export default function App() {
           completed={CAMPAIGN_LEVELS.filter(l => progress.clearedLevelIds.includes(l.id)).length}
           total={CAMPAIGN_LEVELS.length}
           rules={[
-            '左右滑动转塔，点按旋转方块，下滑瞬降。',
+            '左右滑动转塔，点按旋转方块，快速向下甩落，途中可改向转塔。',
             '填满一圈即可消除。完成目标圈数过关，堆到红线则失败。',
             '点「暂存」收起当前方块，下次可换回来。',
           ]}
@@ -623,7 +623,7 @@ export default function App() {
           onMoveLeft={() => engineRef.current?.moveHorizontal(-1)}
           onMoveRight={() => engineRef.current?.moveHorizontal(1)}
           onRotate={() => engineRef.current?.rotatePiece(1)}
-          onHardDrop={() => engineRef.current?.hardDrop()}
+          onHardDrop={() => engineRef.current?.startHardDrop()}
           onHold={() => engineRef.current?.holdActivePiece()}
           onSoftDropStart={() => engineRef.current?.setSoftDrop(true)}
           onSoftDropEnd={() => engineRef.current?.setSoftDrop(false)}
@@ -646,7 +646,7 @@ export default function App() {
           stats={runSummary?.outcome === 'defeat'
             ? { 消除圈数: runSummary.clearedRows + '/' + runSummary.targetRows, 得分: runSummary.score, 最高分: runSummary.bestScore }
             : { 用时: formatDuration(runSummary?.elapsedSec ?? hud.elapsedSec), 得分: runSummary?.score ?? hud.score, 最高连消: runSummary?.maxCombo ?? hud.maxCombo }}
-          tip={mode === 'paused' ? '左右滑动转塔，点按旋转方块，下滑瞬降。填满一圈就能消除。'
+          tip={mode === 'paused' ? '左右滑动转塔，点按旋转方块，快速向下甩落，途中可改向转塔。填满一圈就能消除。'
             : runSummary?.outcome === 'defeat' ? '方块堆到了红线。最后速度为 ' + runSummary.finalSpeed + '。' : undefined}
           onResume={mode === 'paused' ? handlePauseToggle : undefined}
           onRestart={handleRestartCurrent}
