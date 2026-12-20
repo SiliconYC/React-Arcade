@@ -1,3 +1,5 @@
+import { renderMusic } from './music';
+
 /**
  * Procedural Web Audio synthesizer for terracotta/ceramic tactile feedback.
  * Zero external audio file dependencies.
@@ -5,6 +7,11 @@
 export class TowerAudioEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
+  private master: GainNode | null = null;
+  private music: GainNode | null = null;
+  private playing = false;
+  private hidden = false;
+  private lastTick = -Infinity;
   private noiseBuffer: AudioBuffer | null = null;
 
   constructor(initialMuted = false) {
@@ -13,6 +20,24 @@ export class TowerAudioEngine {
 
   public setMuted(muted: boolean): void {
     this.muted = muted;
+    this.updateLevels();
+  }
+
+  public setPlaying(playing: boolean): void {
+    this.playing = playing;
+    this.updateLevels();
+  }
+
+  public setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+    this.updateLevels();
+  }
+
+  private updateLevels(): void {
+    if (!this.ctx || !this.master || !this.music) return;
+    const now = this.ctx.currentTime;
+    this.master.gain.setTargetAtTime(this.muted || this.hidden ? 0 : 1, now, 0.006);
+    this.music.gain.setTargetAtTime(this.playing ? 1 : 0, now, 0.035);
   }
 
   public isMuted(): boolean {
@@ -20,17 +45,41 @@ export class TowerAudioEngine {
   }
 
   public unlock(): void {
-    if (this.muted) return;
+    if (this.muted || this.hidden) return;
     if (!this.ctx) {
       const AudioCtx =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
-      this.ctx = new AudioCtx();
+      let ctx: AudioContext;
+      try {
+        ctx = new AudioCtx();
+      } catch {
+        // 浏览器暂时无法分配音频设备时仍允许开始对局。
+        return;
+      }
+      this.ctx = ctx;
+      this.master = ctx.createGain();
+      this.master.connect(ctx.destination);
+      this.music = ctx.createGain();
+      this.music.gain.value = 0;
+      this.music.connect(this.master);
+      this.updateLevels();
       this.buildNoiseBuffer();
+      if (typeof OfflineAudioContext !== 'undefined') {
+        void renderMusic().then(buffer => {
+          if (this.ctx !== ctx || !this.music) return;
+          const loop = ctx.createBufferSource();
+          loop.buffer = buffer;
+          loop.loop = true;
+          loop.connect(this.music);
+          loop.start();
+        }).catch(() => { /* 内存受限时保留即时音效。 */ });
+      }
     }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume();
+    // iOS 从后台回来还可能处于 interrupted，下一次用户操作继续尝试恢复。
+    if (this.ctx.state !== 'running' && this.ctx.state !== 'closed') {
+      void this.ctx.resume().catch(() => {});
     }
   }
 
@@ -47,9 +96,7 @@ export class TowerAudioEngine {
   }
 
   private ensureContext(): AudioContext | null {
-    if (this.muted) return null;
-    if (!this.ctx) this.unlock();
-    if (!this.ctx || this.ctx.state !== 'running') return null;
+    if (this.muted || this.hidden || !this.ctx || this.ctx.state === 'closed') return null;
     return this.ctx;
   }
 
@@ -57,52 +104,51 @@ export class TowerAudioEngine {
     return base * (1 + (Math.random() * 2 - 1) * amount);
   }
 
+  private strike(ctx: AudioContext, hz: number, endHz: number, volume: number, length: number, delay = 0): void {
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const env = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(hz, t);
+    osc.frequency.exponentialRampToValueAtTime(endHz, t + length);
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(volume, t + 0.002);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(env).connect(this.master!);
+    osc.start(t);
+    osc.stop(t + length);
+  }
+
   public playRotateTower(): void {
     const ctx = this.ensureContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    const freq = this.jitter(210, 0.08);
-    osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 0.62, now + 0.045);
-
-    gain.gain.setValueAtTime(0.08, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.055);
+    if (!ctx || ctx.currentTime - this.lastTick < 0.035) return;
+    this.lastTick = ctx.currentTime;
+    this.strike(ctx, this.jitter(530), 310, 0.16, 0.095);
+    this.strike(ctx, this.jitter(1250), 920, 0.055, 0.045);
   }
 
   public playRotatePiece(): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
-    const now = ctx.currentTime;
+    this.strike(ctx, 520, 660, 0.13, 0.1);
+    this.strike(ctx, 784, 790, 0.095, 0.12, 0.045);
+  }
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    const freq = this.jitter(440, 0.06);
-    osc.frequency.setValueAtTime(freq, now);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.28, now + 0.055);
-
-    gain.gain.setValueAtTime(0.09, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.07);
+  public playHold(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    this.strike(ctx, 784, 660, 0.12, 0.12);
+    this.strike(ctx, 523, 520, 0.11, 0.16, 0.07);
   }
 
   public playLock(isHardDrop: boolean): void {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
+
+    // 保留低频落地声，同时给手机扬声器一个清晰的中频撞击和短促回弹。
+    this.strike(ctx, isHardDrop ? 680 : 520, 290, isHardDrop ? 0.23 : 0.14, 0.15);
+    if (isHardDrop) this.strike(ctx, 930, 610, 0.088, 0.11, 0.052);
 
     // Terracotta resonant thud
     const osc = ctx.createOscillator();
@@ -116,7 +162,7 @@ export class TowerAudioEngine {
     gain.gain.exponentialRampToValueAtTime(0.001, now + (isHardDrop ? 0.14 : 0.09));
 
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.master!);
     osc.start(now);
     osc.stop(now + 0.15);
 
@@ -135,7 +181,7 @@ export class TowerAudioEngine {
 
       noise.connect(filter);
       filter.connect(nGain);
-      nGain.connect(ctx.destination);
+      nGain.connect(this.master!);
       noise.start(now);
       noise.stop(now + 0.065);
     }
@@ -163,7 +209,7 @@ export class TowerAudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.master!);
       osc.start(t);
       osc.stop(t + 0.34);
     });
@@ -185,7 +231,7 @@ export class TowerAudioEngine {
 
       noise.connect(filter);
       filter.connect(nGain);
-      nGain.connect(ctx.destination);
+      nGain.connect(this.master!);
       noise.start(now);
       noise.stop(now + 0.38);
     }
@@ -206,7 +252,7 @@ export class TowerAudioEngine {
       gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.master!);
       osc.start(t);
       osc.stop(t + 0.58);
     });
@@ -233,7 +279,7 @@ export class TowerAudioEngine {
 
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.master!);
       osc.start(t);
       osc.stop(t + 0.3);
     });
@@ -258,7 +304,7 @@ export class TowerAudioEngine {
       filter.frequency.exponentialRampToValueAtTime(140, now + 0.34);
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.master!);
       osc.start(now);
       osc.stop(now + 0.38);
 
@@ -274,7 +320,7 @@ export class TowerAudioEngine {
         nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
         noise.connect(nFilter);
         nFilter.connect(nGain);
-        nGain.connect(ctx.destination);
+        nGain.connect(this.master!);
         noise.start(now);
         noise.stop(now + 0.42);
       }
@@ -291,7 +337,7 @@ export class TowerAudioEngine {
       gain.gain.setValueAtTime(0.18, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.master!);
       osc.start(now);
       osc.stop(now + 0.35);
       return;
@@ -309,7 +355,7 @@ export class TowerAudioEngine {
         gain.gain.linearRampToValueAtTime(0.13, t + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(this.master!);
         osc.start(t);
         osc.stop(t + 0.3);
       });
@@ -328,7 +374,7 @@ export class TowerAudioEngine {
       gain.gain.linearRampToValueAtTime(0.14, t + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.master!);
       osc.start(t);
       osc.stop(t + 0.36);
     });
@@ -338,6 +384,10 @@ export class TowerAudioEngine {
     if (this.ctx) {
       void this.ctx.close();
       this.ctx = null;
+      this.master = null;
+      this.music = null;
+      this.noiseBuffer = null;
+      this.lastTick = -Infinity;
     }
   }
 }

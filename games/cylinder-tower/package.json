@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/game/engine.test.ts src/game/simulator.test.ts"
+    "test": "tsx --test src/game/*.test.ts"
   },
   "dependencies": {
     "@arcade/game-ui": "workspace:*",

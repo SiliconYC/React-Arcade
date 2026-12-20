@@ -21,6 +21,7 @@ export interface TowerEngineCallbacks {
   onSpecialTrigger?: (event: SpecialEffectEvent) => void;
   onRotateTower?: (dir: number) => void;
   onRotatePiece?: () => void;
+  onHold?: () => void;
   onGameOver?: (summary: RunSummary) => void;
 }
 
@@ -520,7 +521,7 @@ export class CylindricalTowerEngine {
       };
     }
 
-    this.callbacks.onRotatePiece?.();
+    this.callbacks.onHold?.();
     return true;
   }
 
