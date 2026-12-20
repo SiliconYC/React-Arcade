@@ -174,6 +174,7 @@ export default function App() {
     });
 
     engine.setCallbacks({
+      getDropPreview: () => gesture.current?.previewRows ?? 0,
       onRowCleared: (ev) => controller.spawnRowClearExplosion(ev),
       onPieceLocked: (ev) => {
         gesture.current = null;

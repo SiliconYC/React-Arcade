@@ -455,3 +455,42 @@ test('速降立即打断消圈停顿，开局首帧明显移动且 120 毫秒内
     assert.equal(engine.piecesPlaced, 1);
   }
 });
+
+test('下滑预览不影响碰撞或计分，松手从已显示的位置继续飞行', () => {
+  const engine = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+  const reference = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+  let preview = 4;
+  engine.setCallbacks({ getDropPreview: () => preview });
+  engine.step(1 / 60);
+  reference.step(1 / 60);
+  const shown = engine.getDisplayRow();
+  assert.equal(shown, reference.activePiece!.visualRow - 4);
+  assert.equal(engine.activePiece!.row, reference.activePiece!.row);
+  assert.equal(engine.score, 0);
+  preview = 0;
+  engine.startHardDrop();
+  assert.equal(engine.getDisplayRow(), shown);
+  engine.step(1 / 60);
+  assert.ok(engine.getDisplayRow() < shown);
+  for (let i = 0; i < 4; i++) engine.step(1 / 60);
+  reference.hardDrop();
+  assert.equal(engine.piecesPlaced, 1);
+  assert.equal(engine.score, reference.score);
+});
+
+test('撤回下滑后仍能转塔，预览不会锁砖或带到下一块', () => {
+  const engine = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+  let preview = 6;
+  engine.setCallbacks({ getDropPreview: () => preview });
+  engine.step(0.02);
+  preview = 0;
+  assert.ok(engine.moveHorizontal(1));
+  engine.step(0.05);
+  engine.step(0.05);
+  assert.equal(engine.getDisplayRow(), engine.activePiece!.visualRow);
+  assert.equal(engine.piecesPlaced, 0);
+  preview = 5;
+  engine.step(0.02);
+  assert.ok(engine.holdActivePiece());
+  assert.equal(engine.getDisplayRow(), engine.activePiece!.visualRow);
+});

@@ -5,6 +5,7 @@ const TAP_RADIUS = 16;
 const INITIAL_WINDOW_MS = 40;
 
 export class TowerGesture {
+  public previewRows = 0;
   private turning = false;
   private canTap = true;
   private anchorX: number;
@@ -38,6 +39,9 @@ export class TowerGesture {
         this.anchorX = this.pivot.clientX;
       }
     }
+    // 跟手反馈无需等到甩落阈值。只预览明确的向下拖动，不干预原有的改向判断。
+    this.previewRows = !ending && !this.turning && dy >= TAP_RADIUS && dy >= 1.35 * x
+      ? Math.min(6, (dy - 8) / COLUMN) : 0;
     if (this.turning) {
       const steps = Math.trunc((event.clientX - this.anchorX) / COLUMN);
       this.anchorX += steps * COLUMN;

@@ -16,6 +16,7 @@ import type {
 } from './types';
 
 export interface TowerEngineCallbacks {
+  getDropPreview?: () => number;
   onRowCleared?: (event: ClearedRowEvent) => void;
   onPieceLocked?: (event: LockImpactEvent) => void;
   onSpecialTrigger?: (event: SpecialEffectEvent) => void;
@@ -56,6 +57,7 @@ export class CylindricalTowerEngine {
   public foundationRows: number;
   /** Number of remaining pre-carved level rows (value 1); never increases when player stacks bricks */
   public carvedRowsRemaining = 0;
+  private previewRows = 0;
   private flight: { start: number; target: number; duration: number; elapsed: number } | null = null;
   public activePiece: ActivePiece | null = null;
   public nextPiece: PieceType = 'T';
@@ -487,6 +489,7 @@ export class CylindricalTowerEngine {
       return false;
     }
 
+    this.previewRows = 0;
     const currentType = this.activePiece.type;
     const currentSpecial = this.activePiece.specialKind ?? null;
     const currentSpecialIdx = this.activePiece.specialCellIndex ?? 0;
@@ -529,6 +532,7 @@ export class CylindricalTowerEngine {
   }
 
   public spawnNextPiece(): boolean {
+    this.previewRows = 0;
     const type = this.nextPiece;
     const specialKind = this.nextSpecial;
     const specialCellIndex = this.nextSpecialCellIndex;
@@ -668,11 +672,21 @@ export class CylindricalTowerEngine {
     this.softDropping = active;
   }
 
+  // 只改变绘制高度，保留一半落距供松手后的飞行。转塔碰撞和计分仍按真实高度。
+  public getDisplayRow(target = this.getGhostRow()): number {
+    if (!this.activePiece) return target;
+    const row = this.activePiece.visualRow;
+    return row - Math.min(this.previewRows, Math.max(0, row - target) * 0.5);
+  }
+
   // 玩家操作先飞到投影处，再统一结算。求解器可以直接调用同步的 hardDrop。
   public startHardDrop(): void {
     if (this.flight || this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) return;
-    const start = this.activePiece.visualRow;
     const target = this.getGhostRow();
+    const start = this.getDisplayRow(target);
+    const fullDistance = this.activePiece.visualRow - target;
+    this.previewRows = 0;
+    this.activePiece.visualRow = start;
     const distance = start - target;
     if (distance <= 0) {
       this.hardDrop();
@@ -680,7 +694,8 @@ export class CylindricalTowerEngine {
     }
     // 主动甩落打断上一次消圈的短暂停顿，短落距也保留可见的中间帧。
     this.hitstopTimer = 0;
-    const duration = Math.min(0.115, 0.065 + 0.003 * distance);
+    const fullDuration = Math.min(0.115, 0.065 + 0.003 * fullDistance);
+    const duration = fullDuration * (distance / fullDistance);
     this.flight = { start, target, duration, elapsed: 0 };
   }
 
@@ -739,6 +754,12 @@ export class CylindricalTowerEngine {
         this.finalizeOutcome(this.pendingOutcome);
       }
       return;
+    }
+
+    // 按渲染帧读取最新手势，松手取消或改向时平滑撤回预览。
+    if (!this.flight) {
+      const preview = this.callbacks.getDropPreview?.() ?? 0;
+      this.previewRows = Math.max(preview, this.previewRows - dt * 70);
     }
 
     // Hitstop freeze for tactile weight on ring clears

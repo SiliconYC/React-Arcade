@@ -60,3 +60,19 @@ test('仅快速明确的下甩落块，停住、慢拖、回拉和斜滑均不�
   assert.deepEqual(trace([0, 145, 510]), []);
   assert.deepEqual(trace([36, 52, 44], [82, 102, 85]), []);
 });
+
+test('手指不离屏就能看到下落，转向后不再跟随下滑', () => {
+  const gesture = new TowerGesture({ pointerId: 1, clientX: 0, clientY: 0, timeStamp: 0 });
+  const move = (clientX: number, clientY: number, timeStamp: number) =>
+    gesture.update({ pointerId: 1, clientX, clientY, timeStamp }, false);
+  move(1, 9, 10);
+  assert.equal(gesture.previewRows, 0);
+  move(2, 22, 18);
+  assert.ok(gesture.previewRows > 0);
+  move(3, 92, 54);
+  assert.equal(gesture.previewRows, 3);
+  assert.equal(move(35, 92, 70), -1);
+  assert.equal(gesture.previewRows, 0);
+  move(35, 160, 95);
+  assert.equal(gesture.previewRows, 0);
+});

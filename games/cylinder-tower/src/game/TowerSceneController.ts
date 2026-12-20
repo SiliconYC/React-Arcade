@@ -1098,7 +1098,8 @@ export class TowerSceneController {
     if (this.mode !== 'title' && this.engine.activePiece) {
       const active = this.engine.activePiece;
       const worldCells = this.engine.getActivePieceWorldCells();
-      const rowDelta = active.visualRow - active.row;
+      const ghostRow = this.engine.getGhostRow();
+      const rowDelta = this.engine.getDisplayRow(ghostRow) - active.row;
 
       // Subtle squash/stretch settling when resting on surface
       const squashY = 1 - this.pieceSquash * 0.08;
@@ -1139,7 +1140,6 @@ export class TowerSceneController {
       }
 
       // Ghost preview only shown if above landing spot
-      const ghostRow = this.engine.getGhostRow();
       if (ghostRow < active.row) {
         const ghostCells = this.engine.getGhostWorldCells();
         for (const cell of ghostCells) {
