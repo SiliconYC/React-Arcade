@@ -678,7 +678,9 @@ export class CylindricalTowerEngine {
       this.hardDrop();
       return;
     }
-    const duration = Math.min(0.22, 0.08 + 0.035 * Math.sqrt(distance));
+    // 主动甩落打断上一次消圈的短暂停顿，短落距也保留可见的中间帧。
+    this.hitstopTimer = 0;
+    const duration = Math.min(0.115, 0.065 + 0.003 * distance);
     this.flight = { start, target, duration, elapsed: 0 };
   }
 
@@ -754,7 +756,7 @@ export class CylindricalTowerEngine {
       flight.elapsed += dt;
       const t = Math.min(1, flight.elapsed / flight.duration);
       // 保留甩出的初速度，随后匀加速。逻辑行留到落地再更新，按原距离计分。
-      this.activePiece.visualRow = flight.start + (flight.target - flight.start) * t * (0.35 + 0.65 * t);
+      this.activePiece.visualRow = flight.start + (flight.target - flight.start) * t * (0.85 + 0.15 * t);
       if (t === 1) {
         this.flight = null;
         this.hardDrop();

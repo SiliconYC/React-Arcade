@@ -440,3 +440,18 @@ test('飞行途中重开不会把新方块砸下去', () => {
   assert.equal(engine.piecesPlaced, 0);
   assert.ok(engine.moveHorizontal(1));
 });
+
+test('速降立即打断消圈停顿，开局首帧明显移动且 120 毫秒内落地', () => {
+  for (const hz of [60, 120]) {
+    const engine = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+    engine.hitstopTimer = 0.085;
+    const piece = engine.activePiece!;
+    const start = piece.visualRow;
+    engine.startHardDrop();
+    engine.step(1 / hz);
+    assert.ok(start - piece.visualRow >= 90 / hz);
+    assert.equal(engine.piecesPlaced, 0);
+    for (let frame = 1; frame < Math.floor(0.12 * hz); frame++) engine.step(1 / hz);
+    assert.equal(engine.piecesPlaced, 1);
+  }
+});
