@@ -1,13 +1,13 @@
 {
   "name": "每日玩",
   "short_name": "每日玩",
-  "description": "在魔方上连线，或让方块落入圆塔。虫虫魔方和旋转高塔，两款开浏览器就能玩的 3D 益智游戏。",
+  "description": "绒绒岛三消、虫虫魔方连线和旋转高塔消除，打开浏览器即可游玩。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6f8",
-  "theme_color": "#f5f6f8",
+  "background_color": "#f6f6fd",
+  "theme_color": "#f6f6fd",
   "icons": [
     {
       "src": "assets/icons/icon-512.png?v=2",
