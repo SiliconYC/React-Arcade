@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>每日玩</title>
-  <meta name="description" content="在魔方上连线，或让方块落入圆塔。虫虫魔方和旋转高塔，两款开浏览器就能玩的 3D 益智游戏。">
+  <meta name="description" content="绒绒岛三消、虫虫魔方连线和旋转高塔消除，打开浏览器即可游玩。">
   <meta property="og:title" content="每日玩">
   <meta property="og:description" content="虫虫魔方与旋转高塔，打开浏览器即可游玩。">
   <meta property="og:type" content="website">
@@ -204,6 +204,19 @@
       .play { font-size: 0; gap: 0; padding: 12px; }
       .count { left: 6px; bottom: 6px; font-size: 10px; }
     }
+      .plush .art img { object-position: right bottom; transform-origin: right bottom; scale: 2; }
+    @media (min-width: 901px) {
+      .games { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .details { align-items: flex-start; flex-direction: column; padding: 20px; }
+    }
+    @media (max-width: 900px) and (min-width: 681px) {
+      .game:last-child { grid-column: span 2; width: calc(50% - 10px); justify-self: center; }
+    }
+    @media (max-width: 680px) and (orientation:portrait), (max-width: 479px) {
+      .game { display: grid; grid-template-columns: 50% 50%; }
+      .art img { height: 100%; aspect-ratio: 1.12; }
+      .details { flex-direction: column; justify-content: center; padding: 12px 4px; }
+    }
   </style>
   <!-- 访问统计脚本在页面 load 之后动态注入：jsDelivr 在中国大陆常被 DNS 污染，若直接写在页面里会把 load 事件拖住，浏览器一直转圈。 -->
   <script>
@@ -242,6 +255,27 @@
   </header>
   <main>
     <div class="games">
+      <article class="game plush">
+        <div class="art">
+          <img src="./games/plush-isle/assets/opening-CUDkSyjZ.webp" width="1080" height="720" alt="">
+          <span class="count">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+            </svg>
+            60 关
+          </span>
+        </div>
+        <div class="details">
+          <div>
+            <h2><a class="game-link" href="./games/plush-isle/">绒绒岛</a></h2>
+            <p>交换绣片，放走星砂，救出小兔。</p>
+          </div>
+          <a class="play" aria-label="立即游玩绒绒岛" href="./games/plush-isle/?autostart=1">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 4a2 2 0 0 1 3-1.73l10 6a2 2 0 0 1 0 3.46l-10 6A2 2 0 0 1 4 16z"/></svg>
+            立即游玩
+          </a>
+        </div>
+      </article>
       <article class="game prism">
         <div class="art">
           <img src="./assets/banners/prism-3d.webp" width="1080" height="720" alt="">
@@ -295,6 +329,7 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="关闭">×</button></form>
     <h2 id="guide-title">玩法说明</h2>
+    <h3>绒绒岛</h3><p>滑动绣片或依次点两枚相邻绣片，凑齐三个同色绣片消除。为金星打开通往袋底的路，让热气球升空。</p>
     <h3>虫虫魔方</h3>
     <p>从圆点拖到同色圆点，连线可以跨过棱边，但不能交叉。拖动空白处旋转魔方，双击端点清除连线。点暂停可以重新选关。</p>
     <h3>旋转高塔</h3>
