@@ -18,7 +18,7 @@ function game(id, title, category, subtitle, summary, guide, art, dir = 'docs/ga
 export default {
   version:1, root:'../..', id:'react-arcade', name:'每日玩', port:54143,
   repo:'React-Arcade', theme:'paper', accent:'blue', icon:'百川/橱窗/手柄.svg',
-  include:['docs/games/prism-link', 'docs/games/cylinder-tower', ...(island ? [island] : [])],
+  include:['docs/assets/banners','docs/games/prism-link', 'docs/games/cylinder-tower', ...(island ? [island] : [])],
   items:[
     ...(island ? [game('plush-isle', '绒绒岛', '三消', '星砂救援 · 60 关',
       '挪动绣片，让星砂落出吊篮，带姐姐和兔兔飞过云海。',

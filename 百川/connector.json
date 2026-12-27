@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "react-arcade",
+  "name": "React-Arcade · 游戏大厅",
+  "description": "浏览 React-Arcade 游戏大厅，选择游戏开始试玩。",
+  "project_root": "..",
+  "working_directory": ".",
+  "command": [
+    "node",
+    "../../vitro_union/lab/A_应用/x100_开发组/x411_百川/橱窗/cli.mjs",
+    "serve",
+    "百川/橱窗/site.mjs",
+    "--port",
+    "{port}"
+  ],
+  "process": {
+    "executable": "node.exe",
+    "entry": "百川/橱窗/site.mjs",
+    "entry_index": 3
+  },
+  "port": 0,
+  "path": "/"
+}
