@@ -1,8 +1,11 @@
 import {createRoot} from 'react-dom/client';
+import {installTouchGuards} from '@arcade/game-ui';
 import App from './App.tsx';
 import './fonts.css';
 import './index.css';
 
+// 禁止长按搓动时弹出文字选择放大镜与系统菜单
+installTouchGuards();
 createRoot(document.getElementById('root')!).render(<App />);
 
 // 开始画面或 3D 场景挂载后淡出 HTML 里的启动占位层

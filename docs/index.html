@@ -2,19 +2,22 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReactArcade · 游戏大厅</title>
-  <meta name="description" content="在魔方上连线，或让方块落入圆塔。棱镜连线和圆塔方块，两款开浏览器就能玩的 3D 益智游戏。">
-  <meta property="og:title" content="ReactArcade · 游戏大厅">
-  <meta property="og:description" content="棱镜连线与圆塔方块，打开浏览器即可游玩。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>每日玩</title>
+  <meta name="description" content="绒绒岛三消、虫虫魔方连线和旋转高塔消除，打开浏览器即可游玩。">
+  <meta property="og:title" content="每日玩">
+  <meta property="og:description" content="绒绒岛、虫虫魔方与旋转高塔，打开浏览器即可游玩。">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#f5f6f8">
-  <meta name="application-name" content="ReactArcade">
-  <meta name="apple-mobile-web-app-title" content="ReactArcade">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#f6f6fd">
+  <meta name="application-name" content="每日玩">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="每日玩">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/icons/favicon-16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="./manifest.webmanifest?v=2">
   <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
@@ -25,101 +28,243 @@
     }
 
     * { box-sizing: border-box; }
+    html { background: #f6f6fd; }
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       display: flex;
       flex-direction: column;
-      font: 500 16px/1.5 Jakarta, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-      background: #f5f6f8;
-      color: #16181f;
+      justify-content: safe center;
+      align-items: center;
+      background: radial-gradient(#6460ac15 1px, transparent 1.2px) center / 18px 18px,
+                  linear-gradient(135deg, #f0f3ff, #fbfaff 55%, #fff5ec);
+      color: #212444;
+      font: 500 16px/1.5 Jakarta, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
       -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
     }
-    a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-    button { background: none; border: 0; font: inherit; padding: 0; cursor: pointer; }
-    * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
-    :focus { outline: none; }
-    :is(a,button):focus-visible { color: #6174ed; }
     h1, h2, p { margin: 0; }
-    svg, img { display: block; }
-    header, main { width: min(90%, 1152px); margin-inline: auto; }
-    header, nav, nav > *, h1, h2, .details, .play, .count, footer {
-      display: flex;
-      align-items: center;
+    img, svg { display: block; pointer-events: none; }
+    a, button { font: inherit; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 3px solid #5043d2; outline-offset: 3px; }
+    header, main { width: min(91%, 1160px, max(780px, 128svh)); }
+    header, nav, nav > *, h1, footer, .meta, .play { display: flex; align-items: center; }
+    header { justify-content: space-between; padding: clamp(16px, 3.6svh, 44px) 4px; }
+    h1 { gap: 10px; font-size: clamp(24px, 2.3vw, 32px); font-weight: 900; letter-spacing: -.045em; }
+    h1 svg { width: 1.6em; transform: rotate(-9deg); filter: drop-shadow(0 3px 2px #4b35ab26); }
+    nav { gap: 12px; }
+    nav > * {
+      height: 44px;
+      min-width: 44px;
+      justify-content: center;
+      background: #ffffffde;
+      border: 1px solid #4f468213;
+      box-shadow: 0 3px 8px #4039620a;
+      border-radius: 30px;
+      gap: 7px;
+      color: #424561;
+      font-size: 14px;
+      font-weight: 700;
     }
-    header {
-      justify-content: space-between;
-      padding-block: clamp(16px, 3vh, 36px);
+    nav button { padding: 0 17px; }
+    nav svg { width: 20px; height: 20px; }
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: clamp(16px, 2vw, 26px);
     }
-    h1 { font-size: 24px; letter-spacing: -.055em; font-weight: 800; gap: 11px; }
-    h1 svg { width: 36px; }
-    nav { gap: 22px; font-size: 14px; font-weight: 650; color: #464c59; }
-    nav > * { gap: 8px; min-height: 44px; }
-    nav > *:hover, dialog a:hover { color: #455ed6; }
-    nav svg { width: 19px; height: 19px; }
-    nav::before { content: ""; width: 1px; height: 16px; background: #d5d8df; }
-    nav button { order: -1; }
-    main { margin-block: auto; padding-block: 20px; }
-    .games { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.3vw, 34px); }
-    .game-link::after { content: ""; position: absolute; inset: 0; }
-    .game:has(.game-link:focus-visible) img { transform: scale(1.025); }
-    .game .play:focus-visible { background: #455ed6; color: white; }
     .game {
       position: relative;
-      display: block;
-      min-width: 0;
-      background: white;
-      border-radius: 28px;
+      isolation: isolate;
+      container-type: inline-size;
       overflow: hidden;
-      box-shadow: 0 2px 4px #1e243409, 0 15px 42px -16px #202b4d26;
+      border-radius: clamp(24px, 2.6vw, 36px);
+      border: 4px solid white;
+      box-shadow: 0 3px 5px #3a336711, 0 13px 28px -8px #3b35612e;
+      aspect-ratio: 2.08;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .art { position: relative; overflow: hidden; background: #c5dbff; }
-    .tower .art { background: #ffdebf; }
-    .art img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; object-position: center 22%; }
-    .count {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      gap: 6px;
-      padding: 6px 12px;
-      background: #ffffffbf;
-      backdrop-filter: blur(14px);
-      border-radius: 24px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #333944;
+    .plush {
+      grid-column: 1/-1;
+      aspect-ratio: 3.04;
+      background: #70d4ef;
+      --ink: #154e42;
+      --accent: #12745e;
     }
-    .count svg { width: 16px; }
-    .details { justify-content: space-between; padding: clamp(20px, 2.2vw, 32px); gap: 12px; }
-    h2 { font-size: clamp(22px, 2vw, 30px); font-weight: 750; letter-spacing: -.03em; gap: 12px; flex-wrap: wrap; line-height: 1.25; }
-    h2 small { font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: #767c89; }
-    .details p { color: #636b78; margin-top: 9px; font-size: 15px; }
+    .prism { background: #d3dcff; --ink: #27265f; --accent: #5148d8; }
+    .tower { background: #ffdcbb; --ink: #742f11; --accent: #b9410a; }
+    .scene, .sky, .art, .balloon, .patch { position: absolute; pointer-events: none; }
+    .scene { inset: 0; z-index: -1; }
+    .sky { width: 120%; right: 0; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .balloon { width: 26%; left: 55%; bottom: 3%; filter: drop-shadow(0 8px 9px #57412525); }
+    .patch {
+      width: 5.6%;
+      aspect-ratio: 1;
+      background: url('./games/plush-isle/assets/patches-Dbh-O00g.webp') 100% 100% / 200% 200%;
+      filter: drop-shadow(0 5px 3px #89511538);
+    }
+    .star { top: 17%; left: 46%; transform: rotate(16deg); }
+    .heart { top: 64%; left: 45%; transform: rotate(22deg) scale(.83); background-position: 0 0; }
+    .art {
+      height: 100%;
+      width: 72%;
+      right: -10%;
+      bottom: 0;
+      object-fit: cover;
+      mask-image: linear-gradient(90deg, transparent, black 30%);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 30%);
+    }
+    .tower .art { width: 79%; right: -13%; object-position: center top; }
+    .info {
+      height: 100%;
+      padding-left: 8%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      color: var(--ink);
+    }
+    .plush .info { padding: 0; width: 53%; align-items: center; }
+    .game h2 { font-size: 26px; font-size: 7.6cqw; line-height: 1.2; font-weight: 900; letter-spacing: -.045em; text-shadow: 0 2px #ffffff9e; }
+    .plush h2 { width: 63%; margin-top: -1.5%; }
+    .plush h2 img { width: 100%; filter: drop-shadow(0 4px 2px #643b2224); }
+    .game-link::after { position: absolute; inset: 0; content: ""; }
+    .game-link:focus-visible { outline: none; }
+    .game:has(.game-link:focus-visible) { outline: 3px solid #5043d2; outline-offset: 3px; }
+    .meta { font-size: clamp(13px, 3.1cqw, 17px); font-weight: 700; gap: .7em; margin: 2cqw 0 5cqw; }
+    .meta span { display: flex; align-items: center; gap: .7em; }
+    .meta span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .6; }
+    .plush .meta { font-size: clamp(14px, 1.6cqw, 18px); margin: 1cqw 0 1.8cqw; text-shadow: 0 0 5px white, 0 1px 2px white; }
     .play {
       position: relative;
-      background: #191b22;
-      color: white;
-      border-radius: 32px;
-      padding: 14px 22px;
-      font-weight: 600;
-      font-size: 15px;
-      gap: 9px;
-      white-space: nowrap;
-    }
-    .play svg { width: 16px; }
-    @media (hover:hover) {
-      .game:hover .play { background: #374053; }
-    }
-    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-      .game, .art img, .play { transition: transform .4s ease, background-color .2s; }
-      .game:hover { transform: translateY(-4px); }
-      .game:hover img { transform: scale(1.025); }
-    }
-    footer { justify-content: center; padding: 28px 0 36px; color: #69707e; gap: 8px; font-size: 13px; }
-    footer svg { width: 16px; }
-    dialog {
+      justify-content: center;
+      gap: .55em;
+      min-height: 44px;
+      padding: .78em 1.65em;
+      color: var(--accent);
       background: white;
+      border-radius: 60px;
+      font-size: clamp(14px, 3.2cqw, 18px);
+      font-weight: 800;
+      line-height: 1.25;
+      box-shadow: 0 4px 0 #ffffff95, 0 8px 14px #3624511f;
+    }
+    .plush .play { font-size: clamp(16px, 1.8cqw, 20px); padding-inline: 2.2em; }
+    .play svg { width: .95em; }
+    footer { gap: 7px; color: #70728a; padding-block: clamp(22px, 4svh, 42px); font-size: 13px; }
+    footer svg { width: 16px; }
+    /* 竖向平板给角色和两张 3D 封面留出额外高度。 */
+    @media (min-width: 540px) and (max-aspect-ratio: 1/1) {
+      .game { aspect-ratio: 1.52; }
+      .plush { aspect-ratio: 1.76; }
+      .plush .info { width: 54%; }
+      .plush h2 { width: 95%; }
+      .plush .meta { font-size: clamp(14px, 2.6cqw, 22px); margin: 2cqw 0 3cqw; }
+      .plush .play { font-size: clamp(15px, 2.6cqw, 22px); }
+      .balloon { height: 98%; width: auto; left: 54%; top: -1%; bottom: auto; }
+      .star { top: 9%; left: 41%; width: 8%; }
+      .heart { top: 80%; left: 51%; }
+      .sky { width: 120%; object-position: center 60%; }
+      .art, .tower .art { height: 80%; width: 86%; right: -16%; bottom: 8%; }
+      .art { mask-image: linear-gradient(90deg, transparent, black 27%), linear-gradient(transparent, black 10%, black 90%, transparent); mask-composite: intersect; }
+      .tower .art { height: 93%; bottom: 0; right: -15%; mask-image: linear-gradient(90deg, transparent, black 25%), linear-gradient(transparent, black 10%); }
+      .info { padding-left: 6%; }
+      .game h2 { font-size: 8.5cqw; }
+      .meta { margin: 3cqw 0 8cqw; font-size: max(12px, 3.7cqw); }
+    }
+    @media (min-width: 540px) and (max-aspect-ratio: 1/1) and (min-aspect-ratio: 9/10) {
+      header, main { width: 84%; }
+      header, footer { padding-block: 14px; }
+    }
+    @container (max-width: 290px) {
+      .game:not(.plush) .play { font-size: 13px; padding-inline: .9em; }
+      .game:not(.plush) .meta { gap: .4em; font-size: 12px; }
+      .game:not(.plush) .meta span { gap: .4em; }
+    }
+    @media (min-width: 540px) and (max-width: 719px) and (orientation: portrait) {
+      .art, .tower .art { right: -19%; width: 82%; }
+      .prism .art { height: 74%; bottom: 12%; }
+      .tower .art { height: 80%; }
+    }
+    /* 窄屏单列，封面标题与插画分别定位。 */
+    @media (max-width: 539px) {
+      header, main { width: min(92%, 560px); }
+      header { padding: clamp(10px, 2.5svh, 26px) 2px; }
+      h1 { gap: 7px; font-size: 22px; }
+      nav { gap: 7px; }
+      nav button { padding: 0 12px; font-size: 13px; gap: 5px; }
+      main { grid-template-columns: 1fr; gap: clamp(12px, 1.9svh, 20px); }
+      .game { border-width: 3px; aspect-ratio: 2.12; }
+      .plush { aspect-ratio: 1.32; }
+      .plush .info { width: 55%; }
+      .plush h2 { width: 100%; }
+      .plush .meta { font-size: clamp(13px, 3.7cqw, 17px); margin: 3cqw 0 5cqw; }
+      .plush .play { font-size: clamp(14px, 4cqw, 18px); padding-inline: 1.55em; }
+      .sky { width: 100%; object-position: 72% 50%; }
+      .balloon { width: 48%; left: 51%; top: -1%; bottom: auto; }
+      .patch { width: 9%; }
+      .star { left: 39%; top: 6%; }
+      .heart { left: 53%; top: 76%; }
+      footer { padding-block: 20px; font-size: 12px; }
+    }
+    /* 短横屏让三款游戏同时可见，左右并排。 */
+    @media (orientation: landscape) and (max-height: 540px) and (min-width: 540px),
+           (orientation: landscape) and (min-width: 540px) and (max-width: 719px) {
+      header, main { width: min(94%, max(500px, 205svh - 182px)); }
+      header { padding-block: 6px 10px; }
+      h1 { font-size: 21px; }
+      main { grid-template-columns: 1.05fr 1fr; gap: 12px; }
+      .game { border-width: 2px; border-radius: 20px; aspect-ratio: 2.26; }
+      .plush { grid-column: 1; grid-row: 1/3; aspect-ratio: auto; }
+      .plush .info { width: 51%; }
+      .sky { width: 100%; object-position: 60% center; }
+      .plush h2 { width: 100%; }
+      .plush .meta { font-size: 13px; margin: 2cqw 0 4cqw; }
+      .balloon { width: 50%; left: 50%; top: -1%; bottom: auto; }
+      .patch { width: 9%; }
+      .star { left: 36%; top: 6%; }
+      .heart { left: 54%; top: 80%; }
+      .game .play { font-size: clamp(13px, 4cqw, 17px); padding-inline: 1.3em; }
+      .meta { margin: 1cqw 0 2cqw; font-size: clamp(12px, 3.6cqw, 16px); }
+      .info { padding-left: 6%; }
+      footer { padding: 6px; font-size: 12px; }
+      .art { width: 66%; right: -7%; }
+      .tower .art { width: 70%; right: -9%; }
+    }
+    @media (max-height: 700px) and (max-width: 539px) {
+      header { padding-block: 8px 12px; }
+      .plush { aspect-ratio: 1.63; }
+      .star { top: 5%; left: 44%; }
+      .heart { top: 75%; left: 51%; }
+      .balloon { top: -12%; }
+      .plush .meta { margin: 1.5cqw 0 3cqw; }
+      .game:not(.plush) { aspect-ratio: 2.23; }
+      .sky { width: 124%; object-position: 50% 60%; }
+      footer { padding-block: 8px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .game, .play, .art, nav > * { transition: transform .28s ease, box-shadow .28s ease, color .28s ease; }
+      @keyframes drift { to { transform: translateY(-1.8%); } }
+      .balloon { animation: drift 3s ease-in-out infinite alternate; }
+    }
+    @media (hover: hover) {
+      .game:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -8px #3b356148; }
+      .game:hover .art { transform: scale(1.035); }
+      .play:hover, nav > *:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #ffffffad, 0 10px 20px #36245129; }
+    }
+    .play:active, nav > *:active { transform: translateY(2px); box-shadow: 0 1px 2px #3624511f; }
+    @media (min-width: 720px) and (min-aspect-ratio: 1/1) and (max-height: 660px) and (min-height: 541px) {
+      header { padding-block: 10px; }
+      footer { padding-block: 12px; }
+      main { gap: 16px; }
+    }
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog {
+      background: #fafaff;
       color: #16181f;
       width: min(460px, 92vw);
       max-height: 88vh;
@@ -130,75 +275,11 @@
       overscroll-behavior: contain;
     }
     dialog::backdrop { background: #0e152465; backdrop-filter: blur(6px); }
-    dialog button { float: right; width: 40px; height: 40px; border-radius: 50%; background: #f1f3f6; font-size: 24px; }
+    dialog button { position: sticky; top: 0; float: right; width: 44px; height: 44px; border-radius: 50%; background: #f1f3f6; font-size: 24px; }
     dialog h2 { font-size: 23px; line-height: 40px; }
-    dialog h3 { margin-bottom: 6px; font-size: 17px; }
+    dialog h3 { color: #5148d8; margin-bottom: 6px; font-size: 17px; }
     dialog p { font-weight: 400; color: #555d6b; line-height: 1.8; font-size: 15px; }
     dialog a { display: inline-block; font-size: 13px; margin: 18px 18px 0 0; color: #424ca1; }
-    @media (max-width: 1080px) {
-      .details { padding: 20px; }
-      .details p { font-size: 13px; }
-      .play { font-size: 14px; padding: 12px 16px; }
-      h2 { gap: 6px 10px; }
-      h2 small { font-size: 13px; }
-    }
-    @media (max-width: 900px), (max-height: 580px) {
-      header { padding-block: 12px; }
-      .details { padding: 16px; }
-      .details p { display: none; }
-      h2 { flex-direction: column; align-items: flex-start; font-size: 20px; gap: 4px; }
-      .game { border-radius: 20px; }
-      .count { bottom: 12px; left: 12px; padding: 4px 9px; font-size: 12px; }
-      footer { padding: 12px 0 20px; }
-    }
-    @media (max-width: 680px) {
-      h1 { font-size: 18px; gap: 7px; }
-      h1 svg { width: 27px; }
-      nav { gap: 14px; font-size: 13px; }
-      nav > * { gap: 5px; }
-      nav::before, nav a span { display: none; }
-      nav a { min-width: 30px; justify-content: center; }
-      .games { gap: 14px; }
-      .play { padding: 11px 14px; gap: 5px; }
-      .details { padding: 13px 16px; }
-      footer { font-size: 12px; }
-    }
-    @media (max-width: 680px) and (orientation:portrait), (max-width: 479px) {
-      main { width: min(90%, 46svh, 450px); min-width: min(90%, 280px); padding-block: 6px 12px; }
-      .games { grid-template-columns: 1fr; gap: 18px; }
-      .art img { aspect-ratio: 1.56; }
-    }
-    @media (max-width: 479px) and (max-height: 680px) {
-      header { padding-block: 4px; }
-      footer { padding: 4px 0 8px; }
-      .art img { aspect-ratio: 1.66; }
-      .details { padding-block: 10px; }
-      .games { gap: 12px; }
-      h2 { font-size: 18px; gap: 2px; }
-      h2 small { font-size: 12px; }
-    }
-    @media (max-width: 479px) and (max-height: 550px) {
-      main { width: 90%; }
-      .game { display: grid; grid-template-columns: 52% 48%; }
-      .art img { height: 100%; }
-      .count { display: none; }
-      .details { flex-direction: column; padding: 12px 6px; }
-      h2 { align-items: center; }
-    }
-    @media (orientation:landscape) and (max-height: 640px) and (min-width: 480px) {
-      header { padding-block: 4px; }
-      main { width: min(92%, 172svh); padding-block: 6px; }
-      .art img { aspect-ratio: 1.64; }
-      .details { padding: 10px 14px; }
-      h2 { font-size: 18px; }
-      h2 small { font-size: 12px; }
-      .play { font-size: 13px; padding: 10px 12px; }
-      footer { padding: 10px 0; }
-    }
-    @media (orientation:landscape) and (max-width: 640px) and (min-width: 480px) {
-      .play { font-size: 0; gap: 0; padding: 12px; }
-      .count { left: 6px; bottom: 6px; font-size: 10px; }
-    }
   </style>
   <!-- 访问统计脚本在页面 load 之后动态注入：jsDelivr 在中国大陆常被 DNS 污染，若直接写在页面里会把 load 事件拖住，浏览器一直转圈。 -->
   <script>
@@ -213,12 +294,13 @@
 <body>
   <header>
     <h1>
-      <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
-        <path d="M18 2a4 4 0 0 1 4 0l14 8-16 9L4 10z"/>
-        <path d="M2.5 12.8 18.4 22v16L4.5 30a4 4 0 0 1-2-3.5z" fill="#5365ed"/>
-        <path d="M37.5 12.8 21.6 22v16l13.9-8a4 4 0 0 0 2-3.5z" fill="#8a9bff"/>
+      <svg viewBox="0 0 52 42" aria-hidden="true">
+        <path fill="#4133ab" d="M15 6h22c8 0 11 9 14 24 2 11-9 14-15 6l-4-5H20l-4 5C10 44-1 41 1 30 4 15 7 6 15 6Z"/>
+        <path fill="#7363f6" d="M15 2h22c8 0 11 9 14 24 2 11-9 14-15 6l-4-5H20l-4 5C10 40-1 37 1 26 4 11 7 2 15 2Z"/>
+        <path stroke="white" stroke-width="4" stroke-linecap="round" d="M10 16h10m-5-5v10"/>
+        <circle cx="34" cy="19" r="3.2" fill="white"/><circle cx="41" cy="12" r="3.2" fill="#ffdc73"/>
       </svg>
-      React Arcade
+      每日玩
     </h1>
     <nav aria-label="游戏信息">
       <button type="button" aria-haspopup="dialog" onclick="document.getElementById('guide').showModal()">
@@ -231,55 +313,52 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 .5C5.4.5 0 5.9 0 12.5c0 5.3 3.44 9.79 8.2 11.39.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.29c0 .32.21.69.82.58A12 12 0 0 0 24 12.5C24 5.9 18.6.5 12 .5Z"/>
         </svg>
-        <span>GitHub</span>
+
       </a>
     </nav>
   </header>
-  <main>
-    <div class="games">
-      <article class="game prism">
-        <div class="art">
-          <img src="./assets/banners/prism-3d.webp" width="1080" height="720" alt="">
-          <span class="count">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-              <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
-            </svg>
-            32 关
-          </span>
-        </div>
-        <div class="details">
-          <div>
-            <h2><a class="game-link" href="./games/prism-link/">棱镜连线</a><small>Prism Link</small></h2>
-            <p>旋转魔方，跨越棱边连接同色端点。</p>
-          </div>
-          <a class="play" aria-label="立即游玩棱镜连线" href="./games/prism-link/?autostart=1">
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 4a2 2 0 0 1 3-1.73l10 6a2 2 0 0 1 0 3.46l-10 6A2 2 0 0 1 4 16z"/></svg>
-            立即游玩
-          </a>
-        </div>
-      </article>
-      <article class="game tower">
-        <div class="art">
-          <img src="./assets/banners/tower-3d.webp" width="1080" height="720" alt="">
-          <span class="count">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-              <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
-            </svg>
-            13 关
-          </span>
-        </div>
-        <div class="details">
-          <div>
-            <h2><a class="game-link" href="./games/cylinder-tower/">圆塔方块</a><small>Cylinder Tower</small></h2>
-            <p>转动圆塔，填满整圈砖块即可消除。</p>
-          </div>
-          <a class="play" aria-label="立即游玩圆塔方块" href="./games/cylinder-tower/?autostart=1">
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 4a2 2 0 0 1 3-1.73l10 6a2 2 0 0 1 0 3.46l-10 6A2 2 0 0 1 4 16z"/></svg>
-            立即游玩
-          </a>
-        </div>
-      </article>
-    </div>
+  <main aria-label="游戏大厅">
+    <article class="game plush">
+      <div class="scene" aria-hidden="true">
+        <img class="sky" src="./games/plush-isle/assets/sky-BAcxIOK_.webp" alt="">
+        <img class="balloon" src="./games/plush-isle/assets/balloon-BySJmDyV.webp" alt="">
+        <i class="patch star"></i><i class="patch heart"></i>
+      </div>
+      <div class="info">
+        <h2><a class="game-link" href="./games/plush-isle/"><img src="./games/plush-isle/assets/logo-D6bKWxAv.webp" alt="绒绒岛 · 星砂救援"></a></h2>
+        <p class="meta">冒险三消<span>60 关</span></p>
+        <a class="play" href="./games/plush-isle/?autostart=1" aria-label="立即游玩绒绒岛">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4a2 2 0 0 1 3-1.73l11 6a2 2 0 0 1 0 3.46l-11 6A2 2 0 0 1 3 16z"/></svg>
+          立即游玩
+        </a>
+      </div>
+    </article>
+    <article class="game prism">
+      <div class="scene" aria-hidden="true">
+        <img class="art" src="./assets/banners/prism-3d.webp" alt="">
+      </div>
+      <div class="info">
+        <h2><a class="game-link" href="./games/prism-link/">虫虫魔方</a></h2>
+        <p class="meta">空间连线<span>32 关</span></p>
+        <a class="play" href="./games/prism-link/?autostart=1" aria-label="立即游玩虫虫魔方">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4a2 2 0 0 1 3-1.73l11 6a2 2 0 0 1 0 3.46l-11 6A2 2 0 0 1 3 16z"/></svg>
+          立即游玩
+        </a>
+      </div>
+    </article>
+    <article class="game tower">
+      <div class="scene" aria-hidden="true">
+        <img class="art" src="./assets/banners/tower-3d.webp" alt="">
+      </div>
+      <div class="info">
+        <h2><a class="game-link" href="./games/cylinder-tower/">旋转高塔</a></h2>
+        <p class="meta">方块消除<span>13 关</span></p>
+        <a class="play" href="./games/cylinder-tower/?autostart=1" aria-label="立即游玩旋转高塔">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4a2 2 0 0 1 3-1.73l11 6a2 2 0 0 1 0 3.46l-11 6A2 2 0 0 1 3 16z"/></svg>
+          立即游玩
+        </a>
+      </div>
+    </article>
   </main>
   <footer>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -290,9 +369,12 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="关闭">×</button></form>
     <h2 id="guide-title">玩法说明</h2>
-    <h3>棱镜连线</h3>
+    <p>点封面进入游戏首页，点「立即游玩」直接开局。</p>
+    <h3>绒绒岛</h3>
+    <p>滑动绣片或依次点两枚相邻绣片，凑齐三个同色绣片消除。为金星打开通往袋底的路，让热气球升空。</p>
+    <h3>虫虫魔方</h3>
     <p>从圆点拖到同色圆点，连线可以跨过棱边，但不能交叉。拖动空白处旋转魔方，双击端点清除连线。点暂停可以重新选关。</p>
-    <h3>圆塔方块</h3>
+    <h3>旋转高塔</h3>
     <p>左右滑动转塔，点按旋转方块，向下滑动瞬降。填满一圈就能消除。用键盘时，按左右键转塔，上键旋转，下键加速，空格瞬降。</p>
     <a href="https://github.com/SiliconYC/React-Arcade/blob/dev/README.md" target="_blank" rel="noopener noreferrer">项目说明 ↗</a>
     <a href="https://github.com/SiliconYC/React-Arcade/blob/dev/LICENSE" target="_blank" rel="noopener noreferrer">MIT License ↗</a>

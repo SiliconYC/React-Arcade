@@ -26,7 +26,7 @@
 .cube-layout {
   display: grid;
   grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
-  padding: clamp(10px, 2vmin, 24px);
+  padding: max(clamp(10px, 2vmin, 24px), env(safe-area-inset-top)) max(clamp(10px, 2vmin, 24px), env(safe-area-inset-right)) max(clamp(10px, 2vmin, 24px), env(safe-area-inset-bottom)) max(clamp(10px, 2vmin, 24px), env(safe-area-inset-left));
 }
 .cube-stage { grid-area: 2 / 1; }
 .cube-hud { display: contents; }

@@ -5,6 +5,7 @@ import { SpecialGuideModal } from './components/SpecialGuideModal';
 import { StartScreen, StatusPanel, formatDuration } from '@arcade/game-ui';
 import { TowerAudioEngine } from './game/audio';
 import { CylindricalTowerEngine } from './game/engine';
+import { TowerGesture } from './game/gesture';
 import { CAMPAIGN_LEVELS } from './game/levels';
 import { loadProgress, saveProgress, type PlayerProgress } from './game/storage';
 import { TowerSceneController } from './game/TowerSceneController';
@@ -72,6 +73,7 @@ export default function App() {
   // Stable simulation & renderer instances (never torn down on HUD re-render)
   const audioRef = useRef<TowerAudioEngine | null>(null);
   const engineRef = useRef<CylindricalTowerEngine | null>(null);
+  const gesture = useRef<TowerGesture | null>(null);
   const sceneRef = useRef<TowerSceneController | null>(null);
 
   if (!audioRef.current) {
@@ -103,7 +105,6 @@ export default function App() {
   // Persist progress whenever it updates
   useEffect(() => {
     saveProgress(progress);
-    audioRef.current?.setMuted(progress.muted);
   }, [progress]);
 
   // Helper to commit end-of-run progress and open victory/defeat modal
@@ -173,11 +174,19 @@ export default function App() {
     });
 
     engine.setCallbacks({
+      getDropPreview: () => gesture.current?.previewRows ?? 0,
       onRowCleared: (ev) => controller.spawnRowClearExplosion(ev),
-      onPieceLocked: (ev) => controller.spawnLockImpact(ev),
+      onPieceLocked: (ev) => {
+        gesture.current = null;
+        controller.spawnLockImpact(ev);
+      },
       onSpecialTrigger: (ev) => controller.spawnSpecialEffect(ev),
       onRotateTower: () => audio.playRotateTower(),
       onRotatePiece: () => audio.playRotatePiece(),
+      onHold: () => {
+        gesture.current = null;
+        audio.playHold();
+      },
       onGameOver: (summary) => gameOverCbRef.current(summary),
     });
 
@@ -200,6 +209,7 @@ export default function App() {
       const engine = engineRef.current;
       if (!engine) return;
 
+      gesture.current = null;
       engine.reset(level, {
         stageIndex: stageIdx,
         isCustomLevel: custom,
@@ -227,6 +237,7 @@ export default function App() {
   );
 
   const handleDismissGuide = useCallback(() => {
+    audioRef.current?.unlock();
     const onboardingKind = activeLevel.onboarding?.kind;
     setGuideOpen(false);
     if (onboardingKind) {
@@ -266,6 +277,7 @@ export default function App() {
       setHud(engineRef.current!.getHudSnapshot());
       setMode('paused');
     } else if (modeRef.current === 'paused') {
+      audioRef.current?.unlock();
       (document.activeElement as HTMLElement | null)?.blur?.();
       document.body.dataset.state = 'playing';
       setMode('playing');
@@ -273,7 +285,10 @@ export default function App() {
   }, []);
 
   const handleToggleMute = useCallback(() => {
-    setProgress((prev) => ({ ...prev, muted: !prev.muted }));
+    const muted = !progressRef.current.muted;
+    audioRef.current?.setMuted(muted);
+    if (!muted) audioRef.current?.unlock();
+    setProgress((prev) => ({ ...prev, muted }));
   }, []);
 
   const handleSelectCampaignLevel = useCallback(
@@ -323,6 +338,7 @@ export default function App() {
     };
 
     const releaseAll = () => {
+      gesture.current = null;
       heldKeys.clear();
       clearHorizontalRepeat();
       engineRef.current?.setSoftDrop(false);
@@ -463,7 +479,7 @@ export default function App() {
       if (code === 'Space') {
         e.preventDefault();
         if (!e.repeat) {
-          engineRef.current?.hardDrop();
+          engineRef.current?.startHardDrop();
         }
       }
     };
@@ -492,6 +508,7 @@ export default function App() {
     };
 
     const onVisibilityChange = () => {
+      audioRef.current?.setHidden(document.hidden);
       if (document.hidden) releaseAll();
     };
 
@@ -509,56 +526,40 @@ export default function App() {
     };
   }, [handleStartFromTitle, handlePauseToggle, handleRestartCurrent, handleToggleMute, handleDismissGuide]);
 
-  // Pointer drag-to-rotate tower & tap-to-rotate-piece directly on the 3D canvas
-  const dragStateRef = useRef<{
-    active: boolean;
-    startX: number;
-    startY: number;
-    accumX: number;
-    moved: boolean;
-  }>({ active: false, startX: 0, startY: 0, accumX: 0, moved: false });
+  const canPlay = mode === 'playing' && !guideOpen && !levelDrawerOpen;
+  useEffect(() => {
+    if (!canPlay) gesture.current = null;
+    audioRef.current?.setPlaying(canPlay);
+  }, [canPlay]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    audio?.setHidden(document.hidden);
+    return () => audio?.dispose();
+  }, []);
 
   const handleCanvasPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (mode !== 'playing' || guideOpen) return;
+    if (!canPlay || gesture.current || !e.isPrimary || e.button !== 0) return;
     audioRef.current?.unlock();
-    dragStateRef.current = {
-      active: true,
-      startX: e.clientX,
-      startY: e.clientY,
-      accumX: 0,
-      moved: false,
-    };
+    gesture.current = new TowerGesture(e);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  const handleCanvasPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (mode !== 'playing' || !dragStateRef.current.active) return;
-
-    const dx = e.clientX - dragStateRef.current.startX;
-    dragStateRef.current.startX = e.clientX;
-    dragStateRef.current.accumX += dx;
-
-    const stepPx = 28;
-    while (Math.abs(dragStateRef.current.accumX) >= stepPx) {
-      const dir = dragStateRef.current.accumX > 0 ? -1 : 1;
-      dragStateRef.current.accumX -= Math.sign(dragStateRef.current.accumX) * stepPx;
-      dragStateRef.current.moved = true;
-      engineRef.current?.moveHorizontal(dir);
-    }
+  const cancelGesture = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (gesture.current?.owns(e)) gesture.current = null;
   };
 
-  const handleCanvasPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragStateRef.current.active) return;
-    const wasTap = !dragStateRef.current.moved && Math.abs(e.clientY - dragStateRef.current.startY) < 18;
-    const wasFastDownSwipe =
-      !dragStateRef.current.moved && e.clientY - dragStateRef.current.startY > 56;
-    dragStateRef.current.active = false;
+  const handleCanvasPointer = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!canPlay || !gesture.current?.owns(e)) return;
+    const ending = e.type === 'pointerup';
+    const action = gesture.current.update(e, ending);
+    if (ending) gesture.current = null;
 
-    if (mode === 'playing') {
-      if (wasFastDownSwipe) {
-        engineRef.current?.hardDrop();
-      } else if (wasTap) {
-        engineRef.current?.rotatePiece(1);
+    if (action === 'drop') engineRef.current?.startHardDrop();
+    else if (action === 'rotate') engineRef.current?.rotatePiece(1);
+    else if (typeof action === 'number') {
+      for (let i = 0; i < Math.abs(action); i++) {
+        engineRef.current?.moveHorizontal(Math.sign(action));
       }
     }
   };
@@ -576,29 +577,29 @@ export default function App() {
     !isCustomLevel && selectedStageIdx >= 0 && selectedStageIdx + 1 < CAMPAIGN_LEVELS.length;
 
   return (
-    <main className="tower-layout relative h-full w-full overflow-hidden bg-[#175bb2]">
+    <main onPointerUpCapture={() => { if (canPlay) audioRef.current?.unlock(); }}
+      className="tower-layout relative h-full w-full overflow-hidden bg-[#175bb2]">
       {/* Isolated WebGL Canvas Mount — never unmounts on HUD state updates */}
       <div
         ref={canvasMountRef}
         data-testid="tower-canvas"
         onPointerDown={handleCanvasPointerDown}
-        onPointerMove={handleCanvasPointerMove}
-        onPointerUp={handleCanvasPointerUp}
-        onPointerCancel={() => {
-          dragStateRef.current.active = false;
-        }}
+        onPointerMove={handleCanvasPointer}
+        onPointerUp={handleCanvasPointer}
+        onPointerCancel={cancelGesture}
+        onLostPointerCapture={cancelGesture}
         className="tower-stage absolute inset-0 h-full w-full touch-none cursor-grab active:cursor-grabbing"
       />
 
       {/* Title Screen */}
       {mode === 'title' && (
         <StartScreen {...menu}
-          title="圆塔方块"
+          title="旋转高塔"
           cover={import.meta.env.DEV ? '/tower-3d.webp' : '../../assets/banners/tower-3d.webp'}
           completed={CAMPAIGN_LEVELS.filter(l => progress.clearedLevelIds.includes(l.id)).length}
           total={CAMPAIGN_LEVELS.length}
           rules={[
-            '左右滑动转塔，点按旋转方块，下滑瞬降。',
+            '左右滑动转塔，点按旋转方块，快速向下甩落，途中可改向转塔。',
             '填满一圈即可消除。完成目标圈数过关，堆到红线则失败。',
             '点「暂存」收起当前方块，下次可换回来。',
           ]}
@@ -623,7 +624,7 @@ export default function App() {
           onMoveLeft={() => engineRef.current?.moveHorizontal(-1)}
           onMoveRight={() => engineRef.current?.moveHorizontal(1)}
           onRotate={() => engineRef.current?.rotatePiece(1)}
-          onHardDrop={() => engineRef.current?.hardDrop()}
+          onHardDrop={() => engineRef.current?.startHardDrop()}
           onHold={() => engineRef.current?.holdActivePiece()}
           onSoftDropStart={() => engineRef.current?.setSoftDrop(true)}
           onSoftDropEnd={() => engineRef.current?.setSoftDrop(false)}
@@ -646,7 +647,7 @@ export default function App() {
           stats={runSummary?.outcome === 'defeat'
             ? { 消除圈数: runSummary.clearedRows + '/' + runSummary.targetRows, 得分: runSummary.score, 最高分: runSummary.bestScore }
             : { 用时: formatDuration(runSummary?.elapsedSec ?? hud.elapsedSec), 得分: runSummary?.score ?? hud.score, 最高连消: runSummary?.maxCombo ?? hud.maxCombo }}
-          tip={mode === 'paused' ? '左右滑动转塔，点按旋转方块，下滑瞬降。填满一圈就能消除。'
+          tip={mode === 'paused' ? '左右滑动转塔，点按旋转方块，快速向下甩落，途中可改向转塔。填满一圈就能消除。'
             : runSummary?.outcome === 'defeat' ? '方块堆到了红线。最后速度为 ' + runSummary.finalSpeed + '。' : undefined}
           onResume={mode === 'paused' ? handlePauseToggle : undefined}
           onRestart={handleRestartCurrent}

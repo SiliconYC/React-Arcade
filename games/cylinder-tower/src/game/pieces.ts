@@ -92,7 +92,9 @@ export function getPieceCells(type: PieceType, rotation: number): CellOffset[] {
 
 /**
  * Wall-kick offsets tried in order when rotating near carved channel walls.
- * Includes horizontal shifts around the cylinder and slight upward kicks.
+ * Only horizontal shifts around the cylinder are allowed: rotation must never
+ * change the piece's height, otherwise rapid taps can keep it hovering in mid-air.
+ * If none of these fit, the rotation simply fails and the piece keeps falling.
  */
 export const ROTATION_KICKS: CellOffset[] = [
   { dc: 0, dr: 0 },
@@ -100,10 +102,6 @@ export const ROTATION_KICKS: CellOffset[] = [
   { dc: 1, dr: 0 },
   { dc: -2, dr: 0 },
   { dc: 2, dr: 0 },
-  { dc: 0, dr: 1 },
-  { dc: -1, dr: 1 },
-  { dc: 1, dr: 1 },
-  { dc: 0, dr: -1 },
 ];
 
 export const ALL_PIECE_TYPES: PieceType[] = [

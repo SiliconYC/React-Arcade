@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "reactarcade-3808f"
+  },
+  "targets": {
+    "reactarcade-3808f": {
+      "hosting": {
+        "react-arcade": [
+          "reactarcade-3808f"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

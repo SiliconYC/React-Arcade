@@ -1,9 +1,4 @@
 图标素材来源 / Icon credits
 ====================
 
-本目录中的 PNG 图标由 Twemoji 图形（U+1F9F1 砖块）渲染而来，背景渐变为本项目添加：
-
-- 来源：Twemoji — https://github.com/jdecked/twemoji
-- 版权：Copyright 2020 Twitter, Inc and other contributors
-- 授权：Creative Commons Attribution 4.0 International (CC-BY 4.0)
-  https://creativecommons.org/licenses/by/4.0/
+本目录中的图标为本项目自有素材：icon-512.png 为 512×512 源图，其余尺寸（192、180、32、16）由源图缩放生成。

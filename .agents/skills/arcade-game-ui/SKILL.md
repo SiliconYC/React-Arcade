@@ -1,6 +1,6 @@
 ---
 name: arcade-game-ui
-description: 在 React-Arcade 工作区新增游戏、接入或修改游戏公共界面时使用。涵盖 @arcade/game-ui 的开始、选关、暂停、结算和手机底部五键栏 GameDock，适用于统一触控布局和验证跨游戏一致性。
+description: 在每日玩工作区新增游戏、接入或修改游戏公共界面时使用。涵盖 @arcade/game-ui 的开始、选关、暂停、结算和手机底部五键栏 GameDock，适用于统一触控布局和验证跨游戏一致性。
 ---
 
 # 接入游戏公共界面
@@ -12,10 +12,11 @@ description: 在 React-Arcade 工作区新增游戏、接入或修改游戏公�
 - 在游戏的 `package.json` 中声明 `"@arcade/game-ui": "workspace:*"`，在根目录执行 `pnpm install`。包直接导出 TSX，由各游戏的 Vite 编译，样式随入口导入。沿用仓库的 React 19、Tailwind 4 基础样式和本地字体。
 - 使用铺满视口的 `<main>` 作为游戏根节点，公共颜色和毛玻璃变量在此继承。新游戏可以用自己的类覆盖 `--mist`、`--action` 来适配封面。保留对局按键的统一高亮。画布、相机和关卡状态由游戏自己管理。
 - 橱窗卡片进入开始画面，`?autostart=1` 直接开局。大厅相对链接为 `../../`，对应 `docs/games/<游戏目录>/`。保持子路径发布、资源本地化和已有分包策略。
+- 在 `main.tsx` 入口调用一次 `installTouchGuards()`（来自 `@arcade/game-ui`）：配合 `ui.css` 的 `user-select: none` / `-webkit-touch-callout: none`，屏蔽 iOS / Android 长按搓动时的文字选择、放大镜与系统菜单；按钮、链接、输入框和 `.ui-start` / `.ui-panel` 滚动面板不受影响。
 
 ## 底部五键栏
 
-直接渲染 `GameDock`。它生成五个纯图标按钮，手机竖屏居中排列，短横屏自动分为左二右三。容器由游戏放在底部，预留安全区和操作高度。下面的示例可放在游戏的 `main` 中，父组件传入实际操作。
+直接渲染 `GameDock`。它生成五个纯图标按钮，手机竖屏居中排列，短横屏自动分为左二右三。容器由游戏放在底部，预留安全区和操作高度。下面的示例可放在游戏的 `main` 中，父组件传入实际操作。五键栏不是必选项：按游戏在 HUD 里用开关控制是否渲染（虫虫魔方开启；旋转高塔 `SHOW_DOCK = false` 关闭）。关闭时同步撤掉为该栏预留的底部空间（旋转高塔的 `--hud-bottom` 随 `.has-dock` 生效），让画面用满整屏。
 
 ```tsx
 import { GameDock, GameIcon, type DockActions } from '@arcade/game-ui';
@@ -61,4 +62,4 @@ export function PlayControls({ move, rotate, setFast, drop, canDrop }: Controls)
 
 运行 `pnpm -r lint`、`pnpm -r test`、`pnpm -r build`。用 `node docs/server.js` 预览构建产物。以手机竖屏为主，至少对比小屏、常用竖屏和短横屏，例如 320×568、390×844、568×320。
 
-对照圆塔方块检查五键的数量、坐标、图标线宽、选中态和至少 44×44 CSS 像素的触控范围。实际点击每个键，检查长按释放、取消、暂停恢复、末关重玩及返回大厅。确认手势不被透明层拦截，游戏不依赖外部资源。
+对照旋转高塔检查五键的数量、坐标、图标线宽、选中态和至少 44×44 CSS 像素的触控范围。实际点击每个键，检查长按释放、取消、暂停恢复、末关重玩及返回大厅。确认手势不被透明层拦截，游戏不依赖外部资源。

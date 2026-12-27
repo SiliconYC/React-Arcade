@@ -111,8 +111,8 @@ main {
     mask-image: linear-gradient(transparent, black 6%, black 76%, transparent);
   }
   .ui-hero a, .ui-hero .ui-icon { top: max(16px, env(safe-area-inset-top)); }
-  .ui-hero a { left: 16px; font-size: 14px; }
-  .ui-hero .ui-icon { right: 16px; }
+  .ui-hero a { left: max(16px, env(safe-area-inset-left)); font-size: 14px; }
+  .ui-hero .ui-icon { right: max(16px, env(safe-area-inset-right)); }
   .ui-copy {
     margin: 0 12px max(16px, env(safe-area-inset-bottom));
     border-radius: 30px;
@@ -129,6 +129,15 @@ main {
 }
 @media (max-width: 680px), (max-height: 540px) {
   main.cube-layout, main .tower-hud { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+/* iOS Safari 标签页内底部地址栏悬浮在内容之上：给底部控件与开始画面让出空间；主屏幕独立全屏（standalone）不需要。 */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) and (max-width: 680px) and (orientation: portrait) {
+    .ui-start .ui-copy { margin-bottom: calc(env(safe-area-inset-bottom) + 52px); }
+  }
+  @media (display-mode: browser) and (max-width: 680px), (display-mode: browser) and (max-height: 500px) {
+    main.cube-layout { padding-bottom: calc(env(safe-area-inset-bottom) + 52px); }
+  }
 }
 @media (max-width: 355px) {
   .ui-choices button { min-width: 50px; }

@@ -1098,7 +1098,8 @@ export class TowerSceneController {
     if (this.mode !== 'title' && this.engine.activePiece) {
       const active = this.engine.activePiece;
       const worldCells = this.engine.getActivePieceWorldCells();
-      const rowDelta = active.visualRow - active.row;
+      const ghostRow = this.engine.getGhostRow();
+      const rowDelta = this.engine.getDisplayRow(ghostRow) - active.row;
 
       // Subtle squash/stretch settling when resting on surface
       const squashY = 1 - this.pieceSquash * 0.08;
@@ -1139,7 +1140,6 @@ export class TowerSceneController {
       }
 
       // Ghost preview only shown if above landing spot
-      const ghostRow = this.engine.getGhostRow();
       if (ghostRow < active.row) {
         const ghostCells = this.engine.getGhostWorldCells();
         for (const cell of ghostCells) {
@@ -1341,7 +1341,11 @@ export class TowerSceneController {
     if (!width || !height) return;
     const style = getComputedStyle(this.container);
     const title = this.mode === 'title';
-    const top = title ? 0 : parseFloat(style.getPropertyValue('--hud-top')) || 0;
+    // --hud-top 是 HUD 自身高度；--hud-inset-top 是刘海/状态栏安全区（全屏铺底时内容会延伸到状态栏后面）
+    const top = title
+      ? 0
+      : (parseFloat(style.getPropertyValue('--hud-top')) || 0) +
+        (parseFloat(style.getPropertyValue('--hud-inset-top')) || 0);
     const bottom = title ? 0 : parseFloat(style.getPropertyValue('--hud-bottom')) || 0;
     const available = Math.max(height * 0.4, height - top - bottom);
     const narrow = width / height < 0.78;

@@ -16,11 +16,13 @@ import type {
 } from './types';
 
 export interface TowerEngineCallbacks {
+  getDropPreview?: () => number;
   onRowCleared?: (event: ClearedRowEvent) => void;
   onPieceLocked?: (event: LockImpactEvent) => void;
   onSpecialTrigger?: (event: SpecialEffectEvent) => void;
   onRotateTower?: (dir: number) => void;
   onRotatePiece?: () => void;
+  onHold?: () => void;
   onGameOver?: (summary: RunSummary) => void;
 }
 
@@ -55,6 +57,8 @@ export class CylindricalTowerEngine {
   public foundationRows: number;
   /** Number of remaining pre-carved level rows (value 1); never increases when player stacks bricks */
   public carvedRowsRemaining = 0;
+  private previewRows = 0;
+  private flight: { start: number; target: number; duration: number; elapsed: number } | null = null;
   public activePiece: ActivePiece | null = null;
   public nextPiece: PieceType = 'T';
   public nextSpecial: ActiveSpecialKind | null = null;
@@ -145,6 +149,7 @@ export class CylindricalTowerEngine {
     if (opts?.seed !== undefined) this.rngState = opts.seed || 1337;
 
     this.foundationRows = level.foundationRows ?? 6;
+    this.flight = null;
     this.score = 0;
     this.clearedRows = 0;
     this.combo = 0;
@@ -478,11 +483,13 @@ export class CylindricalTowerEngine {
       this.outcome !== 'none' ||
       this.pendingOutcome !== 'none' ||
       !this.activePiece ||
+      this.flight ||
       !this.canHold
     ) {
       return false;
     }
 
+    this.previewRows = 0;
     const currentType = this.activePiece.type;
     const currentSpecial = this.activePiece.specialKind ?? null;
     const currentSpecialIdx = this.activePiece.specialCellIndex ?? 0;
@@ -520,11 +527,12 @@ export class CylindricalTowerEngine {
       };
     }
 
-    this.callbacks.onRotatePiece?.();
+    this.callbacks.onHold?.();
     return true;
   }
 
   public spawnNextPiece(): boolean {
+    this.previewRows = 0;
     const type = this.nextPiece;
     const specialKind = this.nextSpecial;
     const specialCellIndex = this.nextSpecialCellIndex;
@@ -623,7 +631,7 @@ export class CylindricalTowerEngine {
    * the tower smoothly so the piece remains front-and-center.
    */
   public moveHorizontal(deltaCol: number): boolean {
-    if (this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) {
+    if (this.flight || this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) {
       return false;
     }
     const nextCol = this.wrapCol(this.activePiece.col + deltaCol);
@@ -638,22 +646,19 @@ export class CylindricalTowerEngine {
   }
 
   public rotatePiece(dir: 1 | -1 = 1): boolean {
-    if (this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) {
+    if (this.flight || this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) {
       return false;
     }
     const nextRot = (((this.activePiece.rotation + dir) % 4) + 4) % 4;
+    // 旋转只在同一高度尝试水平微调（绕塔身换列），绝不抬高或降低方块；
+    // 也不回弹 visualRow，保证平滑下落不受连点影响、不会悬在空中。
     for (const kick of ROTATION_KICKS) {
       const testCol = this.wrapCol(this.activePiece.col + kick.dc);
-      const testRow = this.activePiece.row + kick.dr;
-      if (this.canPlace(this.activePiece.type, nextRot, testCol, testRow)) {
+      if (this.canPlace(this.activePiece.type, nextRot, testCol, this.activePiece.row)) {
         this.activePiece.rotation = nextRot;
         this.activePiece.col = testCol;
-        this.activePiece.row = testRow;
         if (kick.dc !== 0) {
           this.viewCol += kick.dc;
-        }
-        if (this.activePiece.visualRow < testRow) {
-          this.activePiece.visualRow = testRow;
         }
         this.tryResetLockTimer();
         this.callbacks.onRotatePiece?.();
@@ -667,8 +672,35 @@ export class CylindricalTowerEngine {
     this.softDropping = active;
   }
 
+  // 只改变绘制高度，保留一半落距供松手后的飞行。转塔碰撞和计分仍按真实高度。
+  public getDisplayRow(target = this.getGhostRow()): number {
+    if (!this.activePiece) return target;
+    const row = this.activePiece.visualRow;
+    return row - Math.min(this.previewRows, Math.max(0, row - target) * 0.5);
+  }
+
+  // 玩家操作先飞到投影处，再统一结算。求解器可以直接调用同步的 hardDrop。
+  public startHardDrop(): void {
+    if (this.flight || this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) return;
+    const target = this.getGhostRow();
+    const start = this.getDisplayRow(target);
+    const fullDistance = this.activePiece.visualRow - target;
+    this.previewRows = 0;
+    this.activePiece.visualRow = start;
+    const distance = start - target;
+    if (distance <= 0) {
+      this.hardDrop();
+      return;
+    }
+    // 主动甩落打断上一次消圈的短暂停顿，短落距也保留可见的中间帧。
+    this.hitstopTimer = 0;
+    const fullDuration = Math.min(0.115, 0.065 + 0.003 * fullDistance);
+    const duration = fullDuration * (distance / fullDistance);
+    this.flight = { start, target, duration, elapsed: 0 };
+  }
+
   public hardDrop(): number {
-    if (this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) {
+    if (this.flight || this.outcome !== 'none' || this.pendingOutcome !== 'none' || !this.activePiece) {
       return 0;
     }
     const targetRow = this.getGhostRow();
@@ -724,6 +756,12 @@ export class CylindricalTowerEngine {
       return;
     }
 
+    // 按渲染帧读取最新手势，松手取消或改向时平滑撤回预览。
+    if (!this.flight) {
+      const preview = this.callbacks.getDropPreview?.() ?? 0;
+      this.previewRows = Math.max(preview, this.previewRows - dt * 70);
+    }
+
     // Hitstop freeze for tactile weight on ring clears
     if (this.hitstopTimer > 0) {
       this.hitstopTimer = Math.max(0, this.hitstopTimer - dt);
@@ -733,6 +771,19 @@ export class CylindricalTowerEngine {
     this.elapsedSec += dt;
 
     if (!this.activePiece) return;
+
+    if (this.flight) {
+      const flight = this.flight;
+      flight.elapsed += dt;
+      const t = Math.min(1, flight.elapsed / flight.duration);
+      // 保留甩出的初速度，随后匀加速。逻辑行留到落地再更新，按原距离计分。
+      this.activePiece.visualRow = flight.start + (flight.target - flight.start) * t * (0.85 + 0.15 * t);
+      if (t === 1) {
+        this.flight = null;
+        this.hardDrop();
+      }
+      return;
+    }
 
     const fallRate = this.getFallRowsPerSecond();
     const canFall = this.canPlace(
@@ -1173,7 +1224,7 @@ export class CylindricalTowerEngine {
       heldPiece: this.heldPiece,
       heldSpecial: this.heldSpecial,
       heldSpecialCellIndex: this.heldSpecialCellIndex,
-      canHold: this.canHold,
+      canHold: this.canHold && !this.flight,
       dangerRatio: this.getDangerRatio(),
       headroomToDeath: this.getHeadroomToDeath(),
       elapsedSec: this.elapsedSec,

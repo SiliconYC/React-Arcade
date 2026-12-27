@@ -9,6 +9,7 @@ import './play.css';
 import './glass.css';
 
 export { GameDock, type DockAction, type DockActions } from './GameDock';
+export { installTouchGuards } from './touch';
 
 type Result = 'victory' | 'paused' | 'defeat';
 
@@ -57,7 +58,7 @@ export function StartScreen(props: StartProps) {
       <div className="ui-intro">
         <div className="ui-hero">
           <img src={props.cover} alt="" />
-          <a href="../../"><ArrowLeft /> 游戏大厅</a>
+          <a href="../../"><ArrowLeft /> 每日玩</a>
           <SoundButton {...props} />
         </div>
         <div className="ui-copy">

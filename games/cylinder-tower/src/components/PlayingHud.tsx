@@ -5,6 +5,12 @@ import {
   SPECIAL_META,
 } from './GameIcons';
 
+/**
+ * 底部五键栏开关。关闭后手机端不渲染按钮排，画面下沿也不再为它预留高度（--hud-bottom），
+ * 旋转高塔改用整屏手势与键盘操作；改成 true 即可重新显示。
+ */
+const SHOW_DOCK = false;
+
 interface PlayingHudProps {
   hud: HudSnapshot;
   muted: boolean;
@@ -41,7 +47,7 @@ export function PlayingHud({
   return (
     <div onClickCapture={e => {
       if (e.detail && e.target instanceof Element) e.target.closest("button")?.blur();
-    }} className="tower-hud pointer-events-none fixed inset-0 z-20 flex flex-col justify-between">
+    }} className={`tower-hud pointer-events-none fixed inset-0 z-20 flex flex-col justify-between${SHOW_DOCK ? ' has-dock' : ''}`}>
       <div className="tower-stats flex items-start justify-between gap-2">
         <div className="tower-score ui-score">
           <LevelTitle id={hud.isCustomLevel ? undefined : hud.levelId} name={hud.levelName} />
@@ -111,14 +117,16 @@ export function PlayingHud({
       </div>
 
       <div className="flex flex-col items-center gap-2 sm:items-start">
-        <GameDock className="tower-controls" actions={[
-          { label: '向左旋转圆塔', icon: <GameIcon name="left" />, onClick: onMoveLeft },
-          { label: '旋转方块', icon: <GameIcon name="rotate" />, onClick: onRotate },
-          { label: '加速下落', icon: <GameIcon name="down" />,
-            onHoldChange: held => held ? onSoftDropStart() : onSoftDropEnd() },
-          { label: '瞬间下落', icon: <GameIcon name="drop" />, primary: true, onClick: onHardDrop },
-          { label: '向右旋转圆塔', icon: <GameIcon name="right" />, onClick: onMoveRight },
-        ]} />
+        {SHOW_DOCK && (
+          <GameDock className="tower-controls" actions={[
+            { label: '向左旋转圆塔', icon: <GameIcon name="left" />, onClick: onMoveLeft },
+            { label: '旋转方块', icon: <GameIcon name="rotate" />, onClick: onRotate },
+            { label: '加速下落', icon: <GameIcon name="down" />,
+              onHoldChange: held => held ? onSoftDropStart() : onSoftDropEnd() },
+            { label: '瞬间下落', icon: <GameIcon name="drop" />, primary: true, onClick: onHardDrop },
+            { label: '向右旋转圆塔', icon: <GameIcon name="right" />, onClick: onMoveRight },
+          ]} />
+        )}
 
         {/* Quiet desktop inline control hint over calm left cobalt sky */}
         <ControlsHint>← → 转塔 · ↑ 旋转 · ↓ 加速 · 空格瞬降 · C 暂存 · P 暂停</ControlsHint>

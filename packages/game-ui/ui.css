@@ -19,7 +19,7 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
   inset: 0;
   z-index: 20;
   display: flex;
-  padding: 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   background: var(--mist);
   overflow-y: auto;
 }
@@ -80,9 +80,10 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
 .ui-panel {
   border: none;
   width: min(410px, 94vw);
-  max-width: 96vw;
+  max-width: min(96vw, calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px));
   max-height: 94vh;
   max-height: 94dvh;
+  max-height: min(94dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px));
   padding: 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -127,7 +128,7 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
 .ui-score p { color: #dce3f5; font-size: 13px; margin-top: 4px; }
 .ui-hint { font-size: 12px; color: white; text-shadow: 0 1px 3px #152441; }
 @media (max-width: 680px), (max-height: 540px) {
-  .ui-start { padding: 14px; }
+  .ui-start { padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
   .ui-intro, .ui-panel { border-radius: 22px; }
   .ui-copy { padding: 22px; }
   .ui-copy ul { margin: 14px 0 18px; gap: 6px; font-size: 14px; }
@@ -149,7 +150,7 @@ textarea, input { user-select: text; -webkit-user-select: text; -webkit-touch-ca
   .ui-hero a { font-size: 12px; padding: 0 10px; gap: 3px; }
 }
 @media (max-height: 620px) {
-  .ui-start { padding: 8px; }
+  .ui-start { padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
   .ui-copy { padding: 14px 16px; }
   .ui-heading h1 { font-size: 24px; }
   .ui-copy ul { margin: 8px 0 12px; gap: 4px; font-size: 13px; }

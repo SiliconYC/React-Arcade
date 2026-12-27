@@ -186,6 +186,35 @@ test('stacking bricks up to fixed deathLineRow triggers immediate defeat without
   assert.equal(finalOutcome, 'defeat');
 });
 
+test('rotating never changes piece height and rapid taps cannot keep it hovering', () => {
+  const level = makeTestLevel({
+    columns: 20,
+    openingPieces: ['T', 'T', 'T'],
+    piecePool: [{ type: 'T', weight: 1 }],
+  });
+  const engine = new CylindricalTowerEngine(level, { seed: 23 });
+  const piece = engine.activePiece!;
+  const startRow = piece.row;
+
+  // 每 0.05 秒点一次旋转，持续 1.5 秒：方块必须照常下落，且转向不得改变高度
+  for (let i = 0; i < 90; i++) {
+    engine.step(1 / 60);
+    if (i % 3 === 0) {
+      const rowBefore = engine.activePiece!.row;
+      const visualBefore = engine.activePiece!.visualRow;
+      engine.rotatePiece(1);
+      assert.equal(engine.activePiece!.row, rowBefore, 'rotation must not change logical row');
+      assert.ok(
+        engine.activePiece!.visualRow <= visualBefore + 1e-9,
+        'rotation must not snap the smooth fall position upward',
+      );
+    }
+  }
+
+  assert.equal(engine.activePiece, piece, 'piece should still be falling, not locked');
+  assert.ok(engine.activePiece!.row <= startRow - 1, 'piece should keep falling while tapping');
+});
+
 test('rotation with wall-kick works near channel edge', () => {
   const level = makeTestLevel({
     columns: 20,
@@ -199,9 +228,11 @@ test('rotation with wall-kick works near channel edge', () => {
   });
   const engine = new CylindricalTowerEngine(level, { seed: 11 });
   assert.equal(engine.activePiece?.type, 'I');
+  const rowBefore = engine.activePiece!.row;
   const rotated = engine.rotatePiece(1);
   assert.equal(rotated, true);
   assert.equal(engine.activePiece?.rotation, 1);
+  assert.equal(engine.activePiece?.row, rowBefore, 'wall-kick must keep the same height');
 });
 
 test('game survives first few seconds without player input', () => {
@@ -370,4 +401,96 @@ test('holdActivePiece preserves specialKind and specialCellIndex across swaps', 
   assert.equal(engine.heldPiece, firstType);
   assert.equal(engine.heldSpecial, firstSpec);
   assert.equal(engine.heldSpecialCellIndex, firstIdx);
+});
+
+test('快速落块有连续加速的中间帧，仅落地时计分、触发撞击和生成下一块', () => {
+  const engine = new CylindricalTowerEngine(makeTestLevel(), { seed: 42 });
+  const reference = new CylindricalTowerEngine(makeTestLevel(), { seed: 42 });
+  const piece = engine.activePiece!;
+  const start = piece.visualRow;
+  const target = engine.getGhostRow();
+  let impacts = 0;
+  engine.setCallbacks({ onPieceLocked: () => impacts++ });
+  engine.startHardDrop();
+  engine.step(0.03);
+  const mid = piece.visualRow;
+  assert.ok(mid < start && mid > target);
+  assert.equal(engine.moveHorizontal(1), false);
+  assert.equal(engine.rotatePiece(), false);
+  assert.equal(engine.holdActivePiece(), false);
+  engine.startHardDrop();
+  engine.step(0.03);
+  assert.ok(mid - piece.visualRow > start - mid);
+  assert.equal(impacts, 0);
+  assert.equal(engine.score, 0);
+  for (let i = 0; i < 10; i++) engine.step(0.02);
+  reference.hardDrop();
+  assert.equal(impacts, 1);
+  assert.notEqual(engine.activePiece, piece);
+  assert.equal(engine.score, reference.score);
+  assert.deepEqual(engine.grid, reference.grid);
+});
+
+test('飞行途中重开不会把新方块砸下去', () => {
+  const engine = new CylindricalTowerEngine(makeTestLevel());
+  engine.startHardDrop();
+  engine.step(0.04);
+  engine.reset(makeTestLevel());
+  for (let i = 0; i < 8; i++) engine.step(0.05);
+  assert.equal(engine.piecesPlaced, 0);
+  assert.ok(engine.moveHorizontal(1));
+});
+
+test('速降立即打断消圈停顿，开局首帧明显移动且 120 毫秒内落地', () => {
+  for (const hz of [60, 120]) {
+    const engine = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+    engine.hitstopTimer = 0.085;
+    const piece = engine.activePiece!;
+    const start = piece.visualRow;
+    engine.startHardDrop();
+    engine.step(1 / hz);
+    assert.ok(start - piece.visualRow >= 90 / hz);
+    assert.equal(engine.piecesPlaced, 0);
+    for (let frame = 1; frame < Math.floor(0.12 * hz); frame++) engine.step(1 / hz);
+    assert.equal(engine.piecesPlaced, 1);
+  }
+});
+
+test('下滑预览不影响碰撞或计分，松手从已显示的位置继续飞行', () => {
+  const engine = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+  const reference = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+  let preview = 4;
+  engine.setCallbacks({ getDropPreview: () => preview });
+  engine.step(1 / 60);
+  reference.step(1 / 60);
+  const shown = engine.getDisplayRow();
+  assert.equal(shown, reference.activePiece!.visualRow - 4);
+  assert.equal(engine.activePiece!.row, reference.activePiece!.row);
+  assert.equal(engine.score, 0);
+  preview = 0;
+  engine.startHardDrop();
+  assert.equal(engine.getDisplayRow(), shown);
+  engine.step(1 / 60);
+  assert.ok(engine.getDisplayRow() < shown);
+  for (let i = 0; i < 4; i++) engine.step(1 / 60);
+  reference.hardDrop();
+  assert.equal(engine.piecesPlaced, 1);
+  assert.equal(engine.score, reference.score);
+});
+
+test('撤回下滑后仍能转塔，预览不会锁砖或带到下一块', () => {
+  const engine = new CylindricalTowerEngine(CAMPAIGN_LEVELS[0]);
+  let preview = 6;
+  engine.setCallbacks({ getDropPreview: () => preview });
+  engine.step(0.02);
+  preview = 0;
+  assert.ok(engine.moveHorizontal(1));
+  engine.step(0.05);
+  engine.step(0.05);
+  assert.equal(engine.getDisplayRow(), engine.activePiece!.visualRow);
+  assert.equal(engine.piecesPlaced, 0);
+  preview = 5;
+  engine.step(0.02);
+  assert.ok(engine.holdActivePiece());
+  assert.equal(engine.getDisplayRow(), engine.activePiece!.visualRow);
 });
