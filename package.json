@@ -1,5 +1,12 @@
 {
   "name": "react-arcade",
   "private": true,
-  "packageManager": "pnpm@11.25.0"
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  },
+  "scripts": {
+    "scope": "node -e \"require(process.env.VITRO_SCOPE_LAUNCHER || require('node:path').join(require('node:os').homedir(), '.agents/skills/vitro-test-scope/scripts/web.cjs'))\" --",
+    "test:browser": "playwright test"
+  }
 }

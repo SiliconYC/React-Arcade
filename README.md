@@ -35,6 +35,23 @@
 
 [游戏视频参考](references/README.md)介绍共用的采集配置。看片笔记放在各版的 `design/research/`，原片、截帧与音频母带保留在项目根的 `本地/`，试绘原图与 `本地/原始画稿/` 的美术母版只留在本机。
 
+## 按游戏选测
+
+先在根目录用 `pnpm install --frozen-lockfile` 准备依赖。浏览器验证在 Windows 默认用本机 Chrome，其他环境使用 Playwright 可用的 Chromium。用 `PLAYWRIGHT_CHANNEL` 明确指定本机浏览器。每个用例只启动自己需要的 Vite 实例，用完即关闭。
+
+已分发 `vitro-test-scope` 的工作站可以直接运行下列任一条命令。`select` 查询、`plan` 预览，`quick` 运行选中的逻辑测试。交互变更用 `check`，包含相关规则、类型检查和真实浏览器。没有提供路径时按 `--base HEAD` 取当前改动，多文件可重复 `--changed`。切换机器时，可用 `VITRO_SCOPE_LAUNCHER`、`VITRO_SCOPE_PYTHON`、`VITRO_SCOPE_CLI` 指定已信任的启动脚本、解释器与筛选器路径。
+
+```powershell
+pnpm scope select --changed games/cylinder-tower/01/src/game/engine.ts
+pnpm scope plan --stage check --changed games/cylinder-tower/01/src/game/engine.ts
+pnpm scope quick --changed games/cylinder-tower/01/src/game/engine.ts
+pnpm scope check --changed games/cylinder-tower/01/src/game/engine.ts
+```
+
+`pnpm scope gate --target full-gate` 依次检查各包类型、规则、橱窗清单和三个游戏的浏览器交互。也可单独运行 `pnpm -r lint`、`pnpm -r test`、`node --test 百川/橱窗/清单.test.mjs` 和 `pnpm test:browser`。用 `pnpm exec playwright test --config playwright.published.config.mjs` 验证已经生成的 `docs`。
+
+共享 `packages/game-ui` 影响所有引用它的游戏。新增游戏时同步[范围声明](.test-scope.json)、浏览器规格和[网页交付流程](百川/橱窗/README.md#更新网页)。零候选或收集不一致需要核对实际入口。
+
 ## 新增游戏
 
 虫虫魔方的关卡设计、参考游戏和后续玩法见[游戏设计档案](games/prism-link/01/design/README.md)。

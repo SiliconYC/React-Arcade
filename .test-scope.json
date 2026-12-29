@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "projects": ["games/*/??/src/game"],
+  "ignore": ["games/*/??/本地/**"],
+  "opaque": ["docs/games/*/??/assets/**", "docs/games/plush-isle/01/app/**", "docs/ui/**", "docs/index.html", "docs/games/*/index.html", "docs/games/*/??/index.html"],
+  "collectionInputs": ["tests/**", "playwright.config.mjs", "playwright.published.config.mjs"],
+  "collectionEnv": ["ARCADE_SITE"],
+  "links": [
+    {
+      "from": ["百川/橱窗/**", "docs/index.html", "docs/games/*/index.html", "docs/games/*/01/index.html", "games/*/01/package.json", "docs/games/plush-isle/01/routes.json", "docs/games/plush-isle/01/art/**", "docs/assets/banners/**", "games/plush-isle/01/src/data/campaign.json"],
+      "to": ["百川/橱窗/清单.test.mjs"],
+      "direct": true
+    },
+    {
+      "from": ["docs/games/plush-isle/01/routes.json", "docs/games/plush-isle/01/art/**"],
+      "to": ["games/plush-isle/01/src/game/campaign.test.ts", "games/plush-isle/01/src/game/routes.test.ts", "tests/plush-isle.spec.mjs"]
+    },
+    {
+      "from": ["games/prism-link/01/src/**", "games/prism-link/01/static/**", "games/prism-link/01/index.html", "games/prism-link/01/package.json", "games/prism-link/01/vite*.ts", "packages/game-ui/**", "docs/assets/fonts/**", "docs/assets/banners/**"],
+      "to": ["tests/prism-link.spec.mjs"],
+      "direct": true,
+      "exclude": ["games/prism-link/01/src/**/*.test.ts"]
+    },
+    {
+      "from": ["games/cylinder-tower/01/src/**", "games/cylinder-tower/01/static/**", "games/cylinder-tower/01/index.html", "games/cylinder-tower/01/package.json", "games/cylinder-tower/01/vite*.ts", "packages/game-ui/**", "docs/assets/fonts/**", "docs/assets/banners/**"],
+      "to": ["tests/cylinder-tower.spec.mjs"],
+      "direct": true,
+      "exclude": ["games/cylinder-tower/01/src/**/*.test.ts"]
+    },
+    {
+      "from": ["games/plush-isle/01/src/**", "games/plush-isle/01/static/**", "games/plush-isle/01/index.html", "games/plush-isle/01/package.json", "games/plush-isle/01/vite*.ts", "packages/game-ui/**", "docs/assets/fonts/**", "docs/assets/banners/**"],
+      "to": ["tests/plush-isle.spec.mjs"],
+      "direct": true,
+      "exclude": ["games/plush-isle/01/src/**/*.test.ts"]
+    },
+    {
+      "from": ["playwright.published.config.mjs"],
+      "to": ["tests/*.spec.mjs"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "rules-prism-link",
+      "kind": "test",
+      "stages": ["quick", "check"],
+      "cwd": "games/prism-link/01",
+      "files": ["games/prism-link/01/src/game/*.test.ts"],
+      "argv": ["pnpm", "exec", "tsx", "--test", "--test-concurrency=2", "@files"]
+    },
+    {
+      "id": "types-prism-link",
+      "kind": "typecheck",
+      "stages": ["check"],
+      "cwd": "games/prism-link/01",
+      "when": ["games/prism-link/01/**", "packages/game-ui/**"],
+      "argv": ["pnpm", "run", "lint"]
+    },
+    {
+      "id": "site-prism-link",
+      "kind": "build",
+      "stages": ["build", "publish"],
+      "cwd": "games/prism-link/01",
+      "direct": true,
+      "when": ["games/prism-link/01/src/**", "games/prism-link/01/index.html", "games/prism-link/01/package.json", "games/prism-link/01/tsconfig*.json", "games/prism-link/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "games/prism-link/01/static/**"],
+      "inputs": ["games/prism-link/01/src/**", "games/prism-link/01/index.html", "games/prism-link/01/package.json", "games/prism-link/01/tsconfig*.json", "games/prism-link/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "games/prism-link/01/static/**"],
+      "exclude": ["games/prism-link/01/src/**/*.test.ts"],
+      "outputs": ["docs/games/prism-link/01/index.html", "docs/games/prism-link/01/assets/**", "docs/games/prism-link/01/icons/**", "docs/games/prism-link/01/manifest.webmanifest", "docs/games/prism-link/01/**"],
+      "argv": ["pnpm", "run", "build"]
+    },
+    {
+      "id": "rules-cylinder-tower",
+      "kind": "test",
+      "stages": ["quick", "check"],
+      "cwd": "games/cylinder-tower/01",
+      "files": ["games/cylinder-tower/01/src/game/*.test.ts"],
+      "argv": ["pnpm", "exec", "tsx", "--test", "--test-concurrency=2", "@files"]
+    },
+    {
+      "id": "types-cylinder-tower",
+      "kind": "typecheck",
+      "stages": ["check"],
+      "cwd": "games/cylinder-tower/01",
+      "when": ["games/cylinder-tower/01/**", "packages/game-ui/**"],
+      "argv": ["pnpm", "run", "lint"]
+    },
+    {
+      "id": "site-cylinder-tower",
+      "kind": "build",
+      "stages": ["build", "publish"],
+      "cwd": "games/cylinder-tower/01",
+      "direct": true,
+      "when": ["games/cylinder-tower/01/src/**", "games/cylinder-tower/01/index.html", "games/cylinder-tower/01/package.json", "games/cylinder-tower/01/tsconfig*.json", "games/cylinder-tower/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "games/cylinder-tower/01/static/**"],
+      "inputs": ["games/cylinder-tower/01/src/**", "games/cylinder-tower/01/index.html", "games/cylinder-tower/01/package.json", "games/cylinder-tower/01/tsconfig*.json", "games/cylinder-tower/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "games/cylinder-tower/01/static/**"],
+      "exclude": ["games/cylinder-tower/01/src/**/*.test.ts"],
+      "outputs": ["docs/games/cylinder-tower/01/index.html", "docs/games/cylinder-tower/01/assets/**", "docs/games/cylinder-tower/01/icons/**", "docs/games/cylinder-tower/01/manifest.webmanifest", "docs/games/cylinder-tower/01/**"],
+      "argv": ["pnpm", "run", "build"]
+    },
+    {
+      "id": "rules-plush-isle",
+      "kind": "test",
+      "stages": ["quick", "check"],
+      "cwd": "games/plush-isle/01",
+      "files": ["games/plush-isle/01/src/game/*.test.ts"],
+      "argv": ["pnpm", "exec", "tsx", "--test", "--test-concurrency=2", "@files"]
+    },
+    {
+      "id": "types-plush-isle",
+      "kind": "typecheck",
+      "stages": ["check"],
+      "cwd": "games/plush-isle/01",
+      "when": ["games/plush-isle/01/**", "packages/game-ui/**"],
+      "argv": ["pnpm", "run", "lint"]
+    },
+    {
+      "id": "site-plush-isle",
+      "kind": "build",
+      "stages": ["build", "publish"],
+      "cwd": "games/plush-isle/01",
+      "direct": true,
+      "when": ["games/plush-isle/01/src/**", "games/plush-isle/01/index.html", "games/plush-isle/01/package.json", "games/plush-isle/01/tsconfig*.json", "games/plush-isle/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "games/plush-isle/01/vite.web.ts", "docs/games/plush-isle/01/art/**"],
+      "inputs": ["games/plush-isle/01/src/**", "games/plush-isle/01/index.html", "games/plush-isle/01/package.json", "games/plush-isle/01/tsconfig*.json", "games/plush-isle/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "games/plush-isle/01/vite.web.ts", "docs/games/plush-isle/01/art/**"],
+      "exclude": ["games/plush-isle/01/src/**/*.test.ts", "docs/games/plush-isle/01/routes.json"],
+      "outputs": ["docs/games/plush-isle/01/index.html", "docs/games/plush-isle/01/app/main.js", "docs/games/plush-isle/01/app/**"],
+      "argv": ["pnpm", "run", "build:web"]
+    },
+    {
+      "id": "offline",
+      "kind": "build",
+      "stages": ["build"],
+      "cwd": "games/plush-isle/01",
+      "direct": true,
+      "when": ["games/plush-isle/01/src/**", "games/plush-isle/01/index.html", "games/plush-isle/01/package.json", "games/plush-isle/01/tsconfig*.json", "games/plush-isle/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "docs/games/plush-isle/01/art/**", "docs/games/plush-isle/01/routes.json"],
+      "inputs": ["games/plush-isle/01/src/**", "games/plush-isle/01/index.html", "games/plush-isle/01/package.json", "games/plush-isle/01/tsconfig*.json", "games/plush-isle/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "docs/games/plush-isle/01/art/**", "docs/games/plush-isle/01/routes.json"],
+      "exclude": ["games/plush-isle/01/src/**/*.test.ts"],
+      "outputs": ["games/plush-isle/01/dist/index.html"],
+      "argv": ["pnpm", "run", "build"]
+    },
+    {
+      "id": "trial",
+      "kind": "build",
+      "cwd": "games/plush-isle/01",
+      "inputs": ["games/plush-isle/01/src/**", "games/plush-isle/01/index.html", "games/plush-isle/01/package.json", "games/plush-isle/01/tsconfig*.json", "games/plush-isle/01/vite.config.ts", "packages/game-ui/**", "docs/assets/fonts/**", "docs/games/plush-isle/01/art/**", "docs/games/plush-isle/01/routes.json"],
+      "exclude": ["games/plush-isle/01/src/**/*.test.ts"],
+      "outputs": ["games/plush-isle/01/tools/compare/dist/index.html"],
+      "argv": ["pnpm", "run", "trial"]
+    },
+    {
+      "id": "sandbox",
+      "kind": "build",
+      "cwd": "games/plush-isle/01",
+      "inputs": [
+        "games/plush-isle/01/src/**",
+        "games/plush-isle/01/index.html",
+        "games/plush-isle/01/package.json",
+        "games/plush-isle/01/tsconfig*.json",
+        "games/plush-isle/01/vite.config.ts",
+        "packages/game-ui/**",
+        "docs/assets/fonts/**",
+        "docs/games/plush-isle/01/art/**",
+        "docs/games/plush-isle/01/routes.json",
+        "games/plush-isle/01/tools/**"
+      ],
+      "exclude": ["games/plush-isle/01/src/**/*.test.ts", "games/plush-isle/01/tools/**/dist/**"],
+      "outputs": ["games/plush-isle/01/tools/sandbox/dist/index.html", "games/plush-isle/01/tools/sea/dist/index.html"],
+      "argv": ["pnpm", "run", "sandbox"]
+    },
+    {
+      "id": "routes-audit",
+      "kind": "check",
+      "stages": ["check"],
+      "cwd": "games/plush-isle/01",
+      "direct": true,
+      "when": ["docs/games/plush-isle/01/routes.json", "games/plush-isle/01/tools/check-routes.ts", "games/plush-isle/01/tools/check-timing.ts", "games/plush-isle/01/src/game/classic.ts", "games/plush-isle/01/src/game/sand.ts"],
+      "argv": ["pnpm", "run", "test:routes"]
+    },
+    {
+      "id": "campaign-audit",
+      "kind": "check",
+      "stages": ["check"],
+      "cwd": "games/plush-isle/01",
+      "direct": true,
+      "when": ["games/plush-isle/01/tools/sea/audit.ts", "games/plush-isle/01/src/data/campaign.json", "games/plush-isle/01/src/game/levels.ts", "games/plush-isle/01/src/game/pocket.ts"],
+      "argv": ["pnpm", "run", "test:campaign"]
+    },
+    {
+      "id": "trial-audit",
+      "kind": "check",
+      "stages": ["check"],
+      "cwd": "games/plush-isle/01",
+      "direct": true,
+      "when": ["games/plush-isle/01/tools/check-trial.ts", "games/plush-isle/01/src/game/samples.ts"],
+      "argv": ["pnpm", "run", "test:trial"]
+    },
+    {
+      "id": "classic-audit",
+      "kind": "check",
+      "stages": ["check"],
+      "cwd": "games/plush-isle/01",
+      "direct": true,
+      "when": ["games/plush-isle/01/tools/check-campaign.ts", "games/plush-isle/01/src/game/classic.ts"],
+      "argv": ["pnpm", "run", "test:classic"]
+    },
+    {
+      "id": "catalog",
+      "kind": "test",
+      "stages": ["quick", "check"],
+      "files": ["百川/橱窗/清单.test.mjs"],
+      "argv": ["node", "--test", "@files"]
+    },
+    {
+      "id": "browser",
+      "kind": "browser",
+      "stages": ["check"],
+      "files": ["tests/*.spec.mjs"],
+      "argv": ["pnpm", "exec", "playwright", "test", "@specs"]
+    },
+    {
+      "id": "home",
+      "kind": "publish",
+      "stages": ["publish"],
+      "when": ["百川/橱窗/site.mjs", "百川/橱窗/同步首页.mjs", "docs/assets/banners/**"],
+      "argv": ["node", "百川/橱窗/同步首页.mjs"]
+    },
+    {
+      "id": "published-catalog",
+      "kind": "check",
+      "stages": ["publish"],
+      "when": ["百川/橱窗/**", "docs/**", "games/*/01/**", "packages/**"],
+      "argv": ["node", "--test", "百川/橱窗/清单.test.mjs"]
+    },
+    {
+      "id": "lint-all",
+      "kind": "gate",
+      "argv": ["pnpm", "-r", "--workspace-concurrency=1", "run", "lint"]
+    },
+    {
+      "id": "test-all",
+      "kind": "gate",
+      "requires": ["lint-all"],
+      "argv": ["pnpm", "-r", "--workspace-concurrency=1", "run", "test"]
+    },
+    {
+      "id": "catalog-all",
+      "kind": "gate",
+      "requires": ["test-all"],
+      "argv": ["node", "--test", "百川/橱窗/清单.test.mjs"]
+    },
+    {
+      "id": "full-gate",
+      "kind": "gate",
+      "when": ["**"],
+      "stages": ["gate"],
+      "requires": ["catalog-all"],
+      "argv": ["pnpm", "run", "test:browser"]
+    },
+    {
+      "id": "published-prism-link",
+      "kind": "browser",
+      "stages": ["publish"],
+      "files": ["tests/prism-link.spec.mjs"],
+      "requires": ["site-prism-link"],
+      "argv": ["pnpm", "exec", "playwright", "test", "--config", "playwright.published.config.mjs", "@specs"]
+    },
+    {
+      "id": "published-cylinder-tower",
+      "kind": "browser",
+      "stages": ["publish"],
+      "files": ["tests/cylinder-tower.spec.mjs"],
+      "requires": ["site-cylinder-tower"],
+      "argv": ["pnpm", "exec", "playwright", "test", "--config", "playwright.published.config.mjs", "@specs"]
+    },
+    {
+      "id": "published-plush-isle",
+      "kind": "browser",
+      "stages": ["publish"],
+      "files": ["tests/plush-isle.spec.mjs"],
+      "requires": ["site-plush-isle"],
+      "argv": ["pnpm", "exec", "playwright", "test", "--config", "playwright.published.config.mjs", "@specs"]
+    }
+  ]
+}

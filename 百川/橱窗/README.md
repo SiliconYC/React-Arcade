@@ -23,6 +23,16 @@ node $window serve
 
 ## 更新网页
 
+### 局部更新
+
+有[选测入口](../../README.md#按游戏选测)时，日常交互使用 `pnpm scope check --changed 路径` 在开发服务器上验证。无需反复改写 `docs`。确需产物时先看 `pnpm scope plan --stage publish --changed 路径`。
+
+- `pnpm scope build --changed 路径` 只核对受影响的游戏。绒绒岛的 `offline` 与 `site-plush-isle` 分开。`routes.json` 供网页运行时读取，关卡变动需要重做嵌入数据的离线页。另有 `--target trial` 和 `--target sandbox` 两个显式目标。
+- `pnpm scope publish --changed 路径` 在本地准备相应的公开版，核对清单并在选中的游戏上从 `docs` 打开页面。首页登记、跳转或横幅变化时再同步首页。工作站的 `VITRO_SHOWCASE_CLI` 可指定本地公共橱窗的 `cli.mjs`。首次发布须备齐所有游戏和首页。
+- 提交网页前运行约定的类型、规则、橱窗和浏览器检查。检查 `node $window check`、`git diff --stat`，确认需交付的文件和未受影响的共享资源。更新文件不会自动推送或部署站点。
+
+### 完整重建
+
 1. 在仓库根运行 `pnpm install --frozen-lockfile`、`pnpm -r lint` 和 `pnpm -r test`。
 2. `pnpm -r build` 构建虫虫魔方、旋转高塔的公开版与绒绒岛的本机单页。另运行 `pnpm --filter plush-isle build:web` 更新绒绒岛公开版。
 3. `node 百川/橱窗/同步首页.mjs $window` 更新 `docs/index.html`、`docs/ui/` 和项目跳转页。提交这些生成文件，浏览器无需访问本机的 lab。不要在 `docs/ui/` 另改一套界面。最后运行 `node $window check` 和 `node --test 百川/橱窗/清单.test.mjs`。

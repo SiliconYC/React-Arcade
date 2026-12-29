@@ -3,7 +3,7 @@ import {dirname, join, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
 // 与连接器使用同一套橱窗。仅更新页面和公共 UI，游戏文件、封面及音频就地使用。
-const cli = process.argv[2] ?? '../../vitro_union/lab/A_应用/x100_开发组/x411_百川/橱窗/cli.mjs'
+const cli = process.argv[2] ?? process.env.VITRO_SHOWCASE_CLI ?? '../../vitro_union/lab/A_应用/x100_开发组/x411_百川/橱窗/cli.mjs'
 const {compile} = await import(pathToFileURL(resolve(dirname(cli), 'index.mjs')))
 const {files, site} = await compile(join(import.meta.dirname, 'site.mjs'), {publicRoot:'docs'})
 const root = resolve(import.meta.dirname, '../../docs')
