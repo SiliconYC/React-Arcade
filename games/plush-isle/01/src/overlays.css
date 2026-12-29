@@ -1,0 +1,131 @@
+.story, .story-stack, .page-controls { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.story { position: absolute; inset: 0; padding: var(--top) 0 var(--bottom); }
+.story::before { content: ''; position: absolute; inset: 0; background: #254b5722; backdrop-filter: blur(4px); z-index: -1; }
+.story-stack { gap: clamp(18px, 3.3dvh, 38px); }
+.story .skip { position: absolute; top: var(--top); right: max(14px, env(safe-area-inset-right)); min-height: 44px; padding: 0 17px; font-size: 15px; }
+.print { width: min(89vw, 63dvh, 660px); background: #fff0d0; padding: clamp(8px, 1.6dvh, 17px); border-radius: 8.5%; aspect-ratio: 1; transform: rotate(-1deg); box-shadow: inset 0 2px 0 #fff, 0 4px 0 #cf9963, 0 21px 57px -18px #2e1917a3; }
+.print-scene, .illustration { border-radius: 6.6%; width: 100%; height: 100%; overflow: hidden; position: relative; aspect-ratio: 1; }
+.illustration img { position: absolute; max-width: none; }
+.isle .print { touch-action: none; }
+.pages { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; width: 100%; height: 100%; transition: transform .41s cubic-bezier(.21,.78,.23,1); }
+.pages .illustration { border-radius: 0; }
+.page-controls { gap: 18px; }
+.page-nav, .pips, .actions { display: flex; align-items: center; justify-content: center; }
+.page-nav { gap: 18px; }
+.page-controls .pips { gap: 8px; }
+.pips i { width: 11px; height: 11px; background: #fff5dc; border-radius: 30px; box-shadow: 0 2px 2px #70422166; transition: width .3s; }
+.pips .now { width: 27px; background: #ff795a; border: 1px solid #ffefbd; }
+.page-controls .forward { font-size: 18px; min-width: 160px; min-height: 53px; }
+.last-line { color: white; text-shadow: 0 1px 4px #301842aa; font-size: clamp(22px, 3.7dvh, 33px); font-weight: 800; }
+.isle .ui-panel:not([data-result]) {
+  font-family: inherit; color: var(--cocoa); min-width: 0; width: min(92vw, 394px); padding: 23px 22px 25px;
+  background: var(--weave), linear-gradient(#fff9eb, #ffe8c6); background-blend-mode: soft-light;
+  border: 4px solid #fffae6; border-radius: 32px;
+  box-shadow: 0 6px 0 #ce905b, 0 20px 70px #3e1a227a, inset 0 0 17px #e3a56144;
+  max-height: calc(100dvh - var(--top) - var(--bottom) - 8px);
+  scrollbar-width: thin; text-align: center; overflow: auto; animation: bounceIn .39s ease-out;
+}
+.isle .ui-panel::backdrop { background: #102c3d66; backdrop-filter: blur(5px); animation: appear .32s both; }
+.isle .ui-heading { justify-content: center; position: relative; padding: 0; margin: 0; }
+.isle .ui-heading h2 { font-weight: 900; font-size: clamp(22px, 3.8dvh, 28px); line-height: 1.5; color: var(--ink); }
+.isle .ui-heading .ui-icon { position: absolute; right: -11px; top: -12px; width: 44px; height: 44px; }
+.rosette { margin: 6px auto 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.rosette::before, .rosette::after { content: ''; width: 19%; border-bottom: 2px dashed var(--stitch); }
+.rosette .flower { width: 44px; transform: rotate(-9deg); }
+.isle .ui-panel .panel-action { width: 91%; min-height: 54px; font-size: 19px; }
+.actions { margin-top: 19px; gap: 10px; }
+.actions button.fabric { flex: 1; padding: 0 9px; font-size: 14px; min-height: 46px; white-space: nowrap; }
+.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 18px; }
+.routes + .panel-action.fabric { margin-top: 18px; }
+.route {
+  position: relative; min-width: 0; min-height: 44px; height: clamp(53px, 12.45dvh, 101px); padding: 4px;
+  background: #fff8e7; border-radius: 21px; box-shadow: 0 3px #d6a16c, 0 5px 6px #6532092b;
+  transition: transform .22s;
+}
+.route[aria-current] { background: #349784; box-shadow: 0 3px #256c63, 0 5px 6px #6532092b; }
+.route:hover { transform: translateY(-2px); }
+.route:active { transform: scale(.97); }
+.route .thumb { container-type: size; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }
+.route .illustration { width: max(100cqw, 100cqh); height: auto; top: 50%; left: 50%; translate: -50% -50%; }
+.route strong {
+  position: absolute; top: -3px; left: -3px; display: grid; place-items: center; color: var(--ink);
+  background: #fff7dd; border-radius: 50%; width: clamp(26px, 4.2dvh, 34px); aspect-ratio: 1;
+  font-size: 17px; font-weight: 900; box-shadow: 0 2px 0 #ba875c, 0 2px 5px #68320e55;
+  outline: 1px dashed #c98452; outline-offset: -3px;
+}
+.route[aria-current] strong { background: #298472; color: white; outline-color: #f7df9c; }
+.route .stars {
+  position: absolute; inset: auto 0 -3px; margin: auto; width: max-content; padding: 0 4px; border-radius: 99px;
+  background: #79472bd6; box-shadow: 0 2px 2px #63341442;
+}
+.route .stars .star { width: clamp(14px, 2.6dvh, 21px); }
+.stars { display: inline-flex; justify-content: center; }
+.stars .star { width: 22px; }
+.photo { width: min(100%, 36dvh); margin: 13px auto 0; border-radius: 11%; overflow: hidden; }
+.result .stars { display: flex; position: relative; margin: -31px 0 17px; }
+.result .star { width: clamp(46px, 7dvh, 63px); filter: drop-shadow(0 2px 2px #8a511565); animation: bounceIn .52s backwards; }
+.result .star:nth-child(2) { translate: 0 -12%; animation-delay: .12s; }
+.result .star:nth-child(3) { animation-delay: .24s; }
+.result .trip {
+  display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--ink);
+  font-size: 16px; font-weight: 900; margin: -8px auto 14px;
+}
+.trip span { font-size: .88em; color: #905231; border-left: 1px dashed var(--stitch); padding-left: 9px; }
+.trip.ribbon svg, .trip.ribbon span { color: #b13f22; }
+@media (max-width: 355px) {
+  .isle .ui-panel:not([data-result]) { padding: 20px 14px; }
+  .isle .ui-heading h2 { font-size: 21px; }
+  .isle .ui-heading .ui-icon { right: -9px; }
+  .actions { gap: 6px; }
+  .actions button.fabric { padding: 0 6px; font-size: 13px; gap: 3px; }
+  .routes { gap: 10px; }
+  .route strong { font-size: 15px; }
+}
+@media (max-height: 564px) {
+  .isle .ui-panel:not([data-result]) { padding: 16px; }
+  .isle .ui-heading .ui-icon { top: -10px; right: -10px; }
+  .rosette { margin: 4px auto 11px; }
+  .rosette .flower { width: 32px; }
+  .page-controls { gap: 10px; }
+  .page-nav { gap: 9px; }
+  .page-controls .forward { font-size: 16px; padding: 0 15px; min-width: 132px; }
+  .routes { gap: 9px; margin-top: 13px; }
+  .routes + .panel-action.fabric { min-height: 44px; margin-top: 12px; font-size: 15px; }
+}
+@media (max-height: 564px) and (orientation: landscape) {
+  .story-stack { flex-direction: row; }
+  .print { width: min(49vw, 83dvh); }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .story:has(.skip) { padding-top: calc(var(--top) + 40px); }
+}
+@media (max-height: 475px) and (min-width: 410px) {
+  .isle .ui-panel:not([data-result]):has(.routes) { width: min(94vw, 586px); padding: 10px 14px 14px; }
+  .isle .ui-panel:has(.routes) .ui-heading .ui-icon { top: -7px; }
+  .routes { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .route { height: clamp(46px, 100dvh / 3 - 42px, 90px); }
+  .routes:has(+ .panel-action) .route { height: clamp(44px, 100dvh / 3 - 62px, 84px); }
+  .route strong { font-size: 15px; }
+  .ui-panel:has(.rosette) .panel-action.fabric { min-height: 46px; font-size: 17px; }
+  .ui-panel:has(.rosette) .actions { margin-top: 12px; }
+  .isle .ui-panel:not([data-result]):has(.result) { width: min(94vw, 575px); }
+  .isle .ui-panel:has(.result) .ui-heading { margin-left: 39%; }
+  .result { display: grid; grid-template-columns: 36% 61%; grid-template-rows: auto auto auto; gap: 0 3%; align-items: center; }
+  .result .photo { grid-column: 1; grid-row: 1/4; width: 100%; margin: -24px 0 0; }
+  .result .stars { grid-column: 1; grid-row: 3; align-self: end; margin-bottom: 0; }
+  .result .trip { grid-column: 2; grid-row: 1; margin: 4px auto; }
+  .result > .panel-action { grid-column: 2; grid-row: 2; }
+  .result .star { width: 40px; }
+  .result .actions { grid-column: 2; grid-row: 3; margin-top: 15px; }
+}
+@media (max-height: 475px) and (min-width: 410px) and (max-width: 540px) {
+  .isle .ui-panel:not([data-result]):has(.result) { padding: 12px; }
+  .isle .ui-panel:has(.result) h2 { font-size: 20px; }
+  .result .actions { gap: 5px; }
+  .result .actions button.fabric { padding: 0 6px; font-size: 13px; gap: 3px; }
+  .result .panel-action.fabric { min-height: 46px; }
+  .result .star { width: 35px; }
+}
+@media (max-width: 355px) {
+  .page-controls .forward { font-size: 15px; padding: 0 14px; }
+}

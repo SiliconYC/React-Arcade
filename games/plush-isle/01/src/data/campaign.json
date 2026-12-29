@@ -1,0 +1,2445 @@
+[
+  {
+    "id": "pillow",
+    "title": "兔耳抱枕",
+    "area": 1,
+    "levels": [
+      {
+        "id": "rescue-01",
+        "name": "第一阵风",
+        "passenger": "兔兔",
+        "crew": "bunny1",
+        "keepsake": true,
+        "entry": "opening",
+        "thumbnail": ["opening", 3],
+        "photo": ["sewing", 0, "兔兔捡到一片绿叶，姐姐装砂准备再次出发。"],
+        "legs": [
+          {
+            "rows": ["FFLH", "FHLH", "HHFL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3]
+            },
+            "demonstrate": true,
+            "example": [33, 34]
+          }
+        ]
+      },
+      {
+        "id": "rescue-02",
+        "name": "小漏斗",
+        "passenger": "糯米",
+        "crew": "bunny2",
+        "entry": "second",
+        "thumbnail": ["sewing", 1],
+        "photo": ["sewing", 2, "糯米帮兔兔把绿叶缝在白布上。"],
+        "legs": [
+          {
+            "rows": ["HPLPF", "PPHHP", "FHHLP", "PPLLF"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 4]
+            },
+            "demonstrate": true,
+            "example": [22, 32]
+          }
+        ]
+      },
+      {
+        "id": "rescue-03",
+        "name": "风往哪边吹",
+        "passenger": "桃桃",
+        "crew": "bunny3",
+        "sky": "evening",
+        "entry": "third",
+        "outro": "ending",
+        "forward": "看看紫云",
+        "thumbnail": ["sewing", 3],
+        "photo": ["ending", 0, "姐姐一把抱住兔兔、糯米和桃桃，大家团聚了。"],
+        "legs": [
+          {
+            "rows": ["H...L", "HP.PL", "FLFHH", "LHFPH", "LHPLL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2]
+            },
+            "demonstrate": true,
+            "example": [31, 32]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grove",
+    "title": "送小啾回巢",
+    "area": 1,
+    "levels": [
+      {
+        "id": "rescue-04",
+        "name": "弯弯的口袋",
+        "passenger": "小米",
+        "crew": "bird1",
+        "nest": 0,
+        "entry": "birds",
+        "photo": ["nests", 0, "小米回巢了，窝里有1只小啾。"],
+        "legs": [
+          {
+            "rows": ["H....H", "LP..HP", "FFLLFP", "PFFHHL", "PPLHPH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 6]
+            },
+            "wind": 4,
+            "example": [31, 41]
+          }
+        ]
+      },
+      {
+        "id": "rescue-05",
+        "name": "砂给自己铺路",
+        "passenger": "小麦",
+        "crew": "bird1",
+        "nest": 1,
+        "photo": ["nests", 1, "小麦回巢了，窝里有2只小啾。"],
+        "legs": [
+          {
+            "rows": ["...HLF", "HHPLLM", "HMMFFL", "PFPFPL", "PHHLHM", "FMMLLF"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5]
+            },
+            "wind": 5,
+            "pins": [
+              [36, "shuttle"]
+            ],
+            "example": [35, 36],
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "rescue-06",
+        "name": "少拆两针",
+        "passenger": "小葵",
+        "crew": "bird1",
+        "nest": 2,
+        "feature": "turns",
+        "photo": ["nests", 2, "小葵回巢了，窝里有3只小啾。"],
+        "legs": [
+          {
+            "rows": ["LLPPHL", "LPFLPF", "PFLFHP", "FHPPHH", "PHHFFL", "FLFPMH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 2, 3]
+            },
+            "wind": 5,
+            "pins": [
+              [33, "shuttle"]
+            ],
+            "example": [53, 63]
+          }
+        ]
+      },
+      {
+        "id": "rescue-07",
+        "name": "咔哒",
+        "passenger": "青团",
+        "crew": "bird2",
+        "nest": 0,
+        "entry": "wheel",
+        "photo": ["nests", 3, "青团回巢了，窝里有1只小啾。"],
+        "legs": [
+          {
+            "rows": ["PPHHPF", "LMFFHL", "HHLHPP", "LFPMHF", "PMLHMP", "FPPMHP"],
+            "route": {
+              "wheels": [
+                [11, 64]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [4, 5]
+            },
+            "wind": 5,
+            "demonstrate": true,
+            "example": [54, 55]
+          }
+        ]
+      },
+      {
+        "id": "rescue-08",
+        "name": "隔壁帮个忙",
+        "passenger": "芽芽",
+        "crew": "bird2",
+        "nest": 1,
+        "photo": ["nests", 4, "芽芽回巢了，窝里有2只小啾。"],
+        "legs": [
+          {
+            "rows": ["..FML..", ".PPHLM.", "HPLHFHM", "FMHMPLF", "HHPMHLF", "LLMFFHH"],
+            "route": {
+              "wheels": [
+                [31, 62]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5, 7]
+            },
+            "wind": 5,
+            "example": [43, 53]
+          }
+        ]
+      },
+      {
+        "id": "rescue-09",
+        "name": "线头上的近路",
+        "passenger": "豆豆",
+        "crew": "bird2",
+        "nest": 2,
+        "feature": "turns",
+        "photo": ["nests", 5, "豆豆回巢了，窝里有3只小啾。"],
+        "legs": [
+          {
+            "rows": ["F.....H", "ML...ML", "PHMFMLH", "LMLPFHF", "PMPLFFH", "LHHMHLM", "PLHPPMF"],
+            "route": {
+              "wheels": [
+                [31, 74]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3, 4]
+            },
+            "wind": 6,
+            "pins": [
+              [32, "shuttle"]
+            ],
+            "example": [32, 33]
+          }
+        ]
+      },
+      {
+        "id": "rescue-10",
+        "name": "先翻开口袋",
+        "passenger": "杏仁",
+        "crew": "bird3",
+        "nest": 0,
+        "sky": "evening",
+        "photo": ["nests", 6, "杏仁回巢了，窝里有1只小啾。"],
+        "legs": [
+          {
+            "rows": ["FLM....", "HFFLFM.", "PPHPFHF", "MFLMPLP", "FLHLFHH", "MPHPMCH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3]
+            },
+            "wind": 5,
+            "pins": [
+              [25, "shuttle"]
+            ],
+            "example": [24, 25]
+          },
+          {
+            "rows": ["MPHLPFP", "MPFFLHM", "LHMLMLM", "PHHFMPL", "PMMLHFF", "LPHPMFM", "MMFLMMP"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 3, 7]
+            },
+            "wind": 6,
+            "pins": [
+              [61, "shuttle"]
+            ],
+            "example": [61, 62]
+          }
+        ]
+      },
+      {
+        "id": "rescue-11",
+        "name": "同一条缝",
+        "passenger": "绒桃",
+        "crew": "bird3",
+        "nest": 1,
+        "sky": "evening",
+        "feature": "turns",
+        "photo": ["nests", 7, "绒桃回巢了，窝里有2只小啾。"],
+        "legs": [
+          {
+            "rows": ["P.....H", "FP...PP", "PLFHLLM", "FMLHLPF", "MLLMHMP", "LHPPFLM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [5]
+            },
+            "wind": 5,
+            "pins": [
+              [54, "shuttle"]
+            ],
+            "example": [54, 55]
+          }
+        ]
+      },
+      {
+        "id": "rescue-12",
+        "name": "两声咔哒",
+        "passenger": "小柚",
+        "crew": "bird3",
+        "nest": 2,
+        "sky": "evening",
+        "outro": "bedtime",
+        "bonusOutro": "bow",
+        "forward": "晚安，紫云",
+        "feature": "relay",
+        "photo": ["nests", 8, "小柚回巢了，窝里有3只小啾。"],
+        "legs": [
+          {
+            "rows": ["..FFL..", ".LFMLP.", "FLHHFPH", "FHMMPFH", "MFMLHPP", "LHLPFHM"],
+            "route": {
+              "wheels": [
+                [41, 61]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 2, 7]
+            },
+            "wind": 5,
+            "pins": [
+              [42, "shuttle"]
+            ],
+            "example": [51, 52]
+          },
+          {
+            "rows": ["LPPHLFL", "MMFHFLF", "FHFLMML", "PMMFLPH", "PMPHMHF", "HHFFPML", "PMHPLHM"],
+            "route": {
+              "wheels": [
+                [11, 72],
+                [17, 73]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3]
+            },
+            "wind": 6,
+            "example": [16, 26]
+          }
+        ]
+      }
+    ],
+    "hints": "request"
+  },
+  {
+    "id": "mail",
+    "title": "月灯邮局",
+    "area": 2,
+    "sky": "moonlight",
+    "crew": "moth",
+    "encore": "mailNote",
+    "threshold": 30,
+    "levels": [
+      {
+        "id": "mail-01",
+        "name": "接住灯灯",
+        "passenger": "灯灯",
+        "entry": "mailStart",
+        "photo": ["maila", 3, "姐姐一伸手，把灯灯接进吊篮。"],
+        "legs": [
+          {
+            "rows": ["FMLHMHH", "FMLPPLL", "PHHPMMF", "PLLFHLH", "LHMHPPM", "MPPLHPF", "PLMMHLL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [43, "shuttle"]
+            ],
+            "example": [33, 43]
+          }
+        ]
+      },
+      {
+        "id": "mail-02",
+        "name": "灯亮了",
+        "passenger": "灯灯",
+        "photo": ["maila", 4, "萤火虫借给灯灯一点光。"],
+        "legs": [
+          {
+            "rows": ["LLH....", "HFPPHM.", "HPMHLML", "PMLMHFH", "LFFPLFF", "PFHLFLP", "PLHFLHH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3, 6]
+            },
+            "wind": 6,
+            "pins": [
+              [61, "shuttle"]
+            ],
+            "example": [33, 43]
+          }
+        ]
+      },
+      {
+        "id": "mail-03",
+        "name": "萤火引路",
+        "passenger": "灯灯",
+        "photo": ["maila", 5, "三盏小灯拉起红线，飘过邮局的屋顶。"],
+        "legs": [
+          {
+            "rows": ["M.....M", "HM...MP", "PPMFCLL", "FLPCPHF", "FFMLMFP", "MCCHPHM", "HMPHHMP", "LLMPCCL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [66, "dart"]
+            ],
+            "example": [65, 66]
+          }
+        ]
+      },
+      {
+        "id": "mail-04",
+        "name": "风里一颗心",
+        "passenger": "灯灯",
+        "photo": ["maila", 6, "姐姐接住一封粉色的小信。"],
+        "legs": [
+          {
+            "rows": ["..HLF..", ".MFHMM.", "PPMLLFP", "LPHFMPM", "HLHMFHM", "LFMHMHL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 4, 6],
+              "collect": ["H", 3]
+            },
+            "wind": 5,
+            "demonstrate": true,
+            "pins": [
+              [43, "dart"]
+            ],
+            "example": [63, 64]
+          },
+          {
+            "rows": ["LLHPPFH", "HHMHHLF", "PPFFPML", "FMHHLMH", "HPMLLHL", "MLPMMFP", "LLPPHPH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 5, 6],
+              "collect": ["H", 4]
+            },
+            "wind": 6,
+            "pins": [
+              [63, "shuttle"],
+              [35, "dart"]
+            ],
+            "example": [52, 53]
+          }
+        ]
+      },
+      {
+        "id": "mail-05",
+        "name": "满满的邮袋",
+        "passenger": "灯灯",
+        "photo": ["maila", 7, "蓝的、绿的、粉的都找到了。还差一封。"],
+        "legs": [
+          {
+            "rows": [".....MCM", "..MHCFFH", "CPHMFPCP", "LCPFLLCF", "FMMLFMFM", "HLFLCCHF", "LPMHCHPM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 5, 7],
+              "collect": ["L", 5]
+            },
+            "wind": 6,
+            "pins": [
+              [35, "shuttle"],
+              [25, "dart"]
+            ],
+            "example": [44, 45]
+          }
+        ]
+      },
+      {
+        "id": "mail-06",
+        "name": "挂在月牙上",
+        "passenger": "灯灯",
+        "photo": ["maila", 8, "月亮弯里卡着的，不就是紫云的信吗？"],
+        "legs": [
+          {
+            "rows": ["LFLPMFH", "MMLMFLM", "HPFLFHP", "PFHLHFP", "HLHPMHF", "FFMFHLM", "PPLHFFH", "FMHLMFL"],
+            "route": {
+              "wheels": [
+                [31, 82]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3]
+            },
+            "wind": 6,
+            "pins": [
+              [65, "shuttle"]
+            ],
+            "example": [63, 64]
+          },
+          {
+            "rows": ["P......M", "MH....HH", "PLMPCCLP", "PPLFMCHC", "CMCLMFHL", "FPMMFMPP", "FLPCCHLH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [5, 7],
+              "collect": ["P", 5]
+            },
+            "wind": 6,
+            "pins": [
+              [34, "dart"]
+            ],
+            "example": [55, 65]
+          }
+        ]
+      },
+      {
+        "id": "mail-07",
+        "name": "红绳套月",
+        "passenger": "灯灯",
+        "entry": "mailTurn",
+        "photo": ["mailb", 1, "灯灯甩出一圈毛线，追着信飞。"],
+        "legs": [
+          {
+            "rows": ["..PFM..", ".LLHPM.", "FPFMPLF", "MPMMFLL", "MLFFPFM", "FFMMHPH", "FHMPFLF"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 4, 5],
+              "bows": [
+                [77, 1]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [45, "kite"]
+            ],
+            "example": [45, 55]
+          }
+        ]
+      },
+      {
+        "id": "mail-08",
+        "name": "好险呀",
+        "passenger": "灯灯",
+        "photo": ["mailb", 2, "三个绳结都挂上了树枝，浪花就在底下。"],
+        "legs": [
+          {
+            "rows": ["....PMM", ".PFLLHP", "MLHHMMF", "LFMHLFP", "PFMLLFH", "FMLHPHL", "PMPMPLM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2],
+              "bows": [
+                [36, 1],
+                [56, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [44, "dart"]
+            ],
+            "example": [53, 63]
+          },
+          {
+            "rows": ["MPCHFHHC", "FMPHMFPF", "LLFFCMHP", "LMPHLLFH", "PFFCFHMF", "MCFMHLFL", "CPMMHPMC"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 5],
+              "collect": ["M", 4]
+            },
+            "wind": 6,
+            "pins": [
+              [47, "kite"],
+              [75, "shuttle"]
+            ],
+            "example": [55, 56]
+          }
+        ]
+      },
+      {
+        "id": "mail-09",
+        "name": "再低一点",
+        "passenger": "灯灯",
+        "photo": ["mailb", 3, "姐姐让吊篮再低一点，刚好能碰到信。"],
+        "legs": [
+          {
+            "rows": ["C......H", "MF....FC", "FLHCMHMF", "CPHPHPPH", "MLLMPCFP", "CMHLCFMM", "FLMPMHFP", "MPHCPPCL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [4],
+              "bows": [
+                [46, 1],
+                [84, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [48, "shuttle"],
+              [47, "kite"]
+            ],
+            "example": [44, 45]
+          }
+        ]
+      },
+      {
+        "id": "mail-10",
+        "name": "三枚蝴蝶结",
+        "passenger": "灯灯",
+        "photo": ["mailb", 4, "灯灯把挂松的三个结又系紧了。"],
+        "legs": [
+          {
+            "rows": ["HHM.....", "LPHPMF..", "FMMFCMCP", "MFPLMHHM", "MCCFFCCF", "PLPCHCML", "LCPHMPPF"],
+            "route": {
+              "wheels": [
+                [11, 73]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 5],
+              "bows": [
+                [54, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [65, "kite"]
+            ],
+            "example": [54, 64]
+          },
+          {
+            "rows": ["HHPPCMHF", "FMPFCMML", "FCMMHPCP", "LCMHFLCF", "CMLPFHMP", "PHCMPLMH", "MCPMMPCP", "CPHCFLMC"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [5],
+              "bows": [
+                [77, 1],
+                [38, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [67, "shuttle"],
+              [53, "kite"]
+            ],
+            "example": [77, 87]
+          }
+        ]
+      },
+      {
+        "id": "mail-11",
+        "name": "住进瓶子里",
+        "passenger": "灯灯",
+        "photo": ["mailb", 5, "她们把信装进玻璃瓶，浪花再也打不湿它。"],
+        "legs": [
+          {
+            "rows": ["..LFF..", ".FMFML.", "CLLMLMC", "MHCHLPP", "FPLFFPH", "CMFCHCM", "FLFCFML"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 4],
+              "collect": ["M", 4]
+            },
+            "wind": 6,
+            "pins": [
+              [53, "shuttle"],
+              [55, "kite"]
+            ],
+            "example": [53, 54]
+          },
+          {
+            "rows": ["H......P", "MM....PP", "FFMMFFHH", "FHHPHMHL", "LHPMMFML", "MPLFHMLP", "MFHPPLHM", "PHHFMFFM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [4, 6],
+              "bows": [
+                [66, 1],
+                [43, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [54, "shuttle"]
+            ],
+            "example": [22, 32]
+          }
+        ]
+      },
+      {
+        "id": "mail-12",
+        "name": "扑通一声",
+        "passenger": "灯灯",
+        "outro": "mailEnd",
+        "forward": "谁接住了？",
+        "photo": ["mailb", 6, "风一拧，瓶子从篮子边上滚了出去！"],
+        "legs": [
+          {
+            "rows": ["..MPLH..", ".HPPMLM.", "HPLHLMLL", "FFHMPHFL", "PLPMLPFM", "LFPFFCMH", "FHLCPFHC", "LLHHPCPC"],
+            "route": {
+              "wheels": [
+                [41, 81]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 5],
+              "bows": [
+                [27, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [42, "shuttle"],
+              [25, "kite"]
+            ],
+            "example": [26, 36]
+          },
+          {
+            "rows": ["HFHMFPFL", "PPHPHFHH", "FFPLMLMP", "PCHCHFCC", "CFPFLHCM", "FLLMFPMF", "HCHPLMFP", "LPCLLCLM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2],
+              "collect": ["F", 6]
+            },
+            "wind": 7,
+            "pins": [
+              [24, "dart"]
+            ],
+            "example": [23, 33]
+          }
+        ]
+      }
+    ],
+    "hints": "request"
+  },
+  {
+    "id": "tide",
+    "title": "贝壳港",
+    "area": 3,
+    "sky": "harbor",
+    "crew": "otter",
+    "encore": "tideNote",
+    "threshold": 30,
+    "hints": "request",
+    "levels": [
+      {
+        "id": "tide-01",
+        "name": "拉住泡芙",
+        "passenger": "泡芙",
+        "entry": "tideStart",
+        "photo": ["tidea", 3, "姐姐把泡芙拉上了吊篮。"],
+        "legs": [
+          {
+            "rows": ["PLPFPFMP", "LMCCLHHL", "HPHMMFLM", "LMFMPMPF", "FFLCFLPP", "PLCCMPMM"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8]
+            },
+            "wind": 5,
+            "demonstrate": true,
+            "pins": [
+              [43, "fan"]
+            ],
+            "example": [43, 53]
+          }
+        ]
+      },
+      {
+        "id": "tide-02",
+        "name": "松开这一结",
+        "passenger": "泡芙",
+        "photo": ["tidea", 4, "泡芙从海星的小角上解开渔网。"],
+        "legs": [
+          {
+            "rows": ["PPHPPCCF", "HLFFHCHP", "LPMPPFLF", "HCFHLFPM", "PFHCPHCF", "CLCFLFLM", "PMPHHLML"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [65, "kite"],
+              [34, "dart"]
+            ],
+            "example": [56, 66]
+          },
+          {
+            "rows": ["LMPCHCMF", "LCHFCMLH", "PHFHHFLP", "FMCLMCFH", "HLLMPHPC", "PHHMPMPL", "CPCHHCFL"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [32, 2]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [35, "fan"]
+            ],
+            "example": [32, 33]
+          }
+        ]
+      },
+      {
+        "id": "tide-03",
+        "name": "三颗小海星",
+        "passenger": "泡芙",
+        "photo": ["tidea", 5, "小海星们一二三，一起跳回水里。"],
+        "legs": [
+          {
+            "rows": ["FHMHFCC", "MLLCMFF", "LFCLMMF", "FHCFHPL", "MLFMPLH", "FCLHCCH", "MHPCMHP", "PFCPLPM"],
+            "route": {
+              "wheels": [
+                [17, 86]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [6],
+              "bows": [
+                [32, 1],
+                [57, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [64, "dart"]
+            ],
+            "example": [64, 74]
+          },
+          {
+            "rows": ["FMMLFHCC", "FCMHCHMF", "CPLFCLFH", "MLMLHCPC", "FHFMFHMF", "LFHLPPLM", "FPMCFCFF", "CPPFCMFM"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["C", 5]
+            },
+            "wind": 6,
+            "pins": [
+              [44, "kite"],
+              [43, "fan"]
+            ],
+            "example": [33, 43]
+          }
+        ]
+      },
+      {
+        "id": "tide-04",
+        "name": "珊瑚丛里",
+        "passenger": "泡芙",
+        "photo": ["tidea", 6, "漂流瓶还挂在珊瑚旁的渔网上。"],
+        "legs": [
+          {
+            "rows": ["LLPLPHLH", "CFFMCCML", "MFPLCHHM", "PPMCPMPL", "MFFHFHMH", "CPHHFLLC", "PPLLCLFF", "FCMCMCMF"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [54, 2],
+                [62, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [64, "fan"],
+              [75, "shuttle"]
+            ],
+            "example": [42, 52]
+          },
+          {
+            "rows": ["C......F", "HC....FL", "PLFPLMCC", "HFHHFCMM", "FPMFPLHH", "HCLCPFPF", "CPHLMLMM", "HPFMLPHM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 7],
+              "collect": ["M", 6]
+            },
+            "wind": 7,
+            "pins": [
+              [41, "dart"]
+            ],
+            "example": [36, 46]
+          }
+        ]
+      },
+      {
+        "id": "tide-05",
+        "name": "跟着泡泡",
+        "passenger": "泡芙",
+        "photo": ["tidea", 7, "泡芙一个猛子扎进海里。"],
+        "legs": [
+          {
+            "rows": ["PMH.....", "LPFCCP..", "PFMPCHHP", "HFHHLCHL", "MCFPPMMF", "HLLMFHPC", "HPLFCPPH", "MFMMHFCH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5, 7],
+              "bows": [
+                [31, 1],
+                [61, 2]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [46, "anchor"]
+            ],
+            "example": [45, 46]
+          }
+        ]
+      },
+      {
+        "id": "tide-06",
+        "name": "贝壳合上了",
+        "passenger": "泡芙",
+        "photo": ["tidea", 8, "大贝壳一合嘴，把漂流瓶吞了进去！"],
+        "legs": [
+          {
+            "rows": ["FHPFHCMM", "HMCHFLPL", "FHPMCLPH", "PMFFHMLL", "PFMCLHFM", "HMHLLFFM", "HCPLHMCH", "CCHFPMPP"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["M", 4]
+            },
+            "wind": 6,
+            "pins": [
+              [88, "shuttle"]
+            ],
+            "example": [85, 86]
+          },
+          {
+            "rows": ["PPLFLFPM", "CMFMHM..", "PPHPLH..", "MLCMMCC.", "LLCFPHL.", "MFPLFLFH", "CHMFPLPP", "CCPHCCHH"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [78, 2],
+                [35, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [31, "anchor"],
+              [32, "fan"]
+            ],
+            "example": [33, 34]
+          }
+        ]
+      },
+      {
+        "id": "tide-07",
+        "name": "拔出线头",
+        "passenger": "泡芙",
+        "entry": "tideTurn",
+        "photo": ["tideb", 1, "泡芙咬住那根线，向后一拔。"],
+        "legs": [
+          {
+            "rows": ["MMCCLFFH", "FPCMHCMF", "LLMHPHMC", "LFHHMLFC", "FCPCFLHM", "LMHPMCCL", "CCLCLCMC"],
+            "route": {
+              "wheels": [
+                [18, 71],
+                [21, 77]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 7]
+            },
+            "wind": 6,
+            "pins": [
+              [24, "kite"]
+            ],
+            "example": [18, 28]
+          },
+          {
+            "rows": ["..HMLF..", ".CMFHHF.", "HCMLPCCF", "CPHCFFPH", "LPHMPLCM", "CLLCCMMC", "LFHFPLLH", "CMLFHMFM", "MFCHMFLL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [4, 5, 6],
+              "collect": ["H", 5],
+              "bows": [
+                [34, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [41, "dart"],
+              [66, "anchor"]
+            ],
+            "example": [58, 68]
+          }
+        ]
+      },
+      {
+        "id": "tide-08",
+        "name": "一粒珍珠",
+        "passenger": "泡芙",
+        "photo": ["tideb", 2, "贝壳张开了嘴。除了瓶子，还送给泡芙一粒珍珠。"],
+        "legs": [
+          {
+            "rows": ["PHHCPFPH", "MHMMFCHF", "CCFPHMPM", "MFPHMHHM", "PPMCFLLC", "LCFLMHHF", "CCMPLPFP"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [51, 2],
+                [23, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [52, "anchor"]
+            ],
+            "example": [43, 53]
+          },
+          {
+            "rows": ["LFFLMMHC", "HCFMLFCC", "..LHFPMH", "..CCMMPL", "MCPFHPFM", "PPLLHCLM", ".FCHCLFP", "CMPCPPML"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["P", 4],
+              "bows": [
+                [86, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [36, "fan"],
+              [64, "shuttle"]
+            ],
+            "example": [46, 47]
+          }
+        ]
+      },
+      {
+        "id": "tide-09",
+        "name": "漂回码头",
+        "passenger": "泡芙",
+        "photo": ["tideb", 3, "泡芙把珍珠和漂流瓶搁在肚皮上，慢慢漂了回来。"],
+        "legs": [
+          {
+            "rows": ["M......M", "HH....LL", "MMHPHLPH", "PMMFPFLP", "LLHFMFHH", "LPFPMHHF", "MHLLFLPF"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3],
+              "bows": [
+                [44, 1],
+                [58, 1],
+                [67, 1]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [66, "shell"]
+            ],
+            "example": [56, 66]
+          },
+          {
+            "rows": ["PMCMLCPF", ".MPLHMMF", ".PCPPCLH", "..FCMFHP", "LFLLPCLC", "..CCFLPL", "CFCHLMPL", "LLPPCMFM"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["L", 5]
+            },
+            "wind": 6,
+            "pins": [
+              [54, "anchor"],
+              [38, "kite"]
+            ],
+            "example": [51, 52]
+          }
+        ]
+      },
+      {
+        "id": "tide-10",
+        "name": "信没有湿",
+        "passenger": "泡芙",
+        "photo": ["tideb", 4, "姐姐轻轻打开玻璃瓶，信还是干的。"],
+        "legs": [
+          {
+            "rows": [".....PLF", "..HHFCPM", "MCMPFCPF", "HCPLMHMH", "HHLHCMFL", "FMCHPPLF", "CHLCFFHC", "PMHCCLPF"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2],
+              "collect": ["H", 5],
+              "bows": [
+                [47, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [32, "anchor"],
+              [42, "shell"]
+            ],
+            "example": [53, 54]
+          },
+          {
+            "rows": ["FHFMHHCF", "CMHCFH..", "LMLMLF..", "FLHFHFLM", "PFPPLPM.", "HPHFCHH.", "LLHPFL..", "HHPMCHFH"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [45, 2],
+                [33, 2]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [82, "shell"],
+              [52, "dart"]
+            ],
+            "example": [82, 83]
+          }
+        ]
+      },
+      {
+        "id": "tide-11",
+        "name": "快看那边",
+        "passenger": "泡芙",
+        "photo": ["tideb", 5, "她们从望远镜里看到紫云已经飘上山顶。"],
+        "legs": [
+          {
+            "rows": ["MPFCCLHF", "MPMFLCHM", "CFLPMCLC", "HHLFCFLL", "HMMPHCML", "MCPFHPMM", "PFLCLPLP", "LCPMFHCH"],
+            "route": {
+              "wheels": [
+                [18, 83]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [3],
+              "bows": [
+                [43, 2],
+                [45, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [37, "shell"]
+            ],
+            "example": [57, 58]
+          },
+          {
+            "rows": ["LCPFHMPC", "LPMFLLHP", "HLHHPCML", "..LPCMPH", ".PCLMFHL", "..CFLHCF", ".HHFCLCL", "..MCFLMM", "PFLPMPLL"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["M", 5]
+            },
+            "wind": 8,
+            "pins": [
+              [74, "shell"],
+              [38, "fan"]
+            ],
+            "example": [84, 85]
+          }
+        ]
+      },
+      {
+        "id": "tide-12",
+        "name": "空铃铛",
+        "passenger": "泡芙",
+        "outro": "tideEnd",
+        "forward": "听听铃铛",
+        "photo": ["tideb", 6, "海浪冲来一只金铃铛。红绳断了，铃舌也不见了。"],
+        "legs": [
+          {
+            "rows": ["..CLHM..", ".FMFMLH.", "LCCLCLCM", "MMCHFHFH", "PLPLHPHF", "LPFHPMCH", "FMMFCMPP"],
+            "route": {
+              "wheels": [
+                [41, 71]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 4, 6]
+            },
+            "wind": 6,
+            "pins": [
+              [48, "shuttle"],
+              [25, "fan"]
+            ],
+            "example": [57, 58]
+          },
+          {
+            "rows": ["PPLHCHPC", "HPHMCHM.", "CLMLFML.", "LLCMHL..", "PCHFHPL.", "FCCMCCM.", "PHPHFPH.", "HFLPCCHP"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [34, 2],
+                [21, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [23, "anchor"],
+              [62, "shell"]
+            ],
+            "example": [43, 53]
+          },
+          {
+            "rows": ["L......H", "PH....PP", "HHCHLHMC", "CPMLMPLC", "FMMFMCLM", "LCLFPHFP", "CPMHLPCF", "LPHCMCMF", "CHCLPPCC"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5, 7],
+              "collect": ["P", 6]
+            },
+            "wind": 7,
+            "pins": [
+              [45, "dart"]
+            ],
+            "example": [54, 55]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "title": "风铃雪山",
+    "area": 4,
+    "sky": "aurora",
+    "crew": "fox",
+    "encore": "snowNote",
+    "threshold": 30,
+    "hints": "request",
+    "levels": [
+      {
+        "id": "snow-01",
+        "name": "抱紧小霜",
+        "passenger": "小霜",
+        "entry": "snowStart",
+        "photo": ["snowa", 3, "姐姐抱住小霜，先暖暖它冰凉的耳朵。"],
+        "legs": [
+          {
+            "rows": ["HPPCFHLH", "LHMMPFPP", "FMPFMFHF", "LHFHPMHP", "MLPMLLPP", "HHMPPMMF"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [35, "frost"]
+            ],
+            "example": [25, 35]
+          },
+          {
+            "rows": ["PFFHMHMM", "FCPPMHCF", "LMCLCFHM", "CCHP.PHC", "FFLMLPMP", "LFPM.HLF", "LPHFHHCC"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5]
+            },
+            "wind": 7,
+            "pins": [
+              [37, "kite"],
+              [76, "anchor"]
+            ],
+            "example": [26, 27]
+          }
+        ]
+      },
+      {
+        "id": "snow-02",
+        "name": "珍珠和金铃",
+        "passenger": "小霜",
+        "photo": ["snowa", 4, "小霜认出了自己的金铃铛。姐姐拿出能做铃舌的珍珠。"],
+        "legs": [
+          {
+            "rows": ["LCLPHPPM", "CHPMCPCM", "MMLPCFCP", "LCFMPFMM", "FCMMFPHF", "PFPFPHFF", "CHMMPPML", "CFLHCMLL"],
+            "route": {
+              "wheels": [
+                [18, 82],
+                [11, 85]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5]
+            },
+            "wind": 7,
+            "pins": [
+              [66, "frost"],
+              [44, "kite"]
+            ],
+            "example": [55, 56]
+          },
+          {
+            "rows": ["PLCMHMHP", ".FCLPMLC", ".HFMPHLL", ".MFFCFHF", "PLHHLCLC", ".LLMFCFL", ".MFHCHMP", "LPMPCLPM"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "bows": [
+                [37, 1],
+                [23, 2],
+                [63, 1]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [45, "shuttle"],
+              [44, "anchor"]
+            ],
+            "example": [47, 57]
+          }
+        ]
+      },
+      {
+        "id": "snow-03",
+        "name": "雪地上的脚印",
+        "passenger": "小霜",
+        "photo": ["snowa", 5, "雪地里有小脚印，还有一路散落的红线。"],
+        "legs": [
+          {
+            "rows": ["LHLHFFPM", "LPP.HMPM", "HFF.LLFL", "HMF.MFPM", "FPL.HLHP", "MFML.PPL", "HPPMHPLF", "PHMHFHLP"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["H", 4]
+            },
+            "wind": 6,
+            "pins": [
+              [38, "frost"]
+            ],
+            "example": [37, 38]
+          },
+          {
+            "rows": [".....MMC", "..HMHHPF", "FLFLPFLP", "FPMHLMLF", "CLLFPHMP", "FHCFFLLH", "MPCMMPMH", "PMHPFMLL"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 7],
+              "bows": [
+                [41, 2],
+                [72, 2]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [27, "kite"],
+              [62, "frost"]
+            ],
+            "example": [51, 61]
+          }
+        ]
+      },
+      {
+        "id": "snow-04",
+        "name": "拔河",
+        "passenger": "小霜",
+        "photo": ["snowa", 6, "一二三，拔！红绳从积雪里露了出来。"],
+        "legs": [
+          {
+            "rows": ["P......C", "FC....PM", "FCCFMHHM", "LMPMCPLF", "PMCCMPFF", "MLPMHHCL", "LFPLHLFM", "CHLMFPCH", "LCFLPCHC"],
+            "route": {
+              "wheels": [
+                [21, 94]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [4]
+            },
+            "wind": 7,
+            "pins": [
+              [45, "frost"],
+              [56, "shell"]
+            ],
+            "example": [45, 55]
+          },
+          {
+            "rows": ["FMLLFCHM", "HMP.CHPM", "PPLHCLMP", "LHH.LLPL", "LFFMLFFP", "HPPH.FLM", "FML.PPMF", "LPPMMHLH"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [37, 1],
+                [46, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [31, "shuttle"]
+            ],
+            "example": [55, 56]
+          }
+        ]
+      },
+      {
+        "id": "snow-05",
+        "name": "打个蝴蝶结",
+        "passenger": "小霜",
+        "photo": ["snowa", 7, "两个小伙伴在铃铛顶上系了一个结。"],
+        "legs": [
+          {
+            "rows": ["FCCHMCHL", "FHLFHPHL", "CCHMLCPM", "HFCFML..", "MCLLPHH.", "MFPHMPFP", "HMPHPPFM"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [53, 2],
+                [66, 1]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [73, "bell"]
+            ],
+            "example": [73, 74]
+          },
+          {
+            "rows": ["CLPPMHPF", "PMMFCLMC", "..LLCHCF", "MPFLHPLM", ".PPFLCPM", "..PCFHPF", ".LHMPHFH", "CMMHMCLM"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "bows": [
+                [52, 2],
+                [35, 2]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [57, "shuttle"],
+              [66, "dart"]
+            ],
+            "example": [46, 47]
+          }
+        ]
+      },
+      {
+        "id": "snow-06",
+        "name": "滚过小桥",
+        "passenger": "小霜",
+        "photo": ["snowa", 8, "起风了！珍珠骨碌碌滚过了小桥。"],
+        "legs": [
+          {
+            "rows": ["PMLLPPLH", "PMPCLHPM", "MLPLHMLM", "LLHCMLHF", "PFHHMLMP", "PFMFCHFF", "HHMCPMML", "LHPFMHFF"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["P", 5]
+            },
+            "wind": 7,
+            "pins": [
+              [76, "bell"],
+              [17, "fan"]
+            ],
+            "example": [17, 27]
+          },
+          {
+            "rows": ["L......F", "FM....PF", "LPLFHMMP", "MLPFHPFH", "FFHCFLHH", "MFHPCFFM", "LMPPCMPP", "MHLLHCHC"],
+            "route": {
+              "wheels": [
+                [31, 83],
+                [18, 84]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 4]
+            },
+            "wind": 7,
+            "pins": [
+              [65, "kite"]
+            ],
+            "example": [54, 55]
+          }
+        ]
+      },
+      {
+        "id": "snow-07",
+        "name": "朝雪地吹口气",
+        "passenger": "小霜",
+        "entry": "snowTurn",
+        "photo": ["snowb", 1, "俩人轻轻一吹，雪花底下露出亮晶晶的一角。"],
+        "legs": [
+          {
+            "rows": ["..CFCL..", ".FHPFCL.", "PFLPHPFH", "LPCHPMCP", "FMFPFLLM", "PLMHCHFH", "FLCPLMCL", "HFHLMHLL", "MHLPFPPM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 2, 7],
+              "collect": ["P", 5],
+              "bows": [
+                [74, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [55, "shuttle"]
+            ],
+            "example": [44, 45]
+          },
+          {
+            "rows": ["CPCPHHCL", "CPLM.PCL", "HCFPLMHF", "MHF.LLHH", "FCM.HFFL", "PLFCFMPM", "HCFM.CLL", "FHCPLFCC"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [56, 2],
+                [72, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [21, "shell"],
+              [57, "bell"]
+            ],
+            "example": [55, 65]
+          }
+        ]
+      },
+      {
+        "id": "snow-08",
+        "name": "找到啦",
+        "passenger": "小霜",
+        "photo": ["snowb", 2, "小霜赶紧用两只爪子抱住珍珠。"],
+        "legs": [
+          {
+            "rows": ["M.......", "PC......", "HLL..PPH", "HCLPHHCM", "LMPCCMPP", "LLFPHCLM", "CPMMFFLP", "PCMPPMML"],
+            "route": {
+              "wheels": [
+                [58, 85]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [5, 8],
+              "bows": [
+                [45, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [66, "anchor"]
+            ],
+            "example": [56, 66]
+          },
+          {
+            "rows": ["MMLMLMFL", "PHHFFHF.", "MFPPML..", "FLFMMF..", "FPHHLF..", "LMMFFP..", "HMPFHMFH", "PHPLHHPF"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "collect": ["M", 4],
+              "bows": [
+                [76, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [12, "fan"],
+              [24, "shuttle"]
+            ],
+            "example": [13, 14]
+          },
+          {
+            "rows": ["MLMPPCFP", "MLF.MMLF", "PHHP.PFF", "PMHL.HLH", "LFPMLPLL", "HHPP.MHH", "HFFLHLPL", "PPFM.HMM", "MHMMLFHP"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["P", 5]
+            },
+            "wind": 8,
+            "pins": [
+              [17, "bell"],
+              [38, "dart"],
+              [46, "anchor"]
+            ],
+            "example": [91, 92]
+          }
+        ]
+      },
+      {
+        "id": "snow-09",
+        "name": "掉进木缝的针",
+        "passenger": "小霜",
+        "photo": ["snowb", 3, "穿线的针掉到了桥板缝里。"],
+        "legs": [
+          {
+            "rows": ["FPMFPCMC", "MPCFFLLC", "HHCPPHHP", "HPFMFFLM", "..LPLCFF", ".PMCHHLL", "CFHPCFHF", "FLLFFLMF"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "bows": [
+                [84, 2],
+                [65, 1],
+                [64, 1]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [77, "horseshoe"]
+            ],
+            "example": [67, 77]
+          },
+          {
+            "rows": ["M......F", "HC....MP", "FPHPFHMM", "PFLLPCLC", "CFPFHCLP", "PMPFLPHH", "MFCMCFPH", "PHHLFCPC"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 4, 6],
+              "collect": ["F", 6],
+              "bows": [
+                [64, 1]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [43, "bell"],
+              [68, "shell"],
+              [47, "shuttle"]
+            ],
+            "example": [62, 72]
+          }
+        ]
+      },
+      {
+        "id": "snow-10",
+        "name": "吸铁石",
+        "passenger": "小霜",
+        "photo": ["snowb", 4, "小霜用吸铁石从木板缝里吸起了针。"],
+        "legs": [
+          {
+            "rows": ["HFMLMMLL", "HMLHCM..", "CLFCCHC.", "MHFLHPMC", "PMPLMLML", "FLHHCPCL", "PFHCCF..", "MCPHMHCM", "PCPFPPHM"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "collect": ["M", 5],
+              "bows": [
+                [14, 2]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [64, "anchor"],
+              [74, "frost"]
+            ],
+            "example": [74, 84]
+          },
+          {
+            "rows": ["MPPHPLFM", "FFHL.HHP", "MFM.PHMM", "HHFL.FPF", "LMPHHMPH", "PMMH.MFP", "PPFLMFHM", "MFMMHFLP"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [84, 1],
+                [15, 2]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [14, "kite"],
+              [85, "horseshoe"]
+            ],
+            "example": [75, 85]
+          }
+        ]
+      },
+      {
+        "id": "snow-11",
+        "name": "装上铃舌",
+        "passenger": "小霜",
+        "photo": ["snowb", 5, "红绳穿过珍珠，金铃铛终于有了铃舌。"],
+        "legs": [
+          {
+            "rows": ["M......C", "HM....HL", "FPFCPFHM", "MMPHCMPP", "HHLPMLFH", "MPCMCHLL", "PHCHPCPC", "LCLMFHFF"],
+            "route": {
+              "wheels": [
+                [28, 86]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [6, 7],
+              "collect": ["P", 5]
+            },
+            "wind": 7,
+            "pins": [
+              [86, "frost"],
+              [73, "horseshoe"]
+            ],
+            "example": [82, 83]
+          },
+          {
+            "rows": ["PFLCMHHP", "..MHFPHC", "..FMHPFM", "..FFMCLC", ".CCLHLPM", ".PCHFMFP", "..LLCHMP", "CMLPFLHL", "LMPLLPHF"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "bows": [
+                [83, 2],
+                [63, 1],
+                [43, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [87, "horseshoe"]
+            ],
+            "example": [76, 77]
+          }
+        ]
+      },
+      {
+        "id": "snow-12",
+        "name": "最远的回声",
+        "passenger": "小霜",
+        "outro": "snowEnd",
+        "forward": "谁听见了？",
+        "photo": ["snowb", 6, "小霜拉动红绳，铃声一直传到雪山外。"],
+        "legs": [
+          {
+            "rows": ["LHFMHMML", "FLCP.LMF", "LFC.LCFP", "LMMF.MLM", "PCLC.FLC", "HFMPMFPH", "MLML.HLL", "FFLHLMFL"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [44, 1],
+                [66, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [63, "fan"],
+              [72, "kite"]
+            ],
+            "example": [43, 53]
+          },
+          {
+            "rows": ["PHCMPCPF", "CFHLCH..", "HPPMFMH.", "CMCPPMM.", "HLHLLH..", "LPFLPM..", "FCFMPPHH", "PMMHHCFL", "PFHLCCMM"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "collect": ["P", 5]
+            },
+            "wind": 7,
+            "pins": [
+              [83, "frost"],
+              [53, "shell"]
+            ],
+            "example": [74, 84]
+          },
+          {
+            "rows": ["HLLFPCMP", "MCCFPMLC", "PMLLCFPL", "HCFHLHFM", "MHPFMFMH", "FPCMLHLF", "PLHFCFPH", "LHMMHPHL", "PCCFMLFM"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [3, 4],
+              "collect": ["H", 6],
+              "bows": [
+                [35, 1],
+                [36, 2]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [33, "horseshoe"]
+            ],
+            "example": [35, 45]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "star",
+    "title": "织星工坊",
+    "area": 5,
+    "sky": "sunset",
+    "crew": "lamb",
+    "encore": "starNote",
+    "threshold": 30,
+    "hints": "request",
+    "levels": [
+      {
+        "id": "star-01",
+        "name": "带上卷卷",
+        "passenger": "卷卷",
+        "entry": "starStart",
+        "photo": ["staratlas", 3, "姐姐带着卷卷和小口袋飞向云边。"],
+        "legs": [
+          {
+            "rows": ["..MMHL..", ".FFCCLM.", "CPHCMPLH", "MPCHMFPH", "HLCFHHCM", "FLMPLCPC", "PPLCFCFL", "CPFPPMHF"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3, 8],
+              "bows": [
+                [84, 1],
+                [36, 1],
+                [24, 1]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [73, "rocket"]
+            ],
+            "example": [72, 73]
+          },
+          {
+            "rows": ["LMLMMFPH", "PHHCPHHC", ".HMFPCMF", ".CMLFLHC", "..CHHLPC", ".CPLCMLM", "..CHFCCP", "MFHHLMFP"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["P", 4],
+              "bows": [
+                [46, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [74, "frost"],
+              [85, "horseshoe"]
+            ],
+            "example": [54, 64]
+          }
+        ]
+      },
+      {
+        "id": "star-02",
+        "name": "量一量",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 4, "卷卷拿它比了比信封，还得再大一点。"],
+        "legs": [
+          {
+            "rows": [".......C", "......LF", "HLP..FFH", "LMPMPLHP", "LCLHCCMF", "FPCFCHPM", "HHCLHFPL", "MPHCPLFL"],
+            "route": {
+              "wheels": [
+                [18, 84],
+                [41, 87]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [4, 7]
+            },
+            "wind": 9,
+            "pins": [
+              [76, "horseshoe"],
+              [52, "rocket"]
+            ],
+            "example": [52, 53]
+          },
+          {
+            "rows": ["CHFPCPFF", "CHLC.FLM", "LCH.FCPH", "LLF.MPHM", "HFCF.CCF", "MCHHCPFC", "CMH.LHMM", "CMC.LFFM", "PPLPCPFH"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["M", 5]
+            },
+            "wind": 7,
+            "pins": [
+              [33, "dart"],
+              [32, "anchor"]
+            ],
+            "example": [31, 32]
+          }
+        ]
+      },
+      {
+        "id": "star-03",
+        "name": "牵起红线",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 5, "她们从线轴上抽出长长的红线。"],
+        "legs": [
+          {
+            "rows": ["PPHMLFPH", "FFPFPFH.", "PLLMLMF.", "MPFHCC..", "FLCHPCF.", "CHMFPL..", "MFHLLHP.", "LLPMFCHL", "HCHLCHFP"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [43, 2],
+                [66, 2],
+                [25, 2]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [24, "bell"]
+            ],
+            "example": [23, 24]
+          },
+          {
+            "rows": ["L......H", "PH....PF", "HHCHLHMC", "CPMLMPLC", "FMMFMCLM", "LCLFPHFP", "CPMHLPCF", "LPHCMCMF", "CHCLPPCC"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5, 7],
+              "collect": ["P", 6],
+              "bows": [
+                [92, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [45, "shell"],
+              [68, "rocket"]
+            ],
+            "example": [54, 55]
+          }
+        ]
+      },
+      {
+        "id": "star-04",
+        "name": "试试大小",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 6, "先拿小兔样枕试试。这次刚刚好。"],
+        "legs": [
+          {
+            "rows": ["FLMLHMMH", "FPPF.HPH", "MHHPLCLC", "CCHF.PMC", "CPPL.LMM", "LCC.MPPC", "PMLC.MMF", "HPLLHPHH"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [48, 2],
+                [86, 1]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [51, "dart"],
+              [81, "shell"]
+            ],
+            "example": [51, 61]
+          },
+          {
+            "rows": ["........", ".C....H.", "LPC..HMC", "PLCHFCLC", "HMHHPLFL", "MFPFCHMP", "FHCHLLFC", "PPFFLMMP", "FMLMCHPC"],
+            "route": {
+              "wheels": [
+                [51, 98]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [8],
+              "bows": [
+                [46, 2]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [56, "shuttle"]
+            ],
+            "example": [47, 57]
+          },
+          {
+            "rows": ["CMMCCFMH", "..PPFMHH", "MLLFCHCL", "HMCHLCFL", ".MPLFLHP", "..LHFHMC", "..FPCCLF", "FCMPMMHC"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["L", 5],
+              "bows": [
+                [28, 2]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [42, "horseshoe"],
+              [52, "rocket"]
+            ],
+            "example": [31, 32]
+          }
+        ]
+      },
+      {
+        "id": "star-05",
+        "name": "金色花边",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 7, "卷卷用金线给口袋缝上花边。"],
+        "legs": [
+          {
+            "rows": ["P......L", "ML....PF", "CMLHPMLH", "HHLHLFHM", "HMCCMPLC", "LFPFHHLL", "MHPMFPHP", "CHLCLCCP"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [6],
+              "collect": ["H", 5],
+              "bows": [
+                [85, 1]
+              ]
+            },
+            "wind": 6,
+            "demonstrate": true,
+            "pins": [
+              [77, "prism"]
+            ],
+            "example": [67, 77]
+          },
+          {
+            "rows": ["FMLHPPMC", "LLFCMPLM", "LHMLLFMC", "PFCHCPLP", "PHCPFHFC", "LMPHMHLM", "FFCLMLCF", "LMPPCLMH"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [21, 2],
+                [77, 1],
+                [36, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [27, "frost"],
+              [53, "rocket"]
+            ],
+            "example": [63, 73]
+          }
+        ]
+      },
+      {
+        "id": "star-06",
+        "name": "彩虹下的约定",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 8, "紫云抱着兔耳枕来了！两人招呼它过来。"],
+        "legs": [
+          {
+            "rows": ["PMHFPMHF", "LLPLLF..", "HFMFLM..", "HMLHHP..", "LFLLPP..", "MPFHMH..", "FHLFFP..", "MLFLMFL.", "LHPMLMPM"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "collect": ["M", 5],
+              "bows": [
+                [73, 2]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [85, "prism"],
+              [61, "dart"],
+              [46, "shell"]
+            ],
+            "example": [85, 95]
+          },
+          {
+            "rows": ["FCLCLLHC", "LHCFPCPH", ".MPLHCFF", "LCLMCLMF", ".FPHFFML", ".MHPPFCC", ".HCPMHFL", "..MLFLMP", "MPFLCHPH"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["F", 5],
+              "bows": [
+                [36, 2]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [26, "dart"],
+              [42, "horseshoe"]
+            ],
+            "example": [13, 14]
+          }
+        ]
+      },
+      {
+        "id": "star-07",
+        "name": "最后一针",
+        "passenger": "卷卷",
+        "entry": "starTurn",
+        "photo": ["stardusk", 1, "一针一线，红口袋缝到了兔耳枕上。"],
+        "legs": [
+          {
+            "rows": ["..MFMC..", ".PMLCCP.", "LLFMPLHM", "PCHFCHHL", "LPMHFLMF", "PHLCLMPP", "CLFFLCCH", "CPHPHHCP"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [1, 7],
+              "bows": [
+                [86, 2],
+                [45, 2]
+              ]
+            },
+            "wind": 6,
+            "pins": [
+              [41, "anchor"]
+            ],
+            "example": [55, 56]
+          },
+          {
+            "rows": ["MHCMMLLC", "FFC.HCLH", "CHFM.FCM", "CHL.LLPP", "FMFFMHLH", "MCPP.LCH", "PCCL.HPC", "PPFFLPHP", "MMLLMFLF"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["L", 4]
+            },
+            "wind": 8,
+            "pins": [
+              [71, "bell"],
+              [16, "anchor"]
+            ],
+            "example": [12, 22]
+          },
+          {
+            "rows": ["......PL", "....LPHC", "PMCLCLHL", "MLHFFPCP", "HCLPMLHC", "CHMCMCML", "MPFLCLCP", "MPHMHPFH", "HCLPMCPC"],
+            "route": {
+              "wheels": [
+                [51, 92]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 5],
+              "bows": [
+                [55, 2],
+                [84, 1]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [33, "horseshoe"],
+              [81, "prism"]
+            ],
+            "example": [65, 75]
+          }
+        ]
+      },
+      {
+        "id": "star-08",
+        "name": "会飞的信箱",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 2, "紫云高兴地举起枕头。这下，信箱到哪儿，家就在哪儿。"],
+        "legs": [
+          {
+            "rows": ["LPP.....", "LMMPLH..", "HPCFHCMH", "PFMMLFCP", "FPLFPFMF", "FCPHPCHP", "LHPFCHHP", "CHLLHMCL", "CPMPCMFF"],
+            "route": {
+              "wheels": [
+                [58, 93]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [3],
+              "collect": ["H", 5]
+            },
+            "wind": 8,
+            "pins": [
+              [83, "shell"],
+              [73, "rocket"]
+            ],
+            "example": [52, 53]
+          },
+          {
+            "rows": ["HMCHPHLF", "CPCPMHP.", "LLFFCLP.", "MPPMPPC.", "CHMFHLL.", "FMLLPPCL", "LLHMCL..", "CFHCPFF.", "CLCPLCPF"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "collect": ["C", 6],
+              "bows": [
+                [24, 1]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [41, "prism"],
+              [46, "anchor"]
+            ],
+            "example": [46, 47]
+          }
+        ]
+      },
+      {
+        "id": "star-09",
+        "name": "小邮差来了",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 3, "灯灯飞过来了，手里是那封被退回三次的信。"],
+        "legs": [
+          {
+            "rows": ["PLMHHPCH", "FLPP.FPP", "LMF.MMLM", "MFM.HMPC", "HCLP.FBP", "MFHF.PFF", "LHL.CFPM", "CCPCLHPF"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "bows": [
+                [67, 1],
+                [82, 2]
+              ]
+            },
+            "wind": 8,
+            "demonstrate": true,
+            "example": [47, 57]
+          },
+          {
+            "rows": ["C......M", "CP....CH", "FCMCMHMH", "LFHPHPCP", "MFHLLPFL", "LPFFCCHM", "FMMHPCHL", "HCCPFHLM", "MPCLLHPH"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 6],
+              "collect": ["C", 6],
+              "bows": [
+                [87, 1],
+                [53, 2]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [44, "bell"],
+              [86, "shell"],
+              [92, "prism"]
+            ],
+            "example": [76, 77]
+          }
+        ]
+      },
+      {
+        "id": "star-10",
+        "name": "投递成功",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 4, "第一封信滑进了红口袋。"],
+        "legs": [
+          {
+            "rows": ["LPLPMCFP", "HLHMLHPM", "FMCLHFMF", "MMFMFLPF", "LPLPLCMM", "FCLHFHPC", "LMHMCLFP", "HPLMPLCH", "HPLHFMMP"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "collect": ["H", 5]
+            },
+            "wind": 7,
+            "pins": [
+              [11, "anchor"],
+              [55, "horseshoe"]
+            ],
+            "example": [12, 22]
+          },
+          {
+            "rows": ["CCHPLCPC", "CLLCHMF.", "MPCMFMM.", "CFPLCL..", "PFBPPL..", "PMFCFH..", "HHLCLCHP", "LHPHFFLF"],
+            "route": {},
+            "pocket": {
+              "flow": "left",
+              "exits": [8],
+              "bows": [
+                [35, 2],
+                [88, 1],
+                [54, 1]
+              ]
+            },
+            "wind": 7,
+            "example": [53, 63]
+          },
+          {
+            "rows": ["L......H", "PH....PP", "HHCHLHMC", "LPMLMPLC", "FMMFMCLM", "LCLFLHFP", "CPMHLPCF", "LPHCMCMF", "CHCLPPCC"],
+            "route": {
+              "wheels": [
+                [18, 92]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3],
+              "collect": ["P", 5]
+            },
+            "wind": 7,
+            "pins": [
+              [45, "frost"],
+              [78, "rocket"]
+            ],
+            "example": [67, 68]
+          }
+        ]
+      },
+      {
+        "id": "star-11",
+        "name": "一封邀请",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 5, "紫云拆开信。小兔和小啾绣了一张请柬，中间给它留了一个位置。"],
+        "legs": [
+          {
+            "rows": ["L......H", "HF....PL", "HMHHCFHC", "FPLBLFMC", "CMLFCCHF", "CPFMCPMC", "PMCHPPHF", "MCPPFLCM"],
+            "route": {
+              "wheels": [
+                [18, 86]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3, 6],
+              "bows": [
+                [81, 1],
+                [45, 1]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [73, "rocket"]
+            ],
+            "example": [44, 45]
+          },
+          {
+            "rows": ["LHLMMHPH", "FHMHLFLH", "FPPL.PLP", "LMFPFHHF", "FHML.FPF", "PPFL.FMM", "LPM.LLPP", "HFFH.HLM", "HLHFLMLM"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["H", 5],
+              "bows": [
+                [84, 1]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [28, "kite"],
+              [91, "bell"],
+              [32, "anchor"]
+            ],
+            "example": [34, 44]
+          },
+          {
+            "rows": ["PLHFHHMF", "MHFPMCPC", "PFPMMFPH", "..LHCCLM", "..CHPFCF", ".PLLHLFP", "FCLPPCMP", ".MMHFFHH", "MCHLHLHL"],
+            "route": {},
+            "pocket": {
+              "flow": "right",
+              "exits": [1],
+              "bows": [
+                [63, 2],
+                [46, 2],
+                [15, 2]
+              ]
+            },
+            "wind": 7,
+            "pins": [
+              [64, "fan"]
+            ],
+            "example": [64, 65]
+          }
+        ]
+      },
+      {
+        "id": "star-12",
+        "name": "星星被子",
+        "passenger": "卷卷",
+        "outro": "starEnd",
+        "forward": "打开那封信",
+        "photo": ["stardusk", 6, "大家把红心、蓝花、绿叶和紫蝶拼成一床大大的被子。"],
+        "legs": [
+          {
+            "rows": ["FPF.....", "HHPMCF..", "CCHLMFFM", "HFPCMPML", "CLPMHHCF", "HLFLMLFL", "HFPPCCML", "CCMLHFMF", "LFFHFCHP"],
+            "route": {
+              "wheels": [
+                [38, 95]
+              ]
+            },
+            "pocket": {
+              "flow": "down",
+              "exits": [5, 7],
+              "bows": [
+                [33, 2],
+                [47, 1]
+              ]
+            },
+            "wind": 8,
+            "pins": [
+              [11, "prism"],
+              [94, "shuttle"]
+            ],
+            "example": [54, 55]
+          },
+          {
+            "rows": ["LHFFLHMC", "MMHC.FCH", "PLB.MHCP", "PFMLLFHL", "FMLC.MFP", "MML.LLHM", "MFCCHCMP", "LPFCPHCL", "CCPLLMHF"],
+            "route": {},
+            "pocket": {
+              "flow": "out",
+              "exits": [4, 5],
+              "collect": ["L", 6],
+              "bows": [
+                [51, 1]
+              ]
+            },
+            "wind": 7,
+            "example": [33, 43]
+          },
+          {
+            "rows": ["L......L", "PP....MC", "FCHHPMFP", "MPLCMFCF", "PHMCLMBL", "LHMFHCFC", "PPLMPFFP", "FPFHCMHL", "LCCHLCMP"],
+            "route": {},
+            "pocket": {
+              "flow": "down",
+              "exits": [2, 3, 6],
+              "bows": [
+                [37, 2],
+                [68, 2]
+              ],
+              "collect": ["P", 7]
+            },
+            "wind": 9,
+            "pins": [
+              [85, "shuttle"]
+            ],
+            "example": [47, 57]
+          }
+        ]
+      }
+    ]
+  }
+]

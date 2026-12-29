@@ -19,7 +19,15 @@ node $window serve
 
 每个条目都须提供一张 1280 × 720 静态 WebP。清单已声明原图的条目可用 `node $window banners` 补齐缺图，需先安装 FFmpeg。已有图保留。站点默认支持复制给 AI，默认新开标签页，在 [site.mjs](site.mjs) 的站点或单项上设置 `aiCopy: false`、`target: 'self'` 可分别调整。
 
-[清单](site.mjs) 优先指向 `docs/games/` 中的已发布页面。旧检出没有绒绒岛时，可用本地已有的 `games/plush-isle/dist/index.html`。两处均无该页时只列出另外两款游戏。接入新游戏时登记真实入口、运行依赖及配图。
+[清单](site.mjs) 使用 `version: 2`，三个项目各有显式的第 1 版。设置 `showVersions: false` 时界面只用默认版，AI 复制仍会给出源码目录和含 `?autostart=1` 的真实入口。进程连接器仍使用格式 1。
+
+## 更新网页
+
+1. 在仓库根运行 `pnpm install --frozen-lockfile`、`pnpm -r lint` 和 `pnpm -r test`。
+2. `pnpm -r build` 构建虫虫魔方、旋转高塔的公开版与绒绒岛的本机单页。另运行 `pnpm --filter plush-isle build:web` 更新绒绒岛公开版。
+3. `node 百川/橱窗/同步首页.mjs $window` 更新 `docs/index.html`、`docs/ui/` 和项目跳转页。提交这些生成文件，浏览器无需访问本机的 lab。不要在 `docs/ui/` 另改一套界面。最后运行 `node $window check` 和 `node --test 百川/橱窗/清单.test.mjs`。
+
+绒绒岛的 `docs/games/plush-isle/01/art/` 和 `routes.json` 是源码、离线包、工具和公开游戏共用的资源。发布仅覆盖同版 `app/` 与 `index.html`。不得清空整个 `docs/` 或把 `dist/` 再提交一份。多版的项目链接按 `defaultVersion` 转到对应数字目录。
 
 ## 换机接入
 

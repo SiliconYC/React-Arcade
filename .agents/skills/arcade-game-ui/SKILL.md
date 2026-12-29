@@ -5,13 +5,13 @@ description: 在每日玩工作区新增游戏、接入或修改游戏公共界�
 
 # 接入游戏公共界面
 
-以下路径从仓库根目录算起。先读 `packages/game-ui/index.tsx` 的导出和 `packages/game-ui/GameDock.tsx` 的类型。两款实现在 `games/prism-link/src/components/GameHud.tsx` 和 `games/cylinder-tower/src/components/PlayingHud.tsx`。
+以下路径从仓库根目录算起。先读 `packages/game-ui/index.tsx` 的导出和 `packages/game-ui/GameDock.tsx` 的类型。两款实现在 `games/prism-link/01/src/components/GameHud.tsx` 和 `games/cylinder-tower/01/src/components/PlayingHud.tsx`。
 
 ## 接入条件
 
 - 在游戏的 `package.json` 中声明 `"@arcade/game-ui": "workspace:*"`，在根目录执行 `pnpm install`。包直接导出 TSX，由各游戏的 Vite 编译，样式随入口导入。沿用仓库的 React 19、Tailwind 4 基础样式和本地字体。
 - 使用铺满视口的 `<main>` 作为游戏根节点，公共颜色和毛玻璃变量在此继承。新游戏可以用自己的类覆盖 `--mist`、`--action` 来适配封面。保留对局按键的统一高亮。画布、相机和关卡状态由游戏自己管理。
-- 橱窗卡片进入开始画面，`?autostart=1` 直接开局。大厅相对链接为 `../../`，对应 `docs/games/<游戏目录>/`。保持子路径发布、资源本地化和已有分包策略。
+- 项目地址进入默认版，橱窗「开始游戏」通过 `?autostart=1` 请求直接开局。大厅链接由 `packages/game-ui/index.tsx` 根据挂载路径统一生成。游戏入口在 `docs/games/<游戏目录>/01/`。保持子路径发布、资源本地化和已有分包策略。
 - 在 `main.tsx` 入口调用一次 `installTouchGuards()`（来自 `@arcade/game-ui`）：配合 `ui.css` 的 `user-select: none` / `-webkit-touch-callout: none`，屏蔽 iOS / Android 长按搓动时的文字选择、放大镜与系统菜单；按钮、链接、输入框和 `.ui-start` / `.ui-panel` 滚动面板不受影响。
 
 ## 底部五键栏
@@ -60,6 +60,6 @@ export function PlayControls({ move, rotate, setFast, drop, canDrop }: Controls)
 
 ## 验证
 
-运行 `pnpm -r lint`、`pnpm -r test`、`pnpm -r build`。用 `node docs/server.js` 预览构建产物。以手机竖屏为主，至少对比小屏、常用竖屏和短横屏，例如 320×568、390×844、568×320。
+运行 `pnpm -r lint`、`pnpm -r test`、`pnpm -r build`。按 `百川/橱窗/README.md` 预览构建产物。以手机竖屏为主，至少对比小屏、常用竖屏和短横屏，例如 320×568、390×844、568×320。
 
 对照旋转高塔检查五键的数量、坐标、图标线宽、选中态和至少 44×44 CSS 像素的触控范围。实际点击每个键，检查长按释放、取消、暂停恢复、末关重玩及返回大厅。确认手势不被透明层拦截，游戏不依赖外部资源。

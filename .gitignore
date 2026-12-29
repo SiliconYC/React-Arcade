@@ -8,3 +8,14 @@ dist/
 
 # Firebase CLI local cache
 .firebase/
+
+# 仅保留源码、压缩后的演示资源和公开站点，不把采集原件、试片与本地工具配置纳入发布。
+/games/*/本地/
+/games/*/[0-9][0-9]/本地/
+/games/*/[0-9][0-9]/design/**/*.png
+/games/*/[0-9][0-9]/design/**/*.webp
+/games/*/[0-9][0-9]/design/**/*.jpg
+/本地测试留痕/
+/开发文档/讨论/
+.workbuddy*/
+*.genie

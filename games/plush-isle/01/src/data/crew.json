@@ -1,0 +1,73 @@
+{
+  "bunny1": {
+    "portrait": "pilots",
+    "happy": "cheering",
+    "slot": 0,
+    "mini": 3
+  },
+  "bird1": {
+    "portrait": "fliers",
+    "happy": "landed",
+    "slot": 0,
+    "mini": 0,
+    "nest": 0
+  },
+  "bunny2": {
+    "portrait": "pilots",
+    "happy": "cheering",
+    "slot": 1,
+    "mini": 4
+  },
+  "bird2": {
+    "portrait": "fliers",
+    "happy": "landed",
+    "slot": 1,
+    "mini": 1,
+    "nest": 1
+  },
+  "bunny3": {
+    "portrait": "pilots",
+    "happy": "cheering",
+    "slot": 2,
+    "mini": 5
+  },
+  "bird3": {
+    "portrait": "fliers",
+    "happy": "landed",
+    "slot": 2,
+    "mini": 2,
+    "nest": 2
+  },
+  "moth": {
+    "portrait": "cruise",
+    "happy": "reunion",
+    "slot": 0,
+    "fleet": "regatta",
+    "mini": 0,
+    "companion": 0
+  },
+  "otter": {
+    "portrait": "cruise",
+    "happy": "reunion",
+    "slot": 1,
+    "fleet": "regatta",
+    "mini": 1,
+    "companion": 1
+  },
+  "fox": {
+    "portrait": "cruise",
+    "happy": "reunion",
+    "slot": 2,
+    "fleet": "regatta",
+    "mini": 2,
+    "companion": 2
+  },
+  "lamb": {
+    "portrait": "cruise",
+    "happy": "reunion",
+    "slot": 3,
+    "fleet": "regatta",
+    "mini": 3,
+    "companion": 3
+  }
+}

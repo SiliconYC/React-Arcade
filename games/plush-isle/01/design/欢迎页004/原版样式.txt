@@ -1,0 +1,159 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/preflight.css";
+@import "./play.css";
+@import "./overlays.css";
+@import "./voyage.css";
+@import "./compare.css";
+
+@font-face {
+  font-family: 'Jakarta';
+  src: url('../../../docs/assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 200 900;
+}
+:root {
+  font-family: 'Jakarta', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+  color: #563923;
+  font-synthesis: weight;
+  --stitch: #bb785593;
+  --cream: #fff5dc;
+  --cocoa: #613c27;
+  --ink: #24514d;
+  --top: max(10px, env(safe-area-inset-top));
+  --bottom: max(13px, env(safe-area-inset-bottom));
+  --weave: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' width='128' height='128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence baseFrequency='.49' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='.34'/%3E%3C/svg%3E");
+}
+html, body, #root { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; }
+.isle {
+  width: 100%; height: 100%; height: 100dvh; position: relative; display: grid;
+  isolation: isolate; overflow: hidden; touch-action: manipulation;
+  --action: #1c7564; --accent: #ffc055;
+}
+.isle svg { flex: none; width: 1.19em; height: 1.19em; stroke-width: 2.65; }
+.isle button { touch-action: manipulation; cursor: pointer; }
+.isle button:disabled { cursor: default; }
+.isle :is(button, summary):focus-visible {
+  outline: 2px dashed #fff6db; outline-offset: 4px; filter: none;
+}
+.isle .ui-panel :is(button, summary):focus-visible { outline-color: #28635a; }
+.failed { place-items: center; }
+.scene-in { animation: appear .38s ease-out both; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes float { 0%,100% { transform: translateY(-.8%); } 50% { transform: translateY(.55%); } }
+@keyframes blink { 0%,100% { opacity: .15; transform: translateY(-25px) scale(.45); } 50% { opacity: .84; transform: translateY(24px) scale(1); } }
+@keyframes bounceIn { from { transform: translateY(12px) scale(.94); opacity: 0; } 65% { transform: translateY(-3px) scale(1.01); } to { opacity: 1; } }
+.sky, .distance, .evening, .sun, .welcome { position: absolute; inset: 0; }
+.sky { z-index: -3; overflow: hidden; pointer-events: none; background: #6cc7de; }
+.distance {
+  inset: -5% -1%; transition: transform 1.2s cubic-bezier(.2,.8,.28,1);
+  background: var(--sky) center / cover no-repeat;
+}
+.evening { background: var(--evening) center / cover no-repeat; transition: opacity 1s ease; }
+.sun { background: radial-gradient(ellipse at 0 0, #ffe7b089, transparent 31%); }
+.spark { position: absolute; display: block; background: #fffdd6; border-radius: 50%; aspect-ratio: 1; box-shadow: 0 0 8px 3px #ffe3878c; animation: blink 7s ease-in-out infinite; }
+.spark:nth-child(4n) { border-radius: 0; clip-path: polygon(50% 0,60% 39%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 39%); }
+@media (max-aspect-ratio: 6/5) {
+  .welcome .peek { right: -13%; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .distance { inset: -7% -1% -1%; background-image: url('./art/vertical.webp'); }
+  .evening { background-size: auto 100%; }
+}
+.fabric, .isle .ui-dock button, .isle .ui-heading .ui-icon {
+  --bright: #fffbea; --color: #ffedce; --deep: #f2c996; --seam: #cd926591;
+  --rim: #fff6db; --shadow: #bd8156; --drop: 3px;
+  background: var(--weave) center / 100px, linear-gradient(to bottom, var(--bright), var(--color) 58%, var(--deep));
+  background-blend-mode: soft-light, normal;
+  border: 2px solid var(--rim);
+  box-shadow: inset 0 2px 2px #fff6, inset 0 -3px 4px #8d310c13, 0 var(--drop) 0 var(--shadow), 0 calc(var(--drop) + 4px) 10px #53371738;
+  position: relative; display: inline-flex; justify-content: center; align-items: center;
+  color: var(--cocoa); font-weight: 850; gap: .4em; border-radius: 60px;
+  line-height: 1; text-shadow: 0 1px 1px #fff8;
+  transition: transform .17s ease, filter .18s ease;
+}
+.fabric::after, .isle .ui-dock button::after, .isle .ui-heading .ui-icon::after {
+  content: ''; position: absolute; inset: 4px; pointer-events: none;
+  border: 1.65px dashed var(--seam); border-radius: inherit;
+}
+button.fabric { min-height: 46px; padding: 0 22px; }
+button.round, .isle .ui-heading .ui-icon { width: 48px; height: 48px; padding: 0; border-radius: 50%; flex-shrink: 0; }
+.isle .round svg, .isle .ui-heading .ui-icon svg { width: 22px; height: 22px; }
+.isle .ui-panel .ui-heading .ui-icon { position: absolute; }
+.fabric.coral, .isle .ui-dock button.ui-primary {
+  --bright: #ff906b; --color: #f8604b; --deep: #df4438; --seam: #ffddb5e6;
+  --rim: #e75a47; --shadow: #b23b26;
+  color: #fff9e7; text-shadow: 0 2px 2px #86241694;
+}
+.fabric.leaf {
+  --bright: #62c4a6; --color: #289c89; --deep: #148574; --seam: #e2f5cdbf;
+  --rim: #258e7c; --shadow: #0b6957;
+  color: #ffffec; text-shadow: 0 2px 2px #045b50;
+}
+.fabric.big, .fabric.panel-action {
+  min-height: 56px; font-size: 21px; letter-spacing: .07em; --drop: 5px;
+  border-width: 0; padding-inline: 33px;
+}
+.fabric.big::after, .fabric.panel-action::after { border-width: 2px; inset: 6px; }
+/* 弹窗会自动聚焦首个按钮。把焦点缝进已有布边，保留系统高对比度模式的轮廓。 */
+@media (forced-colors: none) {
+  .isle :is(button.fabric, .ui-heading .ui-icon, .ui-dock button):focus-visible { outline: none; }
+  .isle :is(button.fabric, .ui-heading .ui-icon, .ui-dock button):focus-visible::after {
+    border: 3px dashed #285c54;
+  }
+  .isle :is(.fabric.leaf, .fabric.coral, .ui-dock .ui-primary, .ui-dock [aria-pressed=true]):focus-visible::after {
+    border-color: #fff9db;
+    filter: drop-shadow(0 1px 1px #512613c9);
+  }
+}
+@media (hover:hover) {
+  .isle button.fabric:hover:enabled, .isle .ui-dock button:hover:enabled { transform: translateY(-2px) scale(1.035); filter: brightness(1.05); }
+}
+.isle button.fabric:active:enabled, .isle .ui-dock button:active:enabled { transform: translateY(3px) scale(.952); filter: brightness(.98); }
+
+.welcome { display: flex; justify-content: center; overflow: hidden; }
+.welcome .cover-balloon {
+  position: absolute; top: -2.1%; width: min(58.5dvh, 115vw);
+  animation: float 5.7s ease-in-out infinite;
+}
+.cover-balloon img { width: 100%; }
+.welcome h1 {
+  position: absolute; top: max(1.4%, env(safe-area-inset-top)); width: min(45dvh, 81vw);
+  filter: drop-shadow(0 5px 3px #4d250f64); animation: bounceIn .72s .1s backwards;
+}
+.welcome .sound { position: absolute; top: max(20px, env(safe-area-inset-top)); right: max(22px, env(safe-area-inset-right)); }
+.enter { position: absolute; bottom: max(5.9%, calc(var(--bottom) + 12px)); display: grid; justify-items: center; gap: clamp(16px, 2.8dvh, 29px); animation: bounceIn .55s .22s backwards; }
+.enter .big { font-size: clamp(22px, 3.4dvh, 34px); min-height: clamp(61px, 9.1dvh, 92px); min-width: min(78vw, clamp(232px, 36dvh, 368px)); }
+.big svg { width: .99em; height: .99em; }
+.sub-menu { display: flex; gap: 12px; }
+.sub-menu button { font-size: clamp(14px, 2.12dvh, 19px); min-height: clamp(46px, 6.1dvh, 58px); padding: 0 clamp(16px, 3.2dvh, 30px); }
+.peek {
+  background: var(--clouds) center top / 100% auto no-repeat;
+  aspect-ratio: 1.95;
+}
+.peek { position: absolute; right: 3%; bottom: -3.9%; width: min(33vw, 36dvh); transform: rotate(-11deg); }
+.peek.contented { background-image: var(--storm); background-position: center bottom; aspect-ratio: 2; }
+.star, .flower {
+  display: inline-block; pointer-events: none; aspect-ratio: 1;
+  background: var(--patches) 100% 100% / 200% 200% no-repeat;
+}
+.flower { background-position: 100% 0; }
+@media (max-width: 560px) and (orientation: portrait) {
+  .welcome .sound { right: max(11px, env(safe-area-inset-right)); top: var(--top); width: 44px; height: 44px; min-height: 44px; }
+  .welcome h1 { top: max(4.6%, var(--top)); }
+  .welcome .cover-balloon { top: -1.2%; }
+  .welcome .peek { width: 46vw; bottom: -2.7%; }
+  .enter { bottom: max(7.1%, var(--bottom)); }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  .welcome .cover-balloon { width: 77dvh; left: calc(50% - 79dvh); }
+  .welcome h1 { top: 5%; left: calc(50% - 1dvh); width: 71dvh; }
+  .welcome .enter { left: calc(50% + 34dvh); translate: -50% 0; bottom: 12%; gap: 14px; }
+  .welcome .big { min-height: 52px; min-width: 208px; font-size: 20px; }
+  .welcome .sub-menu { white-space: nowrap; gap: 7px; }
+  .welcome .sub-menu button { padding-inline: 14px; }
+  .welcome .sound { top: var(--top); right: 10px; }
+  .welcome .peek { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isle *, .isle *::before, .isle *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

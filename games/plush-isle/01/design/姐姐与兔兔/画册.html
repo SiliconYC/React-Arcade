@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>姐姐与兔兔 · 绒绒岛画册</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color:#254d47;background:#faefda;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:repeating-linear-gradient(90deg,#a76a3405 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,#a76a3406 0 1px,transparent 1px 4px);min-height:100vh}
+button,a{color:inherit;font:inherit;cursor:pointer;border:0;touch-action:manipulation;text-decoration:none;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #954328;outline-offset:4px}
+header{background:linear-gradient(90deg,#caf1f9e6,#bceaf8b8 29%,transparent 63%),#70cae1 url(../../../../../docs/games/plush-isle/01/art/sky.webp) center 14%/cover;box-shadow:0 4px 12px #97673625}
+.top,main{width:min(1100px,94%);margin:auto}
+.top{height:202px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 5%}
+.top img{position:absolute;z-index:-1;width:244px;right:9%;top:-59px;filter:drop-shadow(0 7px 7px #70371035)}
+.top strong{font-size:15px;letter-spacing:.2em;line-height:1.1}
+h1{margin:4px 0 15px;font-size:clamp(30px,4.3vw,49px);letter-spacing:.04em;color:#173f45;text-shadow:0 2px #fbf9e795;line-height:1.27}
+.pill{background:#fff8e9;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:26px;font-weight:700;box-shadow:0 3px #d9b182,0 5px 9px #924c2512;outline:1px dashed #ddbc92;outline-offset:-5px}
+.start{color:#fff;background:#c44c30;box-shadow:0 3px #932f1e,0 5px 10px #84462633;outline-color:#ffc3a7}
+.pill[aria-pressed=true]{color:#fff;background:#1a8071;box-shadow:0 3px #14594c,0 5px 10px #22594c20;outline-color:#a5dac5}
+nav{display:flex;flex-wrap:wrap;gap:11px;margin:24px 0 20px}
+nav .pill{padding:0 12px;flex:1 1 auto;font-size:16px}
+.section{display:flex;align-items:center;gap:12px;min-height:50px}
+h2{font-size:21px;margin:0}
+#number{font-size:14px;color:#775a41}
+label{margin-left:auto;display:flex;align-items:center;min-height:44px;gap:6px;font-weight:bold;cursor:pointer;font-size:15px}
+[hidden]{display:none!important}
+input{accent-color:#237a69;height:18px;width:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px;padding:8px 0 30px}
+.card{border-radius:9%;overflow:hidden;padding:7px;box-shadow:0 3px #d4a06a,0 6px 13px #6d441a1e;background:#fffaee;position:relative}
+.card b{position:absolute;bottom:11px;left:11px;border-radius:24px;font-size:13px;padding:4px 10px;color:#674025;background:#fff6e5ef;box-shadow:0 1.5px #ae774a;font-variant-numeric:tabular-nums}
+.slice{display:block;overflow:hidden;position:relative;aspect-ratio:var(--ratio,1);border-radius:7%;width:100%;background:#a4daea}
+.slice img{display:block;position:absolute;pointer-events:none}
+.sky{background:#85cfe4 url(../../../../../docs/games/plush-isle/01/art/sky.webp) center 20%/cover no-repeat}
+.portraits .card{border-radius:19px;align-self:start}
+.portraits .card b{display:block;position:static;background:none;box-shadow:none;padding:7px 0 2px;font-size:15px}
+.portraits .slice{border-radius:14px}
+dialog{border:0;padding:9px;overflow:visible;color:#4c3926;border-radius:26px;width:min(92vw,76dvh,720px);background:#fff8e9;box-shadow:0 6px #c08c59,0 20px 80px #130b0833}
+dialog::backdrop{background:#123d41c2;backdrop-filter:blur(5px)}
+dialog .slice{border-radius:19px}
+dialog .pager{display:flex;align-items:center;justify-content:space-between;padding:8px 5px 5px;gap:9px;font-size:14px;font-weight:bold}
+dialog .pill{flex:none;padding:0;width:46px;height:46px;font-size:22px}
+dialog .close{position:absolute;right:-6px;top:-8px}
+#place{color:#764729;text-align:center;text-wrap:balance;font-variant-numeric:tabular-nums}
+.pager button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){.card:hover,.pill:hover{filter:brightness(1.035);transform:translateY(-2px)}}
+@media(prefers-reduced-motion:no-preference){.card,.pill{transition:transform .18s ease,filter .18s ease}}
+@media(max-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:9px}nav .pill{font-size:14px}}
+@media(max-width:650px){
+ .top{height:160px;padding:0 3%}.top img{width:42%;right:1%;top:50%;transform:translateY(-49%)}.top strong{font-size:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:5px}.card b{left:8px;bottom:8px;font-size:11px;padding:3px 7px}
+ nav{margin:16px 0 10px;gap:8px 6px}nav .pill{flex:1 0 auto;padding:0 7px;font-size:13px;white-space:nowrap}
+ h1{font-size:clamp(25px,7.5vw,33px)}h2{font-size:17px}.section{gap:7px}label,#number{font-size:13px}
+}
+@media(max-height:450px){dialog{width:min(88vw,72dvh)}.pager{font-size:12px!important}#place{white-space:pre-line}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <strong>绒绒岛 · 角色画册</strong>
+  <h1>姐姐与兔兔</h1>
+  <a class="pill start" href="../../dist/index.html">进入游戏</a>
+  <img src="../../../../../docs/games/plush-isle/01/art/balloon.webp" alt="戴渔夫帽的姐姐抱着兔兔挥手">
+</div></header>
+<main>
+  <nav aria-label="画册目录"></nav>
+  <div class="section">
+    <h2></h2><span id="number" aria-live="polite"></span>
+    <label><input id="only" type="checkbox">只看姐姐</label>
+  </div>
+  <div class="grid"></div>
+</main>
+<dialog aria-label="查看原画">
+  <div id="art"></div>
+  <button class="pill close" aria-label="关闭">×</button>
+  <div class="pager">
+    <button class="pill prev" aria-label="上一张">‹</button>
+    <span id="place" aria-live="polite"></span>
+    <button class="pill next" aria-label="下一张">›</button>
+  </div>
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector)
+const grid = $('.grid'), pop = $('dialog'), only = $('#only')
+const heroine = new Set('opening1 opening3 sewing0 sewing1 sewing3 ending0 flock2 maila3 maila6 maila8 mailb3 mailb4 mailb5 mailb6 tidea0 tidea3 tideb4 tideb5 tideb7 snowa0 snowa1 snowa2 snowa3 snowa4 snowa6 snowa7 snowa8 snowb0 snowb1 snowb3 snowb5 snowb7 staratlas0 staratlas1 staratlas2 staratlas3 staratlas5 staratlas6 staratlas8 stardusk1 stardusk6 stardusk7'.split(' '))
+const chapters = [
+  ['兔耳抱枕', 'opening sewing ending'],
+  ['送小啾回巢', 'flock:012 nests:012 flock:3 nests:345678 bedtime'],
+  ['月灯邮局', 'maila mailb'], ['贝壳港', 'tidea tideb'],
+  ['风铃雪山', 'snowa snowb'], ['织星工坊', 'staratlas stardusk']
+]
+const names = ['飞行搭档', ...chapters.map(row => row[0])]
+const people = ['兔兔','糯米','桃桃','黄色小啾','青色小啾','粉色小啾','灯灯','泡芙','小霜','卷卷']
+const art = '../../../../../docs/games/plush-isle/01/art/'
+function portraits() {
+  const frames = []
+  for (const [i, name] of people.entries()) {
+    const [flying, happy] = i < 3 ? ['pilots','cheering'] : i < 6 ? ['fliers','landed'] : ['cruise','reunion']
+    const slot = i < 6 ? i % 3 : i - 6
+    const row = i < 6 ? 23 + slot * 511 : 11 + slot * 1774/4
+    const h = i < 6 ? 459 : 1774/4 - 27
+    for (const sheet of [flying, happy]) frames.push({
+      sheet, label: name + (sheet === flying ? ' · 飞行' : ' · 欢笑'),
+      width:100, height:(i<6 ? 1536 : 1774)/h*100, x:0, y:-100*row/h, ratio:(i<6 ? 1024 : 887)/h
+    })
+  }
+  for (const [id, slot] of [3,4,5,0,1,2,0,1,2,3].entries()) {
+    frames.push({sheet:id<6?'minis':'regatta',label:people[id]+' · 远景',width:200,height:id<6?300:200,
+      x:-(slot%2)*100,y:-Math.floor(slot/2)*100,ratio:1})
+  }
+  return frames
+}
+function pages(chapter) {
+  const frames=[]
+  for (const part of chapters[chapter-1][1].split(' ')) {
+    const [sheet, order]=part.split(':')
+    const side=['opening','sewing','ending','flock','bedtime'].includes(sheet)?2:3
+    for(const digit of order ?? (side===2?'0123':'012345678')){
+      const n=Number(digit)
+      frames.push({sheet, key:sheet+digit, label:String(frames.length+1).padStart(2,'0'),
+        width:side*102,height:side*102,x:-1-102*(n%side),y:-1-102*Math.floor(n/side),ratio:1})
+    }
+  }
+  return only.checked?frames.filter(f=>heroine.has(f.key)):frames
+}
+let chapter=1, list=[], cursor=0
+function frame(data) {
+  const tile=document.createElement('span'), image=new Image()
+  tile.className='slice'+(data.key?'':' sky')
+  tile.style.setProperty('--ratio',data.ratio)
+  image.alt=names[chapter]+' · '+data.label
+  image.src=art+data.sheet+'.webp'
+  Object.assign(image.style,{left:data.x+'%',top:data.y+'%',width:data.width+'%',height:data.height+'%'})
+  tile.append(image)
+  return tile
+}
+function show(at){
+  cursor=(at+list.length)%list.length
+  $('#art').replaceChildren(frame(list[cursor]))
+  $('#place').textContent=(chapter ? names[chapter] : list[cursor].label)+'\n'+(cursor+1)+' / '+list.length
+  for(const button of document.querySelectorAll('.pager button'))button.disabled=list.length===1
+  if(!pop.open)pop.showModal()
+}
+function select(at){
+  chapter=at
+  $('label').hidden=!chapter
+  list=chapter?pages(chapter):portraits()
+  $('h2').textContent=names[chapter]
+  $('#number').textContent=list.length+' 张'
+  document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===chapter)))
+  grid.classList.toggle('portraits',!chapter)
+  grid.replaceChildren(...list.map((data,i)=>{
+    const btn=document.createElement('button'), badge=document.createElement('b')
+    btn.className='card'
+    btn.setAttribute('aria-label','放大'+names[at]+' · '+data.label)
+    badge.textContent=data.label
+    btn.append(frame(data),badge)
+    btn.onclick=()=>show(i)
+    return btn
+  }))
+}
+for(const [i, name] of names.entries()){
+  const btn=document.createElement('button')
+  btn.className='pill'
+  btn.textContent=name
+  btn.onclick=()=>select(i)
+  $('nav').append(btn)
+}
+only.onchange=()=>select(chapter)
+$('.close').onclick=()=>pop.close()
+$('.next').onclick=()=>show(cursor+1)
+$('.prev').onclick=()=>show(cursor-1)
+pop.onkeydown=e=>{
+  if(e.key==='ArrowRight')show(cursor+1)
+  if(e.key==='ArrowLeft')show(cursor-1)
+}
+let start
+$('#art').onpointerdown=e=>{start=e.clientX}
+$('#art').onpointerup=e=>{
+  if(Math.abs(e.clientX-start)>32)show(cursor+(e.clientX<start?1:-1))
+}
+$('#art').style.touchAction='pan-y'
+pop.onclick=e=>{if(e.target===pop)pop.close()}
+select(1)
+</script>
+</body>
+</html>

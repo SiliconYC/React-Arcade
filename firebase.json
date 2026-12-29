@@ -20,7 +20,7 @@
         ]
       },
       {
-        "source": "**/*.@(js|mjs|css|woff2|png|jpg|jpeg|webp|svg|ico|txt|webmanifest)",
+        "source": "**/*.@(woff2|ico|txt)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -47,7 +47,7 @@
         ]
       },
       {
-        "source": "games/*/assets/**",
+        "source": "games/*/*/assets/**",
         "headers": [
           {
             "key": "Cache-Control",

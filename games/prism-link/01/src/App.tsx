@@ -1,0 +1,478 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CubeCanvas } from './components/CubeCanvas';
+import { GameHud } from './components/GameHud';
+import { StartScreen, StatusPanel, LevelPicker, formatDuration } from '@arcade/game-ui';
+import { strokeSource } from './game/touch';
+import { moveTip } from './game/strokes';
+import { isPairLinked } from './game/rules';
+import { suggest, type Hint } from './game/hints';
+import { getCubeTopology } from './game/cubeTopology';
+import { COURSES, getPackMeta, getCourseById } from './game/levels';
+import { soundEngine } from './game/sound';
+import { loadProgress, recordCourseSolve, saveProgress, SavedProgress } from './game/storage';
+import {
+  AppScreen,
+  CourseDefinition,
+  GameSnapshot,
+  InteractionTool,
+  PAIR_COLORS,
+  PairColorId,
+  TileId,
+} from './game/types';
+
+export default function App() {
+  const [progress, setProgress] = useState<SavedProgress>(() => {
+    const loaded = loadProgress();
+    soundEngine.setEnabled(loaded.soundEnabled);
+    return loaded;
+  });
+
+  const [screen, setScreen] = useState<AppScreen>(() =>
+    new URLSearchParams(location.search).get('autostart') === '1' ? 'play' : 'title',
+  );
+  const [selecting, setSelecting] = useState(false);
+  const [courseId, setCourseId] = useState<number>(() => progress.lastCourseId);
+  const [tool, setTool] = useState<InteractionTool>('draw');
+  const [paths, setPaths] = useState<GameSnapshot['paths']>({});
+  const [activeColor, setActiveColor] = useState<PairColorId | null>(null);
+  const [moves, setMoves] = useState(0);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [undoStack, setUndoStack] = useState<GameSnapshot[]>([]);
+  const [paused, setPaused] = useState(false);
+  const [solved, setSolved] = useState(false);
+  const [victoryDismissed, setVictoryDismissed] = useState(false);
+  const [centerSignal, setCenterSignal] = useState(0);
+
+  const course: CourseDefinition = useMemo(() => getCourseById(courseId), [courseId]);
+  const topology = useMemo(() => getCubeTopology(course.gridSize), [course.gridSize]);
+  const [hint, setHint] = useState<Hint | null>(null);
+  const rules = [
+    course.pairs.some(p => p.relay) && '经过同色晶体',
+    Object.values(course.tracks).some(t => t !== 'bridge') && '沿槽连线',
+    Object.values(course.tracks).includes('bridge') && '桥上桥下直行交叉',
+  ].filter(Boolean).join('，');
+  const level = `第 ${course.id} 关 · ${course.nameZh}`;
+
+  // Fast refs for synchronous pointer stroke handling without React batch lag
+  const pathsRef = useRef(paths);
+  pathsRef.current = paths;
+  const movesRef = useRef(moves);
+  movesRef.current = moves;
+  const activeColorRef = useRef(activeColor);
+  activeColorRef.current = activeColor;
+  const solvedRef = useRef(solved);
+  solvedRef.current = solved;
+  const elapsedRef = useRef(elapsedSec);
+  elapsedRef.current = elapsedSec;
+
+  // Snapshot captured at the start of a drag stroke; committed once on first mutation
+  const strokeSnapshotRef = useRef<GameSnapshot | null>(null);
+  const strokeCommittedRef = useRef(false);
+
+  // Deferred anchor prevents accidental clicks or stray touches from erasing existing lines
+  const pendingAnchorRef = useRef<{
+    color: PairColorId;
+    anchorTile: TileId;
+    kind: 'endpoint' | 'path-body';
+    stop?: boolean;
+    hadExistingPath: boolean;
+    hasMutated: boolean;
+  } | null>(null);
+  const lastEndpointTapRef = useRef<{
+    color: PairColorId;
+    tileId: TileId;
+    time: number;
+  } | null>(null);
+
+  const linkedMap = useMemo(() => {
+    const map = {} as Record<PairColorId, boolean>;
+    for (const pair of course.pairs) {
+      map[pair.color] = isPairLinked(pair, paths[pair.color]?.[0]);
+    }
+    return map;
+  }, [course.pairs, paths]);
+
+  const linkedCount = useMemo(
+    () => course.pairs.reduce((acc, p) => acc + (linkedMap[p.color] ? 1 : 0), 0),
+    [course.pairs, linkedMap],
+  );
+
+  // Elapsed timer while actively playing
+  useEffect(() => {
+    if (screen !== 'play' || paused || solved) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [screen, paused, solved]);
+
+  const startCourse = useCallback(
+    (targetCourseId: number) => {
+      setSelecting(false);
+      setCourseId(targetCourseId);
+      setCenterSignal(n => n + 1);
+      setPaths({});
+      setHint(null);
+      setActiveColor(null);
+      setMoves(0);
+      setElapsedSec(0);
+      setUndoStack([]);
+      setPaused(false);
+      setSolved(false);
+      setVictoryDismissed(false);
+      setTool('draw');
+      setScreen('play');
+      strokeSnapshotRef.current = null;
+      strokeCommittedRef.current = false;
+      pendingAnchorRef.current = null;
+      lastEndpointTapRef.current = null;
+
+      setProgress((prev) => {
+        const next = { ...prev, lastCourseId: targetCourseId };
+        saveProgress(next);
+        return next;
+      });
+    },
+    [],
+  );
+
+  const completeCourse = useCallback(
+    (finalMoves: number) => {
+      setSolved(true);
+      solvedRef.current = true;
+      setVictoryDismissed(false);
+      setActiveColor(null);
+      activeColorRef.current = null;
+      soundEngine.playSolved();
+      setProgress((prev) => recordCourseSolve(prev, course.id, finalMoves, elapsedRef.current));
+    },
+    [course.id],
+  );
+
+  const commitStrokeUndoIfNeeded = useCallback(() => {
+    setHint(null);
+    if (!strokeCommittedRef.current && strokeSnapshotRef.current) {
+      const snap = strokeSnapshotRef.current;
+      strokeCommittedRef.current = true;
+      setUndoStack((prev) => [...prev.slice(-49), snap]);
+    }
+  }, []);
+
+  const handleTilePointerDown = useCallback(
+    (tileId: TileId): boolean => {
+      if (screen !== 'play' || paused || solvedRef.current) return false;
+
+      const currentPaths = pathsRef.current;
+
+      const pair = strokeSource(course, currentPaths, tileId);
+      if (!pair) return false;
+      const color = pair.color;
+      strokeSnapshotRef.current = { paths: currentPaths, moves: movesRef.current };
+      strokeCommittedRef.current = false;
+      pendingAnchorRef.current = {
+        color, anchorTile: tileId, hasMutated: false,
+        kind: pair.start === tileId || pair.end === tileId ? 'endpoint' : 'path-body',
+        hadExistingPath: !!currentPaths[color]?.length,
+      };
+      activeColorRef.current = color;
+      setActiveColor(color);
+      soundEngine.playPickup();
+      return true;
+    },
+    [course, paused, screen],
+  );
+
+  const handleTilePointerMove = useCallback(
+    (tileId: TileId) => {
+      const color = activeColorRef.current;
+      if (!color || solvedRef.current) return;
+
+      const pair = course.pairs.find((p) => p.color === color);
+      if (!pair) return;
+
+      const currentPaths = pathsRef.current;
+      const anchor = pendingAnchorRef.current;
+
+      if (!anchor || anchor.stop) return;
+      const result = moveTip(course, topology, pair, currentPaths, anchor.anchorTile, tileId);
+      if (!result) return;
+      commitStrokeUndoIfNeeded();
+      anchor.hasMutated = true;
+      anchor.anchorTile = tileId;
+      anchor.stop = result.stop;
+      lastEndpointTapRef.current = null;
+      const nextPath = result.parts[0];
+      const nextPaths = { ...currentPaths, [color]: result.parts };
+      const nextMoves = movesRef.current + result.steps;
+
+      pathsRef.current = nextPaths;
+      movesRef.current = nextMoves;
+      setPaths(nextPaths);
+      setMoves(nextMoves);
+
+      const justLinked = isPairLinked(pair, nextPath);
+      if (justLinked) {
+        const allLinked = course.pairs.every((p) => isPairLinked(p, nextPaths[p.color]?.[0]));
+        if (allLinked) {
+          completeCourse(nextMoves);
+        } else {
+          soundEngine.playLink();
+        }
+      } else {
+        if (result.steps) soundEngine.playStep(nextPath.length);
+        else soundEngine.playBacktrack(nextPath.length);
+      }
+    },
+    [commitStrokeUndoIfNeeded, completeCourse, course, topology],
+  );
+
+  const handleStrokeEnd = useCallback((tap: boolean) => {
+    const anchor = pendingAnchorRef.current;
+    const color = activeColorRef.current;
+
+    if (!tap) lastEndpointTapRef.current = null;
+    if (tap && anchor && !anchor.hasMutated) {
+      // User tapped without dragging into a valid neighbor: NEVER delete on single click.
+      // Support intentional double-tap on an endpoint puck to clear that color's path cleanly.
+      if (anchor.kind === 'endpoint' && anchor.hadExistingPath) {
+        const now = Date.now();
+        const prevTap = lastEndpointTapRef.current;
+        if (
+          prevTap &&
+          prevTap.color === anchor.color &&
+          prevTap.tileId === anchor.anchorTile &&
+          now - prevTap.time <= 360
+        ) {
+          commitStrokeUndoIfNeeded();
+          const nextPaths = { ...pathsRef.current };
+          delete nextPaths[anchor.color];
+          pathsRef.current = nextPaths;
+          setPaths(nextPaths);
+          soundEngine.playBacktrack(1);
+          lastEndpointTapRef.current = null;
+        } else {
+          lastEndpointTapRef.current = {
+            color: anchor.color,
+            tileId: anchor.anchorTile,
+            time: now,
+          };
+        }
+      }
+    } else if (color) {
+      // If user backtracked all the way back to a single endpoint tile, clean up the dangling 1-tile entry
+      const currentPath = pathsRef.current[color];
+      if (currentPath?.[0]?.length === 1) {
+        const nextPaths = { ...pathsRef.current };
+        if (currentPath.length > 1) nextPaths[color] = currentPath.slice(1);
+        else delete nextPaths[color];
+        pathsRef.current = nextPaths;
+        setPaths(nextPaths);
+      }
+    }
+
+    pendingAnchorRef.current = null;
+    activeColorRef.current = null;
+    setActiveColor(null);
+    strokeSnapshotRef.current = null;
+    strokeCommittedRef.current = false;
+  }, [commitStrokeUndoIfNeeded]);
+
+  const handleUndo = useCallback(() => {
+    if (undoStack.length === 0 || activeColorRef.current) return;
+    setHint(null);
+    const last = undoStack[undoStack.length - 1];
+    setUndoStack((prev) => prev.slice(0, -1));
+    pathsRef.current = last.paths;
+    movesRef.current = last.moves;
+    setPaths(last.paths);
+    setMoves(last.moves);
+    setSolved(false);
+    solvedRef.current = false;
+    setVictoryDismissed(false);
+    soundEngine.playClick();
+  }, [undoStack]);
+
+  const handleHint = useCallback(() => {
+    if (solvedRef.current || activeColorRef.current) return;
+    const board = pathsRef.current;
+    setHint(prev => suggest(course, board, prev));
+    soundEngine.playClick();
+  }, [course]);
+
+  const handleCenter = useCallback(() => {
+    soundEngine.playClick();
+    setCenterSignal((n) => n + 1);
+  }, []);
+
+  const handleNextCourse = useCallback(() => {
+    soundEngine.playClick();
+    const idx = COURSES.findIndex((c) => c.id === course.id);
+    if (COURSES[idx + 1]) startCourse(COURSES[idx + 1].id);
+  }, [course.id, startCourse]);
+
+  const handleReplay = useCallback(() => {
+    soundEngine.playClick();
+    startCourse(course.id);
+  }, [course.id, startCourse]);
+
+  const handleToggleSound = useCallback(() => {
+    setProgress((prev) => {
+      const nextSound = !prev.soundEnabled;
+      soundEngine.setEnabled(nextSound);
+      if (nextSound) soundEngine.playClick();
+      const next = { ...prev, soundEnabled: nextSound };
+      saveProgress(next);
+      return next;
+    });
+  }, []);
+
+  // Keyboard shortcuts for smooth desktop play
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (selecting || paused || (solved && !victoryDismissed && screen === 'play')) return;
+      if (screen === 'title') {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === document.body && !e.repeat) {
+          e.preventDefault();
+          startCourse(course.id);
+        }
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setPaused(true);
+        return;
+      }
+      if (solved) return;
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        handleUndo();
+        return;
+      }
+      switch (e.key.toLowerCase()) {
+        case 'd':
+          setTool('draw');
+          break;
+        case 'o':
+          setTool('orbit');
+          break;
+        case 'z':
+          handleUndo();
+          break;
+        case 'h':
+          handleHint();
+          break;
+        case 'c':
+          handleCenter();
+          break;
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleCenter, handleHint, handleUndo, paused, screen, solved, selecting, victoryDismissed, course.id, startCourse]);
+
+  const menu = {
+    level,
+    muted: !progress.soundEnabled,
+    onSound: handleToggleSound,
+    onLevels: () => setSelecting(true),
+  };
+  const stats = { 用时: formatDuration(elapsedSec), 步数: moves, 连线: linkedCount + '/' + course.pairs.length };
+
+  return (
+    <main data-screen={screen} className="cube-layout relative w-full h-full overflow-hidden select-none">
+      {/* 3D Cube Scene */}
+      {screen === 'play' && (
+        <CubeCanvas
+          course={course}
+          paths={paths}
+          hint={hint}
+          activeColor={activeColor}
+          tool={!paused ? tool : 'orbit'}
+          autoRotate={solved && !victoryDismissed}
+          centerSignal={centerSignal}
+          onTilePointerDown={handleTilePointerDown}
+          onTilePointerMove={handleTilePointerMove}
+          onStrokeEnd={handleStrokeEnd}
+        />
+      )}
+
+      {/* Gameplay HUD */}
+      {screen === 'play' && (
+        <GameHud
+          course={course}
+          linkedMap={linkedMap}
+          linkedCount={linkedCount}
+          moves={moves}
+          tool={tool}
+          canUndo={undoStack.length > 0}
+          solved={solved}
+          victoryDismissed={victoryDismissed}
+          muted={menu.muted}
+          onSound={handleToggleSound}
+          onRestart={handleReplay}
+          onToolChange={(next) => {
+            soundEngine.playClick();
+            setTool(next);
+          }}
+          onUndo={handleUndo}
+          onHint={handleHint}
+          onCenter={handleCenter}
+          onPause={() => {
+            soundEngine.playClick();
+            setPaused(true);
+          }}
+          onReopenVictory={() => {
+            soundEngine.playClick();
+            setVictoryDismissed(false);
+          }}
+        />
+      )}
+
+      {screen === 'play' && (paused || (solved && !victoryDismissed)) && !selecting && (
+        <StatusPanel
+          {...menu}
+          state={paused ? 'paused' : 'victory'}
+          stats={stats}
+          tip={paused ? (rules ? rules + '。提示只预览路线。' : '拖空白处旋转，双击端点清线。提示只预览路线。') : undefined}
+          onResume={() => paused ? setPaused(false) : setVictoryDismissed(true)}
+          onRestart={handleReplay}
+          onNext={solved && !paused && course !== COURSES.at(-1) ? handleNextCourse : undefined}
+        />
+      )}
+
+      {screen === 'title' && (
+        <StartScreen {...menu}
+          title="虫虫魔方"
+          cover={import.meta.env.DEV ? '/prism-3d.webp' : '../../../assets/banners/prism-3d.webp'}
+          completed={Object.keys(progress.records).length}
+          total={COURSES.length}
+          rules={[
+            '拖动端点连接同色圆点，全部连通即可过关。',
+            '两端或晶体均可起笔，拖到同色线头汇合。双击端点清线。',
+            '经过同色晶体，沿槽行进，仅在桥上直行交叉。',
+          ]}
+          onStart={() => startCourse(course.id)}
+        />
+      )}
+
+      {selecting && (
+        <LevelPicker onClose={() => setSelecting(false)} levels={COURSES.map(c => {
+          const record = progress.records[c.id];
+          return {
+            id: String(c.id),
+            name: c.nameZh,
+            group: getPackMeta(c.pack).labelZh,
+            detail: <>{c.gridSize} × {c.gridSize} · {c.pairs.length} 对端点<br />
+              {c.pairs.map(({ color }) => <i key={color} style={{ backgroundColor: PAIR_COLORS[color].hex }} />)}
+            </>,
+            cleared: !!record,
+            record: record && '最佳 ' + record.bestMoves + ' 步 · ' + formatDuration(record.bestTimeSec),
+            current: course.id === c.id,
+            onSelect: () => startCourse(c.id),
+          };
+        })} />
+      )}
+    </main>
+  );
+}

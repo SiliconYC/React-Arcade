@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>橱窗</title>
+  <script type="application/json" id="catalog">{"version":2,"id":"react-arcade","name":"每日玩","repo":"React-Arcade","theme":"paper","accent":"blue","aiCopy":true,"target":"blank","icon":"./assets/手柄.svg","showVersions":false,"projects":[{"id":"plush-isle","title":"绒绒岛","defaultVersion":1,"section":"游戏","category":"三消","featured":true,"versions":[{"number":1,"mode":"interactive","banner":"./assets/showcase/plush-isle.webp","url":"./games/plush-isle/01/index.html?autostart=1","summary":"挪动绣片，让星砂落出吊篮，带姐姐和兔兔飞过云海。","subtitle":"星砂救援 · 60 关","guide":"滑动绣片，或依次点相邻的两枚，凑齐三个同色绣片消除。为金星打开通往袋底的路。","action":"开始游戏","path":"games/plush-isle/01","entryPath":"docs/games/plush-isle/01/index.html?autostart=1"}],"kind":"game","path":"games/plush-isle"},{"id":"prism-link","title":"虫虫魔方","defaultVersion":1,"section":"游戏","category":"连线","featured":true,"versions":[{"number":1,"mode":"interactive","banner":"./assets/showcase/prism-link.webp","url":"./games/prism-link/01/index.html?autostart=1","summary":"转动魔方，让小虫沿着棱边找到自己的同伴。","subtitle":"空间连线 · 32 关","guide":"从圆点拖到同色圆点，路径不能交叉。拖动空白处旋转魔方，双击端点清除连线。","action":"开始游戏","path":"games/prism-link/01","entryPath":"docs/games/prism-link/01/index.html?autostart=1"}],"kind":"game","path":"games/prism-link"},{"id":"cylinder-tower","title":"旋转高塔","defaultVersion":1,"section":"游戏","category":"方块","featured":true,"versions":[{"number":1,"mode":"interactive","banner":"./assets/showcase/cylinder-tower.webp","url":"./games/cylinder-tower/01/index.html?autostart=1","summary":"转动高塔，接住方块，填满整圈就能消除。","subtitle":"环形消除 · 13 关","guide":"左右滑动转塔，点按旋转方块，向下滑动瞬降。键盘可用左右键转塔，上键旋转，下键加速，空格瞬降。","action":"开始游戏","path":"games/cylinder-tower/01","entryPath":"docs/games/cylinder-tower/01/index.html?autostart=1"}],"kind":"game","path":"games/cylinder-tower"}]}</script>
+  <script>
+    {
+      const site = JSON.parse(document.getElementById('catalog').textContent)
+      const root = document.documentElement
+      document.title = site.name
+      const icon = document.createElement('link')
+      icon.rel = 'icon'
+      icon.href = site.icon
+      document.head.append(icon)
+      root.dataset.accent = site.accent
+      const key = 'showcase:' + site.id + ':theme'
+      function applyTheme() {
+        let theme
+        try { theme = JSON.parse(localStorage.getItem(key)) } catch {}
+        root.dataset.theme = ['system','ink','paper','sea'].includes(theme) ? theme : site.theme
+      }
+      applyTheme()
+      addEventListener('storage', event => {
+        if (event.key === key || event.key === null) applyTheme()
+      })
+    }
+  </script>
+  <link rel="stylesheet" href="./ui/base.css">
+  <link rel="stylesheet" href="./ui/gallery.css">
+  <link rel="stylesheet" href="./ui/player.css">
+  <link rel="stylesheet" href="./ui/advanced.css">
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 浏览作品。</noscript>
+  <script type="module" src="./ui/start.mjs"></script>
+</body>
+</html>

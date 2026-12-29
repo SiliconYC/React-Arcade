@@ -1,0 +1,44 @@
+{
+  "name": "plush-isle",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:web": "vite build --config vite.web.ts",
+    "trial": "vite build --mode trial --outDir tools/compare/dist",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/game/*.test.ts",
+    "balance": "tsx tools/sea/balance.ts --verify --table",
+    "balance:write": "tsx tools/sea/balance.ts --write --table",
+    "balance:voyage": "tsx tools/sea/voyages.ts --verify --table",
+    "balance:contrast": "tsx tools/sea/contrast.ts",
+    "balance:recall": "tsx tools/sea/recall.ts",
+    "balance:classic": "tsx tools/balance.ts",
+    "sandbox:sea": "tsx tools/sea/desk.ts",
+    "sandbox": "tsx tools/sea/desk.ts && vite build --config tools/sandbox/vite.config.ts",
+    "test:trial": "tsx tools/check-trial.ts",
+    "test:campaign": "tsx tools/sea/audit.ts",
+    "test:classic": "tsx tools/check-campaign.ts",
+    "test:routes": "tsx tools/check-routes.ts && tsx tools/check-timing.ts"
+  },
+  "dependencies": {
+    "@arcade/game-ui": "workspace:*",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}

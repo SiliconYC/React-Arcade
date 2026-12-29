@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星砂试盘室 · 绒绒岛</title>
+<style>/*styles*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><i class="icon M"></i><div><p>绒绒岛　/　关卡研究</p><h1>星砂试盘室</h1></div></div>
+    <div class="launch"><label>随机种子 <input type="number" required min="1" max="4294967295" id="seed"></label><button id="start">重跑 120 万局</button></div>
+  </header>
+  <section class="report">
+    <div class="toolbar">
+      <h2>整关首过率</h2>
+      <div class="pick" id="models" role="group" aria-label="选择模拟策略"></div>
+    </div>
+    <p id="theory"></p>
+    <div class="legend"><span>全部路线的精确概率</span><span id="trials">逐手模拟</span><output id="state" aria-live="polite"></output></div>
+    <div id="plot">
+      <div class="axis" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+      <svg viewBox="0 0 1080 248" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="marks" aria-hidden="true"></div>
+      <input type="range" id="select" min="1" max="60" value="23" aria-label="选择关卡">
+    </div>
+    <div id="chapters"></div>
+    <div id="summary"></div>
+  </section>
+  <section class="detail">
+    <div>
+      <div class="navigation">
+        <button class="step" id="prev" aria-label="上一关">‹</button>
+        <h2 id="title"></h2>
+        <button class="step" id="next" aria-label="下一关">›</button>
+      </div>
+      <p id="subtitle"></p>
+      <div class="figures" id="figures"></div>
+      <div class="toolbar"><h3>航段</h3><div class="pick" id="legs" role="group" aria-label="选择航段"></div></div>
+      <p id="goal"></p>
+      <div class="scroll">
+      <table><thead><tr><th>起手</th><th>消除</th><th>最少手数</th><th>过段率</th></tr></thead><tbody id="moves"></tbody></table>
+      </div>
+      <p class="note" id="conditional"></p>
+    </div>
+    <div class="board-sample">
+      <div class="pick" id="phase" role="group" aria-label="预览交换前后"></div>
+      <div id="preview" aria-label="开局绣片和可交换的两格"></div>
+      <p id="effect" aria-live="polite"></p>
+      <p id="mouths"></p>
+      <a id="visit" target="_blank" rel="noopener">试玩本关 ↗</a>
+    </div>
+  </section>
+  <section class="retry-report">
+    <div class="toolbar"><h2>连续闯关中的重试</h2>
+      <div class="pick" id="through" role="group" aria-label="模拟到第几关"></div>
+    </div>
+    <p id="scope"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>策略</th><th>失败后</th><th>中位数</th><th>90% 以内</th><th>同段连败</th></tr></thead>
+        <tbody id="retries"></tbody>
+      </table>
+    </div>
+    <p class="note">中位数和第 90 百分位统计累计重试次数。同段连败指同一段连续失手至少三次，统计旅途中曾发生过的占比。借风只给失败的航段多一羽。</p>
+  </section>
+  <footer>每关从第一段出发。中途失手即结束这一次样本，游戏内重试只需重玩当前段。区间反映抽样波动，玩家体验需要真人试玩。</footer>
+</main>
+<script type="application/json" id="data">/*summary*/</script>
+<script type="application/octet-stream" id="tree">/*matrix*/</script>
+<script>/*main*/</script>
+</body>
+</html>

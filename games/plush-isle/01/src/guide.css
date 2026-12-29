@@ -1,0 +1,195 @@
+/* 封面、选关和暂停共用一枚星星布书。书脊、纸页和缎带都随按钮缩放。 */
+.cloth-book {
+  width: 1em; height: 1.09em; position: relative; display: inline-grid; place-items: center;
+  font-size: 24px; flex: none; transform: rotate(-9deg);
+  background: var(--weave) center / 72px, linear-gradient(130deg,#66c8b0,#248b80 75%);
+  background-blend-mode: soft-light, normal;
+  border-radius: .15em .23em .2em .13em; border-left: .115em solid #236962;
+  box-shadow: inset 0 .04em .04em #ffffff70, inset 0 -.045em .04em #09595673,
+    0 .072em #fff2be, 0 .12em #396455, 0 .17em .11em #592f1b50;
+}
+.cloth-book::before {
+  content: ''; position: absolute; inset: .085em; border: max(1px,.023em) dashed #f7ffd4b0;
+  border-radius: .095em .15em .12em .09em;
+}
+.cloth-book::after {
+  content: ''; position: absolute; bottom: -.23em; right: .16em;
+  background: linear-gradient(90deg,#e35237,#ff8966,#e85836); width: .18em; height: .32em;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
+}
+.isle .cloth-book .star { width: 81%; transform: rotate(11deg); filter: drop-shadow(0 .03em .02em #633f2580); }
+.isle .guide-key { font-size: 16px; gap: 9px; padding-inline: 18px; }
+.welcome .guide-key {
+  position: absolute; top: max(20px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left));
+}
+.isle .guide-corner {
+  width: 44px; height: 44px; min-height: 44px; position: absolute; top: 11px; left: 11px;
+  padding: 0; z-index: 1;
+}
+.guide-corner .cloth-book { font-size: 20px; }
+.isle .shelf-actions .guide-key { gap: 6px; font-size: 14px; padding-inline: 2px; }
+.shelf-actions .cloth-book { font-size: 19px; }
+.isle .ui-panel:has(.guide-corner) h2 { max-width: calc(100% - 70px); text-wrap: balance; }
+.isle .rosette:has(.guide-key) { margin: 10px auto 17px; }
+.isle .rosette .guide-key { min-width: 120px; }
+.isle .ui-panel .guide-pages {
+  margin-top: 18px; padding-top: 15px; border-top: 2px dashed #c686524d;
+  display: grid; gap: 13px;
+}
+.guide-empty { display: grid; justify-items: center; padding: 13px 0 3px; gap: 27px; }
+.guide-empty .cloth-book { font-size: min(81px, 16dvh); }
+.guide-empty p { color: #865734; font-size: 15px; font-weight: 750; }
+.isle .guide-row {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 15px;
+  border: 2px solid #fffaf0; border-radius: 24px; background: var(--weave) center / 80px, #fff8e8;
+  background-blend-mode: soft-light; box-shadow: 0 3px #dea66a, 0 6px 8px #78441328;
+  padding: 11px 15px 11px 11px; color: var(--ink); font-size: 18px; font-weight: 850;
+  text-align: left; transition: transform .18s;
+}
+.guide-row:active { transform: translateY(2px) scale(.98); }
+.guide-row .fabric { width: 44px; height: 44px; }
+.guide-mini, .guide-charm {
+  display: grid; place-items: center; width: clamp(64px, 18vw, 78px); aspect-ratio: 1;
+  background: var(--weave) center / 80px, #115656; border-radius: 18px; position: relative;
+  box-shadow: inset 0 2px 3px #0b232878, 0 1px 2px #99653240;
+}
+.guide-mini { padding: 7px; }
+.guide-mini::after, .guide-charm::after {
+  content: ''; position: absolute; inset: 4px; border: 1.5px dashed #fbf4cba3; border-radius: 14px;
+}
+.guide-mini canvas { display: block; width: 100%; aspect-ratio: 1; }
+.guide-charm .charm { width: 79%; }
+.guide-charm.paired .charm { position: absolute; width: 55%; top: 8%; left: 8%; transform: rotate(-14deg); }
+.guide-charm.paired .charm + .charm { inset: auto 8% 8% auto; transform: rotate(12deg); }
+.isle .ui-panel:has(.guide-pages)[open] { display: flex; flex-direction: column; overflow: hidden; }
+.isle .ui-panel:has(.guide-pages) .ui-heading { flex: none; }
+.isle .ui-panel .guide-pages {
+  padding-inline: 5px; margin-inline: -5px; padding-bottom: 10px; margin-bottom: -9px;
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #cd9559 transparent;
+}
+.isle .guide-sections { display: flex; justify-content: center; gap: 9px; margin: 16px 0 2px; }
+.isle .guide-sections .fabric {
+  min-height: 44px; padding: 0 11px; font-size: 16px; min-width: 0; flex: 1; white-space: nowrap;
+}
+.isle .guide-sections .cabinet-key { gap: 1px; flex: 1.19; max-width: 131px; }
+.isle .cabinet-key svg { width: 15px; }
+.isle .ui-panel .guide-pages.gallery {
+  grid-template-columns: repeat(3, minmax(0,1fr)); gap: 13px 10px;
+  padding-top: 13px; margin-top: 14px;
+}
+.isle .gallery .guide-row {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  min-width: 0; padding: 7px 2px 6px; position: relative; border-radius: 18px;
+  font-size: 15px; line-height: 1.36; text-align: center; white-space: nowrap;
+}
+.isle .gallery .guide-row .fabric {
+  width: 21px; height: 21px; min-height: 0; padding: 0; font-size: 9px; pointer-events: none;
+  position: absolute; top: calc(100% - 49px); right: 12%; border-radius: 50%; --drop: 1px;
+}
+.isle .gallery .guide-row .fabric::after { display: none; }
+.isle .gallery :is(.guide-mini,.guide-charm), .film-controls :is(.guide-mini,.guide-charm) {
+  width: clamp(48px, 7.5dvh, 65px); border-radius: 26%;
+}
+.gallery :is(.guide-mini,.guide-charm)::after, .film-controls :is(.guide-mini,.guide-charm)::after {
+  border-radius: 23%; inset: 3px;
+}
+.gallery .guide-mini, .film-controls .guide-mini { padding: 6px; }
+.isle .ui-panel .guide-pages.gallery:not(:has(> :nth-child(3))) {
+  display: flex; justify-content: center;
+}
+.isle .gallery:not(:has(> :nth-child(3))) .guide-row { width: 98px; }
+.isle .drawer .charms { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; place-content: center; }
+.isle .drawer .charms button.fabric { flex: none; width: max(44px, min(20%, 9.5dvh)); }
+.isle .drawer .sampler { position: relative; }
+.isle .sampler .fabric {
+  position: absolute; width: 31px; height: 31px; bottom: -5px; right: -6px;
+  border-radius: 50%; font-size: 13px; --drop: 2px; pointer-events: none;
+}
+
+.lesson { margin-top: 12px; display: grid; justify-items: center; gap: 14px; align-items: center; }
+.lesson p { font-size: clamp(16px, 2.4dvh, 19px); line-height: 1.45; font-weight: 850; }
+.cross-cloth {
+  position: relative; width: min(100%, 42dvh, 304px); aspect-ratio: 1;
+  background: var(--weave) center / 135px, radial-gradient(ellipse at 50% 43%,#17615e,#093d43);
+  background-blend-mode: soft-light; border-radius: 10%; box-shadow: inset 0 3px 5px #061c2385, 0 2px #fffef7;
+}
+.cross-cloth::before { content: ''; position: absolute; inset: 4px; border: 2px dashed #f9e8b595; border-radius: 9%; }
+.cross-cloth canvas { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); border-radius: 7%; display: block; }
+.cross-choices { display: flex; gap: 12px; justify-content: center; }
+.isle .cross-choices button.fabric { min-height: 46px; width: 67px; padding: 0; border-radius: 19px; }
+.cross-choices button span { display: grid; grid-template: repeat(3,7px) / repeat(3,7px); gap: 2px; }
+.cross-choices i { background: #be815a40; border-radius: 50%; }
+.cross-choices .thread { background: #864a2d; box-shadow: inset 0 1px #ffeedc52, 0 1px #673d25; }
+.cross-choices .leaf i { background: #053b384f; }
+.cross-choices .leaf .thread { background: #fff3c7; box-shadow: 0 1px #82502c; }
+.film-controls { display: flex; align-items: center; justify-content: center; gap: 15px; }
+.film-controls :is(.guide-mini,.guide-charm) { width: 48px; }
+.isle .film-controls .fabric { width: 60px; padding: 0; font-size: 17px; border-radius: 19px; }
+.five-stitches { display: flex; gap: 2px; }
+.five-stitches.standing { transform: rotate(90deg); }
+.five-stitches i { width: 5px; height: 5px; background: currentColor; border-radius: 50%; box-shadow: 0 1px #78382577; }
+.lesson-index { display: flex; gap: 4px; position: absolute; left: 20px; top: 39px; }
+.lesson-index i { width: 8px; height: 8px; border-radius: 50%; background: #deb98b; box-shadow: inset 0 1px 2px #91492960; }
+.lesson-index .current { background: #209784; }
+@media (max-width: 590px) {
+  .isle .welcome .guide-key {
+    top: var(--top); left: max(7px, env(safe-area-inset-left)); padding: 9px 0 8px;
+    width: 47px; gap: 6px; border-radius: 19px; font-size: 13px; flex-direction: column;
+  }
+  .welcome .cloth-book { font-size: 21px; }
+}
+@media (max-width: 355px) {
+  .isle .guide-row { column-gap: 10px; padding-inline: 9px 12px; font-size: 17px; }
+  .isle .guide-corner { top: 7px; left: 7px; }
+  .cross-choices { gap: 8px; }
+  .film-controls { gap: 9px; }
+  .isle .guide-sections .fabric { padding-inline: 7px; font-size: 14px; }
+  .isle .guide-sections { gap: 6px; }
+  .isle .gallery .guide-row { font-size: 13px; }
+  .isle .ui-panel .guide-pages.gallery { column-gap: 7px; }
+  .lesson-index { left: 14px; top: 33px; }
+  .isle .drawer .swatch-name { width: 45%; }
+  .swatch-name span { font-size: 13px; text-wrap: balance; }
+}
+@media (max-height: 600px) {
+  .isle .ui-panel:not([data-result]):has(.lesson) { padding: 13px 14px 16px; }
+  .isle .ui-panel:has(.lesson) .ui-heading .ui-icon { top: -7px; right: -6px; }
+  .lesson { margin-top: 9px; gap: 9px; }
+  .isle .lesson .panel-action { min-height: 46px; font-size: 17px; }
+  .cross-cloth { width: min(100%, max(124px, 100dvh - 250px), 43dvh); }
+  .lesson-index { top: 26px; }
+  .isle .ui-panel .guide-pages.gallery { margin-top: 11px; gap: 10px 7px; padding-top: 9px; }
+  .isle .guide-sections { margin-top: 11px; }
+}
+@media (max-height: 475px) and (min-width: 410px) {
+  .isle .ui-panel:not([data-result]):has(.lesson) { width: min(94vw, 550px); }
+  .isle .ui-panel:has(.lesson) .ui-heading { margin-left: 47%; }
+  .lesson { grid-template-columns: 45% 53%; gap: 9px 2%; }
+  .cross-cloth { grid-row: 1 / 4; width: min(100%, 100dvh - 91px); margin-top: -30px; }
+  .isle .cross-choices button.fabric { width: clamp(48px, 10vw, 62px); }
+  .cross-choices { gap: 6px; }
+  .isle .ui-panel:has(.guide-corner) .ui-heading { padding-inline: 14px; }
+  .isle .ui-panel:has(.result) .guide-corner { top: 6px; left: 7px; }
+  .isle .ui-panel:has(.rosette) .rosette { margin-block: 4px 10px; }
+  .isle .guide-corner { top: 6px; left: 6px; }
+  .guide-pages .guide-mini, .guide-pages .guide-charm { width: 54px; }
+  .isle .ui-panel .guide-pages { gap: 9px; margin-top: 10px; padding-top: 10px; }
+  .isle .guide-row { padding-block: 5px; }
+  .lesson-index { right: 42%; top: 24px; left: auto; }
+  .film-controls { gap: 8px; }
+  .isle .film-controls .fabric { width: clamp(44px, 10vw, 60px); }
+  .isle .ui-panel:not([data-result]):has(.gallery) { width: min(94vw, 565px); padding: 10px 14px 13px; }
+  .isle .ui-panel:has(.gallery) .ui-heading .ui-icon { top: -5px; right: -8px; }
+  .isle .ui-panel .guide-pages.gallery { grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); row-gap: 8px; }
+  .isle .gallery .guide-row { padding: 3px 1px; font-size: 13px; gap: 2px; border-radius: 16px; }
+  .isle .gallery :is(.guide-mini,.guide-charm) { width: 44px; }
+  .isle .gallery .guide-row .fabric { top: calc(100% - 40px); right: 9%; width: 18px; height: 18px; }
+  .isle .guide-sections { margin: 5px auto 2px; min-width: min(305px, 92%); }
+  .isle .ui-panel:has(.gallery) .guide-sections + .gallery { margin-top: 8px; padding-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isle .ui-panel:not([data-result]):has(.lesson, .guide-pages, .drawer),
+  .isle .ui-panel:has(.lesson, .guide-pages, .drawer)::backdrop,
+  .isle .drawer .sampler .snip { animation: none; }
+}

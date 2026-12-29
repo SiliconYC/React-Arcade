@@ -1,0 +1,320 @@
+{
+  "tool": "image_gen",
+  "character": "姐姐",
+  "reference": "../欢迎页004/姐姐.png",
+  "note": "图集编号从 0 起，按行阅读。图片名均指 ../../src/art/ 中的图集。原图为本轮开始前的版本。角色造型和姿势以画册内的成品为准。",
+  "entries": [
+    {
+      "name": "pilots",
+      "references": [
+        "原图 pilots.webp",
+        "balloon.webp"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "pilots.webp"
+      ],
+      "prompt": "Edit the FIRST image: it is a production alpha sprite sheet. Use the SECOND image as the approved character model ONLY; do not copy its framing or add its bunny. Preserve sheet layout precisely: ONE tall canvas aspect 2:3, THREE independent perfectly aligned wide 2:1 horizontal cut-out sprites STACKED VERTICALLY in ONE column, a separate sprite within each equal third, transparent gutters. Leave at least 2% breathing space above and below each sprite; keep all three the SAME scale. Each is a cropped balloon gondola closeup as in FIRST. Keep ropes, thin strip of cropped green and cream balloon underside across top of each sprite, straight horizontal flat bottom edge of shallow woven basket, poses and the different animal passengers exactly from FIRST. No hanging sandbag, no sky or backdrop, no glow, no colored matte or outline, use TRUE TRANSPARENCY around all objects, including inside the ropes. No contact between rows. Replace ONLY the human pilot on the left in all three. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. During rescue all 3 girls with OPEN dark chocolate bead eyes visible through glasses, assertive eyebrows, slightly open mouth and determined worried expression, leaning forward looking DOWN to the board below. Companions worried with open eyes too. Row TWO ONLY her little arm reaches over the rim pointing down as in first image. In first and last row both hands grip rim. The one companion per row is a little white bunny on the right with pink inner ears. From top to bottom row distinct details: top folded ear and TEAL bow tie, middle upright ears and golden YELLOW bow tie, bottom upright ears and PINK bow tie. "
+    },
+    {
+      "name": "cheering",
+      "references": [
+        "原图 cheering.webp",
+        "balloon.webp"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "cheering.webp"
+      ],
+      "prompt": "Edit the FIRST image: it is a production alpha sprite sheet. Use the SECOND image as the approved character model ONLY; do not copy its framing or add its bunny. Preserve sheet layout precisely: ONE tall canvas aspect 2:3, THREE independent perfectly aligned wide 2:1 horizontal cut-out sprites STACKED VERTICALLY in ONE column, a separate sprite within each equal third, transparent gutters. Leave at least 2% breathing space above and below each sprite; keep all three the SAME scale. Each is a cropped balloon gondola closeup as in FIRST. Keep ropes, thin strip of cropped green and cream balloon underside across top of each sprite, straight horizontal flat bottom edge of shallow woven basket, poses and the different animal passengers exactly from FIRST. No hanging sandbag, no sky or backdrop, no glow, no colored matte or outline, use TRUE TRANSPARENCY around all objects, including inside the ropes. No contact between rows. Replace ONLY the human pilot on the left in all three. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Successful rescue: BOTH characters in every row must be JOYFUL, laughing, happy crescent-closed eyes like inverted Us visible through the clear glasses, rosy cheeks, wide open smiling mouth. Row TWO ONLY her little arm reaches over the rim pointing down as in first image. In first and last row both hands grip rim. The one companion per row is a little white bunny on the right with pink inner ears. From top to bottom row distinct details: top folded ear and TEAL bow tie, middle upright ears and golden YELLOW bow tie, bottom upright ears and PINK bow tie. "
+    },
+    {
+      "name": "fliers",
+      "references": [
+        "pilots 的输出",
+        "原图 fliers.webp"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "fliers.webp"
+      ],
+      "prompt": "Edit FIRST transparent 1024x1536 three-row sprite sheet. Preserve absolutely all parts of the FIRST sprite sheet including its navy bucket-hat gold fish glasses girl in all three rows, her expression, her poses, her red scarf, ropes, cropped green balloon edges, and flat bottoms of the woven basket EXACTLY. Do not change the pilot. Replace ONLY each rabbit on the RIGHT with the appropriate tiny baby bird from the SECOND sprite sheet, taking ONLY bird design, poses and emotions from second. The one companion per row is a plump baby BIRD, with little wings on rim. From top to bottom row EXACT details: (1) sunny yellow bird with yellow curl and yellow flower, (2) mint green and white bird with two green feather tufts, (3) coral pink bird with pink curl and BLUE flower. No rabbit. During rescue all 3 girls with OPEN dark chocolate bead eyes visible through glasses, assertive eyebrows, slightly open mouth and determined worried expression, leaning forward looking DOWN to the board below. Companions worried with open eyes too. Row TWO ONLY her little arm reaches over the rim pointing down as in first image. In first and last row both hands grip rim. Match beautiful handmade needle felt and warm sunlight. Each bird should rest its wings over the front rim. Keep exactly THREE separate wide sprites in three equal height rows, transparent gutters above and below each. Transparent alpha background outside objects and inside the ropes, no atmospheric background, no text, no shadow, no outline, no additional elements."
+    },
+    {
+      "name": "landed",
+      "references": [
+        "cheering 的输出",
+        "原图 landed.webp"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "landed.webp"
+      ],
+      "prompt": "Edit FIRST transparent 1024x1536 three-row sprite sheet. Preserve absolutely all parts of the FIRST sprite sheet including its navy bucket-hat gold fish glasses girl in all three rows, her expression, her poses, her red scarf, ropes, cropped green balloon edges, and flat bottoms of the woven basket EXACTLY. Do not change the pilot. Replace ONLY each rabbit on the RIGHT with the appropriate tiny baby bird from the SECOND sprite sheet, taking ONLY bird design, poses and emotions from second. The one companion per row is a plump baby BIRD, with little wings on rim. From top to bottom row EXACT details: (1) sunny yellow bird with yellow curl and yellow flower, (2) mint green and white bird with two green feather tufts, (3) coral pink bird with pink curl and BLUE flower. No rabbit. Successful rescue: BOTH characters in every row must be JOYFUL, laughing, happy crescent-closed eyes like inverted Us visible through the clear glasses, rosy cheeks, wide open smiling mouth. Row TWO ONLY her little arm reaches over the rim pointing down as in first image. In first and last row both hands grip rim. Match beautiful handmade needle felt and warm sunlight. Each bird should rest its wings over the front rim. Keep exactly THREE separate wide sprites in three equal height rows, transparent gutters above and below each. Transparent alpha background outside objects and inside the ropes, no atmospheric background, no text, no shadow, no outline, no additional elements."
+    },
+    {
+      "name": "cruise",
+      "references": [
+        "原图 cruise.webp",
+        "balloon.webp",
+        "pilots 的输出"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "cruise.webp"
+      ],
+      "prompt": "Edit the FIRST transparent production sprite atlas, output exactly same 1:2 portrait ratio, one column of FOUR wide horizontal cutout sprites stacked vertically at identical scale perfectly within four equal quarters. Keep narrow transparent gaps (2% inside each row), separate the four. Each row is one gondola close up with a horizontal slice of green and cream balloon across the top, two ropes, woven horizontal basket rim cut FLAT and level at bottom. No balloon bottom or sandbag. Keep every companion, gesture, basket, pose, framing and scale from FIRST, change ONLY human on the left in all four. SECOND image is pilot design model only. THIRD shows how she looks in other episodes, NOT composition. Do NOT add rabbits. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Rescue in progress. All 4 girls have concerned determined eyebrows, dark brown bead eyes OPEN behind the round glasses, little round open mouth, and look DOWN. All 4 companions have open eyes and are worried. Always both girl's hands on rim in ALL FOUR rows. NO pointing. Keep exactly the same passengers as FIRST, from top to bottom: 1 mint green moth mail carrier with yellow antennae, red purse and green spread wings with gold spots, 2 brown otter with three whiskers on each cheek and pink scarf with golden anchor, 3 ivory white fox with pointed ears, peach tail and yellow scarf, 4 white woolly lamb with large pink bow. Each row its own true alpha transparency around all objects and inside ropes; no background, no lettering, no bleed or overlap, no external glow."
+    },
+    {
+      "name": "reunion",
+      "references": [
+        "原图 reunion.webp",
+        "balloon.webp",
+        "cheering 的输出"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "reunion.webp"
+      ],
+      "prompt": "Edit the FIRST transparent production sprite atlas, output exactly same 1:2 portrait ratio, one column of FOUR wide horizontal cutout sprites stacked vertically at identical scale perfectly within four equal quarters. Keep narrow transparent gaps (2% inside each row), separate the four. Each row is one gondola close up with a horizontal slice of green and cream balloon across the top, two ropes, woven horizontal basket rim cut FLAT and level at bottom. No balloon bottom or sandbag. Keep every companion, gesture, basket, pose, framing and scale from FIRST, change ONLY human on the left in all four. SECOND image is pilot design model only. THIRD shows how she looks in other episodes, NOT composition. Do NOT add rabbits. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Victory scene. In all 4 rows both the girl and animal have joyful crescent closed eyes and wide laughing happy smiles. Always both girl's hands on rim in ALL FOUR rows. NO pointing. Keep exactly the same passengers as FIRST, from top to bottom: 1 mint green moth mail carrier with yellow antennae, red purse and green spread wings with gold spots, 2 brown otter with three whiskers on each cheek and pink scarf with golden anchor, 3 ivory white fox with pointed ears, peach tail and yellow scarf, 4 white woolly lamb with large pink bow. Each row its own true alpha transparency around all objects and inside ropes; no background, no lettering, no bleed or overlap, no external glow."
+    },
+    {
+      "name": "minis",
+      "references": [
+        "原图 minis.webp",
+        "balloon.webp",
+        "cheering 的输出"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "minis.webp"
+      ],
+      "prompt": "EDIT the FIRST square TRANSPARENT 2x2 sprite atlas. Exactly FOUR tiny full hot air balloon cutouts on transparent alpha. One entire balloon centered inside EACH square quadrant of equal size, no overlap. Keep clean transparent spacing at all edges and between balloons. Keep EXACT silhouettes, layout and entire balloon shapes including tops of canopies and basket bottoms, same hand sewn green & ivory panels, lighting, passenger identities and poses in FIRST. SECOND shows approved new girl character model; THIRD is only expression and design reference, not composition. Replace ONLY the tiny human pilot doll on left of each animal in all four baskets. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Girl happy with big sparkling dark eyes open and smiling. Top left passenger is a tiny yellow baby bird, top right a mint green baby bird, bottom left a rose peach baby bird with blue flower, bottom right a white rabbit with teal bow. Each balloon with tan sandbag at bottom center. Ensure cute glasses, navy hat, gold fish and red scarf legible at small sprite size. Everything isolated, no scene, no colored background, no outlines, no border, no text, gaps should be truly transparent."
+    },
+    {
+      "name": "regatta",
+      "references": [
+        "原图 regatta.webp",
+        "balloon.webp",
+        "cruise 的输出"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "regatta.webp"
+      ],
+      "prompt": "EDIT the FIRST square TRANSPARENT 2x2 sprite atlas. Exactly FOUR tiny full hot air balloon cutouts on transparent alpha. One entire balloon centered inside EACH square quadrant of equal size, no overlap. Keep clean transparent spacing at all edges and between balloons. Keep EXACT silhouettes, layout and entire balloon shapes including tops of canopies and basket bottoms, same hand sewn green & ivory panels, lighting, passenger identities and poses in FIRST. SECOND shows approved new girl character model; THIRD is only expression and design reference, not composition. Replace ONLY the tiny human pilot doll on left of each animal in all four baskets. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Each balloon has red pennant on top! Girl determined, open eyes, looking down. Top left passenger is mint green and yellow moth mail carrier with red satchel. Top right passenger a little brown sea otter with pink scarf. Bottom left a little ivory fox with yellow scarf. Bottom right an ivory lamb with pink bow. No rabbits. Ensure cute glasses, navy hat, gold fish and red scarf legible at small sprite size. Everything isolated, no scene, no colored background, no outlines, no border, no text, gaps should be truly transparent."
+    },
+    {
+      "name": "hands",
+      "references": [
+        "pilots、cheering、fliers、landed 初稿第二行按顺序排成两行两列",
+        "pilots 的输出"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "pilots[1]",
+        "cheering[1]",
+        "fliers[1]",
+        "landed[1]"
+      ],
+      "prompt": "Precise edit to FIRST image: a TRANSPARENT production atlas, wide 2:1 aspect, exactly 2 by 2 equal wide panels, 4 different cutouts. Keep the overall dimensions and the same sizes and positions. Change ONLY the girl's reaching arm in all four panels. Her hand is much too LOW in the input; in the game it is hidden behind the board. SHORTEN the reaching arm by bending her elbow. Her hand and wrist must rest directly ON TOP of the UPPER basket rim as in the top sprite of SECOND reference. Give her a little index finger pointing down over the FIRST woven rope only, or just clutch the rim. Do NOT let the hand extend onto the second rope of the basket, let the entire thick bottom row of wicker show uninterrupted, fully visible empty, NO fingers or sleeves below. Keep a straight horizontal flat crop at bottom of the basket. Do NOT change any other detail, color, position or facial expression. In each row the girl on the left cutout looks down seriously with open eyes and a sweat drop, on the right cutout she is joyfully laughing eyes shut. Same round wire glasses, ink navy bucket hat with small gold fish pin, espresso black low side bun, red scarf and ivory jumper. First row white bunnies with yellow bow, second row mint green baby birds with little green feather tuft. Preserve ropes, thin strip of green-and-cream balloon canopy cropped horizontally, even margins, transparent strip between rows. Same soft 3D needle felt miniature photography with visible wool wisps. True transparent alpha outside all cutouts, including inside ropes. No lettering, no sky, no border, absolutely no background."
+    },
+    {
+      "name": "pa",
+      "references": [
+        "原图 opening[1]、opening[3]、sewing[0]、sewing[1] 按阅读顺序排列",
+        "balloon.webp"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "opening[1]",
+        "opening[3]",
+        "sewing[0]",
+        "sewing[1]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. TOP LEFT: No animals. Returning to a sunny floating meadow, the startled girl kneels with a folded cream blanket, looks at THREE tiny pairs of empty slippers in teal, yellow and pink in front of her. TOP RIGHT: girl protectively holds a worried teal bow white rabbit inside rope suspended wicker balloon basket. BELOW basket a purple cloud with a yellow lightning pin grabs the little sandbag. BOTTOM LEFT: large white rabbit with teal bow holds two green leaves next to sewing basket on grass and looks up; SMALL girl aloft in balloon in the distance pours golden sand into sack. BOTTOM RIGHT: urgent girl reaches down from upper right basket and holds paw of smiling white bunny in YELLOW bow to rescue it; purple angry stormcloud with outstretched arms beneath them. Sunny floating islands in clouds. Keep space, all story details are important."
+    },
+    {
+      "name": "pb",
+      "references": [
+        "原图 sewing[3]、ending[0]、flock[2]、maila[3] 按阅读顺序排列",
+        "balloon.webp"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "sewing[3]",
+        "ending[0]",
+        "flock[2]",
+        "maila[3]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. TOP LEFT: sunset orange sky, flying white rabbit with PINK bow stretches towards the outstretched happy girl leaning from the balloon; yawning purple cloud with lightning pin below. TOP RIGHT: kneeling girl in grass group hug with exactly THREE little white rabbits wearing teal, pink and yellow bows, tiny pair of pink slippers, mushroom house. BOTTOM LEFT: sunlight, in basket girl hugs a YELLOW chick with flower, a white teal-bow rabbit beside her points up at empty straw bird nest on upper right. BOTTOM RIGHT: at night in her balloon the girl catches and hugs a tiny round MINT MOTH mail carrier with green wings and yellow antennae, red satchel, no rabbit in this panel. Friendly laughing closed eyes as in first."
+    },
+    {
+      "name": "pc",
+      "references": [
+        "原图 maila[6]、maila[8]、mailb[3]、mailb[4] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "maila[6]",
+        "maila[8]",
+        "mailb[3]",
+        "mailb[4]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. Night sky with stars, soft light of moon and window lamps. TOP LEFT: Girl leans up to catch a flying bright pink envelope with a heart seal. TOP RIGHT: the girl and her little green moth mail carrier with yellow antennae and red satchel look up pointing at a special white letter with purple cloud and yellow lightning seal and three tiny colorful bow knots, caught on glowing crescent moon. BOTTOM LEFT: choppy sea, open-eyed girl leans out of tilted basket on left towards same three-knotted envelope hanging from branch at right, small moth behind her. BOTTOM RIGHT: chin resting in hands girl with closed happy eyes watches mint moth retie pink yellow blue knots on the white letter in basket."
+    },
+    {
+      "name": "pd",
+      "references": [
+        "原图 mailb[5]、mailb[6]、tidea[0]、tidea[3] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "mailb[5]",
+        "mailb[6]",
+        "tidea[0]",
+        "tidea[3]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. TOP LEFT: happy girl in basket with mint moth mail carrier putting white letter with purple cloud and yellow lightning seal and three tiny bow knots into large open turquoise glass bottle. Cork on right. TOP RIGHT: horrified pilot and tiny green yellow-antenna moth above the waves, bottle containing that letter flies out falling towards sea, corked. BOTTOM LEFT: sunrise, girl kneels on wooden dock next to happy floating sea otter in pink scarf with golden anchor holding up that same letter in glass bottle. Lighthouse behind. BOTTOM RIGHT: pilot in floating basket above bright blue sea pulling up brown otter by paw out of fishing net with three pink starfish still tangled. Keep all animals and poses."
+    },
+    {
+      "name": "pe",
+      "references": [
+        "原图 tideb[4]、tideb[5]、tideb[7]、snowa[0] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "tideb[4]",
+        "tideb[5]",
+        "tideb[7]",
+        "snowa[0]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. TOP LEFT: on boardwalk near lighthouse the girl and brown OTTER in dusty pink scarf holding a pearl admire an envelope with purple cloud yellow lightning seal. TOP RIGHT: Girl with glasses and otter look through TWO brass spyglasses on rocks towards drifting purple cloud hugging bunny-eared pillow above snowy mountains. BOTTOM LEFT: Girl clasps hands and smiles in balloon, brown otter holds up a single white pearl and golden bell with broken red cord. BOTTOM RIGHT: high in snowy mountain pass under the blue-green aurora, warm chalet windows, little girl alone in a multicolor balloon with a golden bell and pearl. Keep all tiny details and landscape."
+    },
+    {
+      "name": "pf",
+      "references": [
+        "原图 snowa[1]、snowa[2]、snowa[3]、snowa[4] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "snowa[1]",
+        "snowa[2]",
+        "snowa[3]",
+        "snowa[4]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. Snowy aurora night. TOP LEFT: viewed from the back in 3/4 profile, girl in basket looks at the little white fox with peach tail-tip wearing a gold knitted scarf alone atop snowy wooden bell tower. TOP RIGHT: white fox now in her arms in the basket, pointing to broken red cord in tower. BOTTOM LEFT: hug, girl tenderly embraces the little white fox in basket. BOTTOM RIGHT: same little white fox with a yellow scarf holding a golden bell on LEFT, girl holding a lustrous white pearl on RIGHT, smiling. No rabbit."
+    },
+    {
+      "name": "pg",
+      "references": [
+        "原图 snowa[6]、snowa[7]、snowa[8]、snowb[0] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "snowa[6]",
+        "snowa[7]",
+        "snowa[8]",
+        "snowb[0]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. Snowy icy alpine village. TOP LEFT: girl on right and little fluffy white fox with peach-tipped tail and yellow knitted scarf on left are both straining as they pull a single red cord out of the deep snow. TOP RIGHT: working together to tie red bow on large gold bell. BOTTOM LEFT: long shot of tiny girl running after the fox who runs after a white pearl that rolls to the right along a snowy wooden arched bridge, wind blowing, aurora above. BOTTOM RIGHT: they both lean worriedly over the bridge, looking down at the falling white pearl below with dark open eyes. No rabbit."
+    },
+    {
+      "name": "ph",
+      "references": [
+        "原图 snowb[1]、snowb[3]、snowb[5]、snowb[7] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "snowb[1]",
+        "snowb[3]",
+        "snowb[5]",
+        "snowb[7]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. Winter night, aurora above. TOP LEFT: girl and white fox with knitted yellow scarf blow snow together, revealing white pearl and loose red cord. TOP RIGHT: tight close up, no animals, girl alone, a golden sewing needle threaded with red yarn slips into the crack between two snow-dusted wooden boards; keep her gloved hands and the needle clearly in focus. Show her glasses even in the close up! BOTTOM LEFT: from below a large gold bell the girl and happy fox secure the white pearl as clapper with red string. BOTTOM RIGHT: from her balloon basket the pilot holds out an envelope with purple cloud seal and yellow lightning towards purple cloud with golden lightning pin hugging a white rabbit-eared pillow with green leaves, snowcapped mountains below. No living rabbit."
+    },
+    {
+      "name": "pi",
+      "references": [
+        "原图 staratlas[0]、staratlas[1]、staratlas[2]、staratlas[3] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "staratlas[0]",
+        "staratlas[1]",
+        "staratlas[2]",
+        "staratlas[3]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. Golden lilac sunset over clouds. TOP LEFT: from basket girl extends envelope with purple cloud and yellow lightning seal, almost reaching purple cloud character cradling a white rabbit eared pillow with two green leaves, but the wind pushes the cloud away. TOP RIGHT: pilot seen entirely FROM BEHIND in basket, gazing towards warmly lit sewing workshop suspended in clouds and small cloud character up high. Preserve back view. BOTTOM LEFT: inside the warm workshop, girl on left, cute fluffy lamb with coral bow on right showing her a small RED POCKET with one gold button. BOTTOM RIGHT: laughing pilot hugging same lamb holding up that pocket in balloon basket. No live rabbit in any frame."
+    },
+    {
+      "name": "pj",
+      "references": [
+        "原图 staratlas[5]、staratlas[6]、staratlas[8]、stardusk[1] 按阅读顺序排列",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "staratlas[5]",
+        "staratlas[6]",
+        "staratlas[8]",
+        "stardusk[1]"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE SQUARE image, a strict 2 by 2 grid of FOUR equal SQUARE scenes. Hard straight seams at exactly x=50%, y=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. TOP LEFT: in golden sewing workshop pilot and fluffy ivory lamb with coral bow happily pull thick red wool yarn off the large red spool in foreground. TOP RIGHT: both admire a tiny red pocket with yellow crochet edging and gold button holding a white smiling bunny-eared pillow. BOTTOM LEFT: girl and same lamb on cloud waving at a purple cloud with yellow lightning pin carrying a smiling rabbit-eared pillow with green leaves, under a rainbow. BOTTOM RIGHT: the two friends kindly stitching a bright red pocket onto the rabbit eared white pillow with red yarn in warmly lit workshop with golden scissors. Show joy in their eyes."
+    },
+    {
+      "name": "pk",
+      "references": [
+        "原图 stardusk[6]、stardusk[7] 横向并排",
+        "balloon.webp",
+        "pa 的输出"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "finale 的第一张参考图"
+      ],
+      "prompt": "Precision edit for a wordless illustrated game storybook. FIRST reference is the actual story page to edit. SECOND is the approved female character model only. THIRD is additional continuity reference for the same girl only. Keep the FIRST image's EXACT composition, props, positions, views, emotions, gaze, palettes, depth of field and scale in each scene. Return ONE horizontal 2:1 image made of TWO distinct equal square panels side by side, straight seam at x=50%. Full bleed. Panels directly touch without gap, no padding, no frames and absolutely no lettering or captions. Do not blend across scenes. ONLY redesign the one human girl appearing once in each panel. Preserve literally everything else, including every animal's exact identity, accessories and actions from the FIRST image. Do not import the bunny or balloon from the model into any panel where absent. The SAME chibi human pilot in EVERY appearance must match the approved pilot doll in reference TWO exactly: a soft warm ivory-peach round baby face with small peach pink embroidered cheeks, tiny nose, distinctive big perfectly ROUND thin bronze spectacles with CLEAR lenses and a small bridge, expressive dark brown eyes, very dark espresso-black short side-swept bangs and two little wispy side locks and a tiny LOW bun. A deep ink NAVY blue needle-felt fisherman's BUCKET HAT, a downward flared stitched brim lifted above her eyes, navy running stitch band, one small yellow GOLD FISH-shaped sewn pin on front towards viewer RIGHT. Ivory wool coat, tomato red knitted scarf blowing to the LEFT. Keep the cute short plush proportions. Strictly remove green beret, yellow star badge and long braid from girl. Exquisite handmade needle-felt wool miniatures with sharply visible wisps, cotton seams and dimensional, warmly sunlit textures, like the original game. No lettering, no symbols added, no watermark. Maintain same round glasses in all views, including side view. Render animated emotive expressions matching FIRST; big friendly dark brown toy eyes or curved shut smile eyes appropriate to each scene, visible through glasses. Finale, two full-bleed square images next to each other with one clean vertical seam at canvas center. Same dreamy miniature felt fantasy. LEFT at dusk: girl at far left and lamb with pink bow, green moth and sleepy purple cloud with small yellow lightning pin at right, together hold up a large patchwork blanket with embroidered hearts, flowers, leaves, butterfly; sunset, lit cottage, rainbow and bright star. RIGHT night: eyes closed, girl at far left sleeping peacefully wearing her glasses and navy bucket hat, tiny yellow chick and green chick, lamb with pink bow, green moth, and behind them a sleepy smiling purple cloud with gold lightning pin nestled together under the same quilt beneath crescent moon and stars. Preserve ALL the characters, never omit the tiny girl from either panel. No basket, no bunny."
+    },
+    {
+      "name": "finale",
+      "references": [
+        "pk 的输出",
+        "原图 stardusk[6]、stardusk[7] 横向并排"
+      ],
+      "transparent_background": false,
+      "destinations": [
+        "stardusk[6]",
+        "stardusk[7]"
+      ],
+      "prompt": "Please edit image ONE, the finished TWO square panels in one 2:1 horizontal canvas. Fix two continuity details ONLY. 1. In LEFT panel give the little smiling green winged moth two curved golden yellow wool antennae with round felt tips on top of its head, exactly as in the right panel. 2. In RIGHT panel put the small embroidered yellow lightning bolt badge back on the sleeping purple cloud's forehead between the eyes but above the eyes, exactly like the cloud on the left. Image TWO shows positions only of antennae and badge, ignore the OLD girl's appearance in that image. Keep absolutely everything else from the FIRST picture unchanged, especially the girl wearing the navy blue bucket hat with gold fish decoration, her round bronze glasses, espresso bangs and low bun, ivory coat and red scarf on BOTH panels. Keep her laughing open smiling mouth and laughing crescent eyes on left, her sleeping closed eyes and relaxed smile on right. Same vivid lighting and intricate needle felt wool textures with visible stitches. Keep identical adorable small animals, quilt, stars, colors, composition, and two perfectly aligned full bleed halves with no borders. No extra characters, no text, no watermark."
+    },
+    {
+      "name": "buddies",
+      "references": [
+        "minis 的第 4 格复制两份，横向并排",
+        "cheering 的输出"
+      ],
+      "transparent_background": true,
+      "destinations": [
+        "minis[4]",
+        "minis[5]"
+      ],
+      "prompt": "Edit ONLY the bunnies in the FIRST transparent two-balloon game sprite sheet. Return EXACTLY TWO whole hot air balloons in a horizontal 2:1 canvas, side by side. Each full balloon fits its own square half with a narrow clear gap above its golden top and below its little sandbag. Preserve the entire canvas framing, identical sizes and alignment of these two cutouts. Do not crop anything. Keep the girl, glasses and expression, ink navy bucket hat with gold fish, dark brown low bun, red scarf, pale coat, ropes, green and cream striped canopy and wicker baskets from FIRST absolutely identical. Keep same high definition felt textures, handmade stiches and colors. Change just these small details on the white bunny in each basket to match the SECOND and THIRD bunnies in reference TWO. LEFT balloon bunny: replace its teal bow with a highly visible sunny golden YELLOW felt bow tie, two upright long ears with pink inside. RIGHT balloon bunny: a prominent bright candy PINK bow tie and two shorter cute upright ears with pink inside. Both bunnies keep their wide open happy dark eyes and little smile. Distinct yellow and pink bows, NO green bows. Second reference only for bunny design, never its layout. True alpha cutout outside shapes. Transparent inside the ropes. No scene or background, no text, no added outlines or shadows."
+    }
+  ]
+}

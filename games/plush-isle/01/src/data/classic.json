@@ -1,0 +1,1914 @@
+[
+  {
+    "id": "pillow",
+    "title": "兔耳抱枕",
+    "area": 1,
+    "levels": [
+      {
+        "id": "rescue-01",
+        "name": "第一阵风",
+        "passenger": "兔兔",
+        "crew": "bunny1",
+        "keepsake": true,
+        "entry": "opening",
+        "thumbnail": ["opening", 3],
+        "photo": ["sewing", 0, "兔兔捡到一片绿叶，姐姐装砂准备再次出发。"],
+        "legs": [
+          {
+            "rows": ["LFHLF", "FHLFH", "LHHFF"],
+            "example": [22, 23],
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "rescue-02",
+        "name": "小漏斗",
+        "passenger": "糯米",
+        "crew": "bunny2",
+        "entry": "second",
+        "thumbnail": ["sewing", 1],
+        "photo": ["sewing", 2, "糯米帮兔兔把绿叶缝在白布上。"],
+        "legs": [
+          {
+            "rows": ["LFFL", "FHHL", "FLHF", "LLFF"],
+            "example": [21, 11]
+          }
+        ]
+      },
+      {
+        "id": "rescue-03",
+        "name": "风往哪边吹",
+        "passenger": "桃桃",
+        "crew": "bunny3",
+        "sky": "evening",
+        "entry": "third",
+        "outro": "ending",
+        "forward": "看看紫云",
+        "thumbnail": ["sewing", 3],
+        "photo": ["ending", 0, "姐姐一把抱住兔兔、糯米和桃桃，大家团聚了。"],
+        "legs": [
+          {
+            "rows": ["L..H", "LHLH", "HHLL", "LFFH"],
+            "example": [41, 31]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grove",
+    "title": "送小啾回巢",
+    "area": 1,
+    "levels": [
+      {
+        "id": "rescue-04",
+        "name": "弯弯的口袋",
+        "passenger": "小米",
+        "crew": "bird1",
+        "nest": 0,
+        "entry": "birds",
+        "photo": ["nests", 0, "小米回巢了，窝里有1只小啾。"],
+        "legs": [
+          {
+            "rows": ["HPHH.", "LPHHF", "HLFPH", "PPLFL"],
+            "example": [32, 42],
+            "route": {},
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "rescue-05",
+        "name": "砂给自己铺路",
+        "passenger": "小麦",
+        "crew": "bird1",
+        "nest": 1,
+        "photo": ["nests", 1, "小麦回巢了，窝里有2只小啾。"],
+        "legs": [
+          {
+            "rows": ["FLPHF", "FHLPF", "H...H", "FHLHF"],
+            "example": [41, 31],
+            "route": {
+              "weir": true
+            },
+            "wind": 2
+          }
+        ]
+      },
+      {
+        "id": "rescue-06",
+        "name": "少拆两针",
+        "passenger": "小葵",
+        "crew": "bird1",
+        "nest": 2,
+        "feature": "turns",
+        "photo": ["nests", 2, "小葵回巢了，窝里有3只小啾。"],
+        "legs": [
+          {
+            "rows": ["FPHF", "PLHP", "LPFH", "HFFP", "LHLH"],
+            "example": [21, 22],
+            "route": {
+              "slide": 42
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "rescue-07",
+        "name": "咔哒",
+        "passenger": "青团",
+        "crew": "bird2",
+        "nest": 0,
+        "entry": "wheel",
+        "photo": ["nests", 3, "青团回巢了，窝里有1只小啾。"],
+        "legs": [
+          {
+            "rows": ["FPLHL", "FLLPH", "HLHPL", "FFHLF"],
+            "example": [31, 41],
+            "route": {
+              "wheels": [
+                [21, 43]
+              ]
+            },
+            "wind": 3,
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "rescue-08",
+        "name": "隔壁帮个忙",
+        "passenger": "芽芽",
+        "crew": "bird2",
+        "nest": 1,
+        "photo": ["nests", 4, "芽芽回巢了，窝里有2只小啾。"],
+        "legs": [
+          {
+            "rows": ["FPP.", "FLPF", "HPFF", "FLHL", "LHFF"],
+            "example": [33, 32],
+            "route": {
+              "wheels": [
+                [34, 42]
+              ],
+              "pleats": [2]
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "rescue-09",
+        "name": "线头上的近路",
+        "passenger": "豆豆",
+        "crew": "bird2",
+        "nest": 2,
+        "feature": "turns",
+        "photo": ["nests", 5, "豆豆回巢了，窝里有3只小啾。"],
+        "legs": [
+          {
+            "rows": ["HP.FH", "FF.LP", "FPHPL", "HPHPF", "HLLHF"],
+            "example": [12, 22],
+            "route": {
+              "wheels": [
+                [31, 53]
+              ]
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "rescue-10",
+        "name": "先翻开口袋",
+        "passenger": "杏仁",
+        "crew": "bird3",
+        "nest": 0,
+        "sky": "evening",
+        "photo": ["nests", 6, "杏仁回巢了，窝里有1只小啾。"],
+        "legs": [
+          {
+            "rows": ["FF.HL", "LHLLP", "LPHFP", "FLPHH"],
+            "example": [15, 25],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["FLHL.", "PLFFL", "FHHLP", "FPHPH", "LPLFF", "LHLHH"],
+            "example": [13, 23],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "rescue-11",
+        "name": "同一条缝",
+        "passenger": "绒桃",
+        "crew": "bird3",
+        "nest": 1,
+        "sky": "evening",
+        "feature": "turns",
+        "photo": ["nests", 7, "绒桃回巢了，窝里有2只小啾。"],
+        "legs": [
+          {
+            "rows": ["FHPPH", "LLPHL", "LFLPL", "HHPPF", "HFFLL"],
+            "example": [14, 24],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "rescue-12",
+        "name": "两声咔哒",
+        "passenger": "小柚",
+        "crew": "bird3",
+        "nest": 2,
+        "sky": "evening",
+        "outro": "bedtime",
+        "bonusOutro": "bow",
+        "forward": "晚安，紫云",
+        "feature": "relay",
+        "photo": ["nests", 8, "小柚回巢了，窝里有3只小啾。"],
+        "legs": [
+          {
+            "rows": ["PLFLP", "PLHHF", "HFFPP", "PFFHL", "LLPHP"],
+            "example": [24, 34],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [21, 54]
+              ]
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["LLFFP", "HPHPF", "LFLHL", "FLPFP", "HPHLH", "HLFHL"],
+            "example": [54, 64],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 23],
+                [41, 43, "low"]
+              ],
+              "sequence": [
+                [62, 63],
+                [32, 42],
+                [43, 44],
+                [15, 25],
+                [22, 23]
+              ]
+            },
+            "wind": 6
+          }
+        ]
+      }
+    ],
+    "hints": "request"
+  },
+  {
+    "id": "mail",
+    "title": "月灯邮局",
+    "area": 2,
+    "sky": "moonlight",
+    "crew": "moth",
+    "encore": "mailNote",
+    "threshold": 30,
+    "levels": [
+      {
+        "id": "mail-01",
+        "name": "接住灯灯",
+        "passenger": "灯灯",
+        "entry": "mailStart",
+        "photo": ["maila", 3, "姐姐一伸手，把灯灯接进吊篮。"],
+        "legs": [
+          {
+            "rows": ["HLHPF", "FPFHF", "LPFHL", "LFPLP", "FHHFH", "LHHFH"],
+            "example": [13, 14],
+            "pins": [
+              [14, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4,
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "mail-02",
+        "name": "灯亮了",
+        "passenger": "灯灯",
+        "photo": ["maila", 4, "萤火虫借给灯灯一点光。"],
+        "legs": [
+          {
+            "rows": ["FFLFH", "PHPHF", "HFFPL", "LHLHF", "FLFPF", "HPPHH"],
+            "pins": [
+              [54, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [13, 14],
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "mail-03",
+        "name": "萤火引路",
+        "passenger": "灯灯",
+        "photo": ["maila", 5, "三盏小灯拉起红线，飘过邮局的屋顶。"],
+        "legs": [
+          {
+            "rows": ["FHFFH", "PFPLL", "HLPPL", "PLHHF", "PFHFF"],
+            "example": [11, 12],
+            "pins": [
+              [14, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "mail-04",
+        "name": "风里一颗心",
+        "passenger": "灯灯",
+        "photo": ["maila", 6, "姐姐接住一封粉色的小信。"],
+        "legs": [
+          {
+            "rows": ["F.LF", "LFFH", "LHPP", "HFLL", "LPFL", "FLPP"],
+            "example": [11, 21],
+            "pins": [
+              [22, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["LLHHF", "HPLPF", "PPFLH", "LLFPP", "LPHLP", "FHPLH"],
+            "example": [13, 23],
+            "pins": [
+              [51, "shuttle"],
+              [53, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "mail-05",
+        "name": "满满的邮袋",
+        "passenger": "灯灯",
+        "photo": ["maila", 7, "蓝的、绿的、粉的都找到了。还差一封。"],
+        "legs": [
+          {
+            "rows": ["LLHPH", "PLFFP", "HHFHP", "FPPLF", "LPHHL", "LHLFF"],
+            "example": [14, 15],
+            "pins": [
+              [44, "shuttle"],
+              [45, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "mail-06",
+        "name": "挂在月牙上",
+        "passenger": "灯灯",
+        "photo": ["maila", 8, "月亮弯里卡着的，不就是紫云的信吗？"],
+        "legs": [
+          {
+            "rows": ["FFH.H", "PHLPH", "HPFLL", "LFPPF", "LLHFH", "PLHPF"],
+            "example": [23, 33],
+            "pins": [
+              [33, "shuttle"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [41, 62]
+              ]
+            },
+            "wind": 5
+          },
+          {
+            "rows": ["HFFPP", "FLLHF", "HHFPH", "LPLHL", "FHFFP", "PLPHP"],
+            "example": [11, 21],
+            "pins": [
+              [41, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "mail-07",
+        "name": "红绳套月",
+        "passenger": "灯灯",
+        "entry": "mailTurn",
+        "photo": ["mailb", 1, "灯灯甩出一圈毛线，追着信飞。"],
+        "legs": [
+          {
+            "rows": ["LFPLL", "HPPHL", "PFLHF", "LHLFF", "FHHPP", "FFLPF"],
+            "example": [21, 31],
+            "pins": [
+              [23, "kite"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "mail-08",
+        "name": "好险呀",
+        "passenger": "灯灯",
+        "photo": ["mailb", 2, "三个绳结都挂上了树枝，浪花就在底下。"],
+        "legs": [
+          {
+            "rows": [".PLHH", "LHPPF", "PFFHL", "FLHLF", "PLHLP", "LPFFH"],
+            "example": [12, 22],
+            "pins": [
+              [15, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["HPFLF", "HLLFH", "FLPPH", "FPFLL", "LHHFF", "HLLHF"],
+            "example": [14, 24],
+            "pins": [
+              [21, "kite"],
+              [22, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "mail-09",
+        "name": "再低一点",
+        "passenger": "灯灯",
+        "photo": ["mailb", 3, "姐姐让吊篮再低一点，刚好能碰到信。"],
+        "legs": [
+          {
+            "rows": ["PFFLL", "PLLHH", "FLLPF", "HPFHH", "FHPFL", "FFLLF"],
+            "example": [14, 24],
+            "pins": [
+              [55, "shuttle"],
+              [22, "kite"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "mail-10",
+        "name": "三枚蝴蝶结",
+        "passenger": "灯灯",
+        "photo": ["mailb", 4, "灯灯把挂松的三个结又系紧了。"],
+        "legs": [
+          {
+            "rows": ["PHHLP", "PLHHL", "LFFPP", "HHFHL", "PLPPH"],
+            "example": [12, 22],
+            "pins": [
+              [22, "kite"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 24]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["FLFHH", "HLLFP", "FPHFL", "FHLPH", "HHPPL"],
+            "example": [13, 14],
+            "pins": [
+              [53, "shuttle"],
+              [51, "kite"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "mail-11",
+        "name": "住进瓶子里",
+        "passenger": "灯灯",
+        "photo": ["mailb", 5, "她们把信装进玻璃瓶，浪花再也打不湿它。"],
+        "legs": [
+          {
+            "rows": ["HPFFL", "PLFPP", "LPLHF", "HHLLP", "FPFHF", "PLFLL"],
+            "example": [21, 22],
+            "pins": [
+              [51, "shuttle"],
+              [52, "kite"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PPFFL", "FLLPH", "HLPFL", "PHFFP", "LPHLL", "PFHPP"],
+            "example": [14, 24],
+            "pins": [
+              [61, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "mail-12",
+        "name": "扑通一声",
+        "passenger": "灯灯",
+        "outro": "mailEnd",
+        "forward": "谁接住了？",
+        "photo": ["mailb", 6, "风一拧，瓶子从篮子边上滚了出去！"],
+        "legs": [
+          {
+            "rows": ["HPPHF", "LLPLF", "PHHFH", "PHHPH", "LLFLP", "HLPLL"],
+            "example": [34, 35],
+            "pins": [
+              [25, "shuttle"],
+              [23, "kite"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 33]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["HF.HP", "PLPPL", "HFHLH", "PLHPH", "PFPFL", "FFPLP"],
+            "pins": [
+              [35, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [15, 25],
+            "wind": 3
+          }
+        ]
+      }
+    ],
+    "hints": "request"
+  },
+  {
+    "id": "tide",
+    "title": "贝壳港",
+    "area": 3,
+    "sky": "harbor",
+    "crew": "otter",
+    "encore": "tideNote",
+    "threshold": 30,
+    "hints": "request",
+    "levels": [
+      {
+        "id": "tide-01",
+        "name": "拉住泡芙",
+        "passenger": "泡芙",
+        "entry": "tideStart",
+        "photo": ["tidea", 3, "姐姐把泡芙拉上了吊篮。"],
+        "legs": [
+          {
+            "rows": ["FFHLL", "LHFPL", "FPLFH", "LPHLH", "PHLFP", "LFPPF"],
+            "example": [13, 23],
+            "pins": [
+              [13, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "tide-02",
+        "name": "松开这一结",
+        "passenger": "泡芙",
+        "photo": ["tidea", 4, "泡芙从海星的小角上解开渔网。"],
+        "legs": [
+          {
+            "rows": ["LHHLH", "PLPPH", "HFFLL", "HPPHF", "FLHHP", "HFFLH"],
+            "pins": [
+              [33, "kite"],
+              [23, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [21, 22],
+            "wind": 3
+          },
+          {
+            "rows": [".HPPF", "FHLLF", "LFFLP", "LLHPF", "PFLHL", "HPPFF"],
+            "example": [35, 45],
+            "pins": [
+              [35, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "tide-03",
+        "name": "三颗小海星",
+        "passenger": "泡芙",
+        "photo": ["tidea", 5, "小海星们一二三，一起跳回水里。"],
+        "legs": [
+          {
+            "rows": ["FFPFL", "HPHPH", "FFLHL", "PHFPL", "PLLFP"],
+            "example": [13, 14],
+            "pins": [
+              [33, "dart"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [35, 34]
+              ]
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["PPLPL", "LPHHP", "HFHFF", "PLLFP", "HFPPH", "PHHLL"],
+            "example": [32, 33],
+            "pins": [
+              [43, "kite"],
+              [34, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "tide-04",
+        "name": "珊瑚丛里",
+        "passenger": "泡芙",
+        "photo": ["tidea", 6, "漂流瓶还挂在珊瑚旁的渔网上。"],
+        "legs": [
+          {
+            "rows": ["LF.FP", "LLPLH", "FHPHL", "PHLFP", "LPFPH", "HLLHP"],
+            "pins": [
+              [32, "fan"],
+              [52, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [23, 24],
+            "wind": 3
+          },
+          {
+            "rows": ["LLHL", "FHHF", "PFLP", "HPLF", "LLFP", "PFPP"],
+            "example": [52, 53],
+            "pins": [
+              [53, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "tide-05",
+        "name": "跟着泡泡",
+        "passenger": "泡芙",
+        "photo": ["tidea", 7, "泡芙一个猛子扎进海里。"],
+        "legs": [
+          {
+            "rows": ["PPLHF", "FPFPF", "HLFPP", "LLHHF", "HPFHP", "LFPPL"],
+            "example": [35, 45],
+            "pins": [
+              [35, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4,
+            "demonstrate": true
+          }
+        ]
+      },
+      {
+        "id": "tide-06",
+        "name": "贝壳合上了",
+        "passenger": "泡芙",
+        "photo": ["tidea", 8, "大贝壳一合嘴，把漂流瓶吞了进去！"],
+        "legs": [
+          {
+            "rows": ["FLLFL", "PLHHL", "PFFHF", "LHPLP", "LFPLP", "FHFHL"],
+            "example": [14, 15],
+            "pins": [
+              [23, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["HLLPH", "HFPLF", "LFFHP", "LHLLH", "HHFPL", "HLPLF"],
+            "example": [14, 24],
+            "pins": [
+              [23, "anchor"],
+              [53, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "tide-07",
+        "name": "拔出线头",
+        "passenger": "泡芙",
+        "entry": "tideTurn",
+        "photo": ["tideb", 1, "泡芙咬住那根线，向后一拔。"],
+        "legs": [
+          {
+            "rows": ["H.FPL", "PFFLF", "LPPHP", "HHPHL", "LFFLF"],
+            "example": [54, 55],
+            "pins": [
+              [53, "kite"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 23],
+                [31, 32]
+              ]
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["LLPHF", "FLHFF", "PHPLH", "LLFPH", "HPHFF", "FFPPF"],
+            "example": [32, 42],
+            "pins": [
+              [42, "dart"],
+              [62, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "tide-08",
+        "name": "一粒珍珠",
+        "passenger": "泡芙",
+        "photo": ["tideb", 2, "贝壳张开了嘴。除了瓶子，还送给泡芙一粒珍珠。"],
+        "legs": [
+          {
+            "rows": ["P.FPF", "LLFLF", "HFPLH", "HHPFP", "LFFHL", "PHLLP"],
+            "pins": [
+              [43, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [32, 33],
+            "wind": 3
+          },
+          {
+            "rows": ["L.LFL", "LLFLH", "FLHFP", "PPHHP", "PPLLF", "LHLHH"],
+            "example": [13, 23],
+            "pins": [
+              [22, "fan"],
+              [33, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "tide-09",
+        "name": "漂回码头",
+        "passenger": "泡芙",
+        "photo": ["tideb", 3, "泡芙把珍珠和漂流瓶搁在肚皮上，慢慢漂了回来。"],
+        "legs": [
+          {
+            "rows": ["PPLP", "LPFH", "HHLF", "FFHP", "FFLL", "HLPF"],
+            "example": [13, 14],
+            "pins": [
+              [11, "shell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          },
+          {
+            "rows": ["PHLHH", "LPFHH", "HHPLF", "LHFLL", "PLFHF", "PLPLP"],
+            "example": [12, 22],
+            "pins": [
+              [12, "anchor"],
+              [62, "kite"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "tide-10",
+        "name": "信没有湿",
+        "passenger": "泡芙",
+        "photo": ["tideb", 4, "姐姐轻轻打开玻璃瓶，信还是干的。"],
+        "legs": [
+          {
+            "rows": ["LLH.F", "LHFLF", "HHLLP", "FPPHF", "HLLHP", "FLPLF"],
+            "example": [54, 64],
+            "pins": [
+              [13, "anchor"],
+              [53, "shell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["F.P.L", "FHFHH", "HLLFP", "PFPHL", "LLFFP", "PPHLP"],
+            "example": [22, 23],
+            "pins": [
+              [32, "shell"],
+              [42, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "tide-11",
+        "name": "快看那边",
+        "passenger": "泡芙",
+        "photo": ["tideb", 5, "她们从望远镜里看到紫云已经飘上山顶。"],
+        "legs": [
+          {
+            "rows": ["PFHPL", "HHFPH", "FPPFP", "HLHHF", "LLPLP"],
+            "example": [33, 34],
+            "pins": [
+              [14, "shell"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 32]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["FHLLP", "LPPFF", "FPHHF", "PFHPL", "LLPHF", "HHPPL"],
+            "example": [41, 42],
+            "pins": [
+              [14, "shell"],
+              [24, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "tide-12",
+        "name": "空铃铛",
+        "passenger": "泡芙",
+        "outro": "tideEnd",
+        "forward": "听听铃铛",
+        "photo": ["tideb", 6, "海浪冲来一只金铃铛。红绳断了，铃舌也不见了。"],
+        "legs": [
+          {
+            "rows": ["LHFHH", "FFPHL", "PHLFL", "LFFPH", "PHFHL"],
+            "pins": [
+              [13, "shuttle"],
+              [12, "fan"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [45, 53]
+              ]
+            },
+            "example": [12, 13],
+            "wind": 3
+          },
+          {
+            "rows": ["PL.P.", "HHLLP", "FFLLH", "LHHPP", "LFHFL", "HFLLP"],
+            "pins": [
+              [53, "anchor"],
+              [63, "shell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [12, 22],
+            "wind": 3
+          },
+          {
+            "rows": ["PFPHF", "LHLFP", "LHHLL", "FFPFF", "FLPPF", "PLFLL"],
+            "example": [23, 33],
+            "pins": [
+              [33, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "title": "风铃雪山",
+    "area": 4,
+    "sky": "aurora",
+    "crew": "fox",
+    "encore": "snowNote",
+    "threshold": 30,
+    "hints": "request",
+    "levels": [
+      {
+        "id": "snow-01",
+        "name": "抱紧小霜",
+        "passenger": "小霜",
+        "entry": "snowStart",
+        "photo": ["snowa", 3, "姐姐抱住小霜，先暖暖它冰凉的耳朵。"],
+        "legs": [
+          {
+            "rows": ["FFHH", "LLPL", "FPFH", "HLHF", "LFPP", "LPHP"],
+            "example": [23, 24],
+            "pins": [
+              [21, "frost"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          },
+          {
+            "rows": ["LPPLH", "FFPFP", "LHHFP", "HFLLH", "PPLHH", "PLHPL"],
+            "example": [23, 24],
+            "pins": [
+              [12, "kite"],
+              [13, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "snow-02",
+        "name": "珍珠和金铃",
+        "passenger": "小霜",
+        "photo": ["snowa", 4, "小霜认出了自己的金铃铛。姐姐拿出能做铃舌的珍珠。"],
+        "legs": [
+          {
+            "rows": ["H.F.P", "LFFLP", "FHLLF", "FHHPP", "LPFFL", "LHHPP"],
+            "example": [52, 62],
+            "pins": [
+              [32, "frost"],
+              [21, "kite"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 23],
+                [41, 44]
+              ]
+            },
+            "wind": 5
+          },
+          {
+            "rows": ["PFLPF", "FPHHP", "FLLHH", "HLPPF", "HFPHL", "LFLFF"],
+            "example": [11, 12],
+            "pins": [
+              [52, "shuttle"],
+              [32, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "snow-03",
+        "name": "雪地上的脚印",
+        "passenger": "小霜",
+        "photo": ["snowa", 5, "雪地里有小脚印，还有一路散落的红线。"],
+        "legs": [
+          {
+            "rows": ["PPFPL", "HLHHF", "FLPFF", "FFHHP", "PPLLH", "PFFLF"],
+            "example": [64, 65],
+            "pins": [
+              [63, "frost"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["FLHFF", "PFLPH", "HHPLP", "HPFHL", "PHHFF", "PPLLH"],
+            "example": [41, 51],
+            "pins": [
+              [53, "kite"],
+              [51, "frost"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-04",
+        "name": "拔河",
+        "passenger": "小霜",
+        "photo": ["snowa", 6, "一二三，拔！红绳从积雪里露了出来。"],
+        "legs": [
+          {
+            "rows": ["HLPFF", "FLFPF", "FHFHP", "PPLHH", "FHLFF", "PPFLH"],
+            "example": [13, 14],
+            "pins": [
+              [23, "frost"],
+              [12, "shell"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [41, 43]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PPFF", "FLFP", "PHPL", "PLPF", "LFHF", "HHLP"],
+            "example": [53, 63],
+            "pins": [
+              [62, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-05",
+        "name": "打个蝴蝶结",
+        "passenger": "小霜",
+        "photo": ["snowa", 7, "两个小伙伴在铃铛顶上系了一个结。"],
+        "legs": [
+          {
+            "rows": ["LFFHH", "PLLHH", "HHPFF", "PFLPH", "LLHPP", "LFFLF"],
+            "example": [43, 53],
+            "pins": [
+              [53, "bell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          },
+          {
+            "rows": [".LF.P", "PHPHH", "FFLPL", "PPLHL", "FFPPH", "HHFFH"],
+            "example": [22, 23],
+            "pins": [
+              [35, "shuttle"],
+              [31, "dart"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-06",
+        "name": "滚过小桥",
+        "passenger": "小霜",
+        "photo": ["snowa", 8, "起风了！珍珠骨碌碌滚过了小桥。"],
+        "legs": [
+          {
+            "rows": ["LLP.H", "HPFFL", "HLLHL", "FPHHF", "HFLPF", "PFPLL"],
+            "example": [41, 42],
+            "pins": [
+              [62, "bell"],
+              [51, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          },
+          {
+            "rows": [".HP.L", "HHLHP", "FPFFL", "PLFPH", "LPLPP"],
+            "example": [52, 53],
+            "pins": [
+              [55, "kite"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 32],
+                [31, 42]
+              ]
+            },
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "snow-07",
+        "name": "朝雪地吹口气",
+        "passenger": "小霜",
+        "entry": "snowTurn",
+        "photo": ["snowb", 1, "俩人轻轻一吹，雪花底下露出亮晶晶的一角。"],
+        "legs": [
+          {
+            "rows": ["PLHH.", "PFHFF", "FFLLF", "HPPHP", "FHLFH", "LLFHL"],
+            "example": [54, 55],
+            "pins": [
+              [44, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          },
+          {
+            "rows": ["LLHH.", "HPFLF", "LPHHP", "HLPHF", "HPFLF", "LLHPP"],
+            "pins": [
+              [42, "shell"],
+              [52, "bell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [42, 43],
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "snow-08",
+        "name": "找到啦",
+        "passenger": "小霜",
+        "photo": ["snowb", 2, "小霜赶紧用两只爪子抱住珍珠。"],
+        "legs": [
+          {
+            "rows": ["HFLF", "LHFP", "FPPL", "HFFH", "PHLF"],
+            "example": [31, 41],
+            "pins": [
+              [32, "anchor"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [31, 52]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PHFPH", "FPFPH", "PFLLP", "LHHLF", "FHFPF", "LFLHH"],
+            "example": [34, 35],
+            "pins": [
+              [32, "fan"],
+              [34, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["FFPFH", "PHHPF", "HFFLH", "LLFLP", "PPHHF", "LHLPH"],
+            "example": [13, 14],
+            "pins": [
+              [13, "bell"],
+              [35, "dart"],
+              [21, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-09",
+        "name": "掉进木缝的针",
+        "passenger": "小霜",
+        "photo": ["snowb", 3, "穿线的针掉到了桥板缝里。"],
+        "legs": [
+          {
+            "rows": ["PLHPH", "PHPFL", "LHFFH", "PPHLH", "LFFLP", "HFHHF"],
+            "example": [31, 41],
+            "pins": [
+              [31, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4,
+            "demonstrate": true
+          },
+          {
+            "rows": ["PPLHF", "PHFFP", "LHPLH", "FFLHH", "PHFPP", "HPLPH"],
+            "example": [15, 25],
+            "pins": [
+              [25, "bell"],
+              [14, "shell"],
+              [11, "shuttle"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-10",
+        "name": "吸铁石",
+        "passenger": "小霜",
+        "photo": ["snowb", 4, "小霜用吸铁石从木板缝里吸起了针。"],
+        "legs": [
+          {
+            "rows": [".FPFF", "FPLHH", "HLFPH", "PFPPF", "FLLHL"],
+            "example": [12, 13],
+            "pins": [
+              [35, "anchor"],
+              [55, "frost"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["L.HH.", "PLPFP", "FFLLH", "FFPPH", "HLHHP", "LHLPL"],
+            "example": [51, 52],
+            "pins": [
+              [52, "kite"],
+              [51, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-11",
+        "name": "装上铃舌",
+        "passenger": "小霜",
+        "photo": ["snowb", 5, "红绳穿过珍珠，金铃铛终于有了铃舌。"],
+        "legs": [
+          {
+            "rows": ["FLP.", "HPLH", "LLHP", "HPPF", "LPFL", "FFLH"],
+            "example": [22, 32],
+            "pins": [
+              [22, "frost"],
+              [13, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [24, 32]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PHPFL", "HLFPH", "PFLLH", "LHHPP", "FFHLH", "FHLFF"],
+            "example": [22, 32],
+            "pins": [
+              [33, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "snow-12",
+        "name": "最远的回声",
+        "passenger": "小霜",
+        "outro": "snowEnd",
+        "forward": "谁听见了？",
+        "photo": ["snowb", 6, "小霜拉动红绳，铃声一直传到雪山外。"],
+        "legs": [
+          {
+            "rows": [".P.HH", "LLHHF", "HPFPL", "PFFLH", "HHPPF", "HPLLP"],
+            "example": [15, 25],
+            "pins": [
+              [31, "fan"],
+              [42, "kite"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["HPHLH", "FLHFP", "LLFFP", "FHFHL", "PLPLP", "FFLHF"],
+            "example": [53, 63],
+            "pins": [
+              [64, "frost"],
+              [53, "shell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["FPLPH", "HFHLH", "PLPPL", "HLHHL", "PPFFP", "HPFPP"],
+            "example": [24, 25],
+            "pins": [
+              [35, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "star",
+    "title": "织星工坊",
+    "area": 5,
+    "sky": "sunset",
+    "crew": "lamb",
+    "encore": "starNote",
+    "threshold": 30,
+    "hints": "request",
+    "levels": [
+      {
+        "id": "star-01",
+        "name": "带上卷卷",
+        "passenger": "卷卷",
+        "entry": "starStart",
+        "photo": ["staratlas", 3, "姐姐带着卷卷和小口袋飞向云边。"],
+        "legs": [
+          {
+            "rows": ["LLHHF", "FFPLH", "LFHLF", "PPFPP", "LLHHP", "HPLHF"],
+            "example": [43, 44],
+            "pins": [
+              [42, "rocket"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3,
+            "demonstrate": true
+          },
+          {
+            "rows": ["HPPFH", "FFPFP", "FLLHL", "PPHHP", "PPLFL", "LFPFF"],
+            "pins": [
+              [13, "frost"],
+              [24, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [23, 24],
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "star-02",
+        "name": "量一量",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 4, "卷卷拿它比了比信封，还得再大一点。"],
+        "legs": [
+          {
+            "rows": ["FLPFF", "PHFHH", "FLFLF", "PPHHL", "FHLPP", "LPLHP"],
+            "example": [42, 52],
+            "pins": [
+              [62, "horseshoe"],
+              [61, "rocket"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [25, 22],
+                [41, 44]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PHPPH", "PLLHL", "HFLFP", "LPHPL", "LPFHH", "PLFFP"],
+            "example": [43, 53],
+            "pins": [
+              [34, "dart"],
+              [54, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-03",
+        "name": "牵起红线",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 5, "她们从线轴上抽出长长的红线。"],
+        "legs": [
+          {
+            "rows": ["HHPLP", "HHLFF", "LFPPF", "HFPPH", "PLFHL", "HLHPF"],
+            "example": [31, 41],
+            "pins": [
+              [31, "bell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["LFPF", "PFHP", "HLHP", "HFFH", "PPLL", "FFHF"],
+            "example": [43, 44],
+            "pins": [
+              [33, "shell"],
+              [44, "rocket"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-04",
+        "name": "试试大小",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 6, "先拿小兔样枕试试。这次刚刚好。"],
+        "legs": [
+          {
+            "rows": ["HFHPF", "HPHFH", "LFLHH", "FHPPF", "PLFLL", "PLPPH"],
+            "example": [33, 34],
+            "pins": [
+              [42, "dart"],
+              [62, "shell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 3
+          },
+          {
+            "rows": ["H.HL", "LPFH", "FHPP", "HLLF", "LFFL", "PPLP"],
+            "pins": [
+              [63, "shuttle"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [44, 42]
+              ]
+            },
+            "example": [53, 54],
+            "wind": 4
+          },
+          {
+            "rows": ["PFFLH", "FFPPH", "PHHPL", "FLFFH", "LPPLP"],
+            "example": [35, 45],
+            "pins": [
+              [15, "horseshoe"],
+              [23, "rocket"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-05",
+        "name": "金色花边",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 7, "卷卷用金线给口袋缝上花边。"],
+        "legs": [
+          {
+            "rows": ["HF.FF", "HFFLL", "LLPLF", "PLHHP", "HFPFF", "HPHHP"],
+            "example": [14, 24],
+            "pins": [
+              [23, "prism"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4,
+            "demonstrate": true
+          },
+          {
+            "rows": ["PLLFP", "HHPHH", "FFPLP", "HFHHL", "PPHPF", "PPLPL"],
+            "example": [53, 54],
+            "pins": [
+              [25, "frost"],
+              [34, "rocket"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-06",
+        "name": "彩虹下的约定",
+        "passenger": "卷卷",
+        "photo": ["staratlas", 8, "紫云抱着兔耳枕来了！两人招呼它过来。"],
+        "legs": [
+          {
+            "rows": ["LHLHH", "PPLPF", "FFHPP", "PHFLF", "HPLLH", "FLPFF"],
+            "pins": [
+              [13, "prism"],
+              [42, "dart"],
+              [62, "shell"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [12, 13],
+            "wind": 4
+          },
+          {
+            "rows": ["FFHHF", "FLPLH", "PLFFL", "HPHPH", "LFLPF", "FLFFP"],
+            "example": [15, 25],
+            "pins": [
+              [24, "dart"],
+              [34, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "star-07",
+        "name": "最后一针",
+        "passenger": "卷卷",
+        "entry": "starTurn",
+        "photo": ["stardusk", 1, "一针一线，红口袋缝到了兔耳枕上。"],
+        "legs": [
+          {
+            "rows": ["P.LP", "FHHL", "FLPL", "HFPH", "HLLH", "FFLF"],
+            "pins": [
+              [61, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [63, 64],
+            "wind": 4
+          },
+          {
+            "rows": ["PP.H.", "LHLLH", "FHHFP", "FLPFH", "PLHPH", "HFLPF"],
+            "example": [43, 44],
+            "pins": [
+              [64, "bell"],
+              [42, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PLFP", "LPLF", "FHHL", "LFHF", "HHFL"],
+            "pins": [
+              [51, "horseshoe"],
+              [52, "prism"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [34, 52]
+              ]
+            },
+            "example": [43, 53],
+            "wind": 3
+          }
+        ]
+      },
+      {
+        "id": "star-08",
+        "name": "会飞的信箱",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 2, "紫云高兴地举起枕头。这下，信箱到哪儿，家就在哪儿。"],
+        "legs": [
+          {
+            "rows": ["FFPH.", "PHFL.", "HHLLH", "FPHFF", "HLLFL", "PHPPH"],
+            "example": [33, 43],
+            "pins": [
+              [44, "shell"],
+              [45, "rocket"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [45, 42]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["HHPHF", "LLPPL", "PHFHF", "FLFPL", "PPHHF", "LFPLF"],
+            "example": [53, 63],
+            "pins": [
+              [51, "prism"],
+              [42, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-09",
+        "name": "小邮差来了",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 3, "灯灯飞过来了，手里是那封被退回三次的信。"],
+        "legs": [
+          {
+            "rows": ["FFLFL", "FLLPP", "PHFHP", "HPPHH", "LLPFL", "FHLFH"],
+            "example": [13, 14],
+            "pins": [
+              [12, "bloom"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4,
+            "demonstrate": true
+          },
+          {
+            "rows": ["PHPPH", "HLLHF", "HLHFL", "PPFFH", "PHLLP", "LLHLH"],
+            "example": [52, 62],
+            "pins": [
+              [54, "bell"],
+              [64, "shell"],
+              [65, "prism"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-10",
+        "name": "投递成功",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 4, "第一封信滑进了红口袋。"],
+        "legs": [
+          {
+            "rows": ["PLPPL", "HFFHH", "LFPHF", "PPLLF", "LHFLH", "HFPHF"],
+            "example": [33, 43],
+            "pins": [
+              [41, "anchor"],
+              [61, "horseshoe"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["FHLLH", "HPPFP", "FHHLF", "PLPPH", "HLLFH", "PFFPL"],
+            "example": [24, 25],
+            "pins": [
+              [24, "bloom"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PHPL", "LPLL", "LHFH", "FFHH", "PLLP", "PFPL"],
+            "example": [33, 43],
+            "pins": [
+              [32, "frost"],
+              [33, "rocket"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [31, 43]
+              ]
+            },
+            "wind": 4
+          }
+        ]
+      },
+      {
+        "id": "star-11",
+        "name": "一封邀请",
+        "passenger": "卷卷",
+        "photo": ["stardusk", 5, "紫云拆开信。小兔和小啾绣了一张请柬，中间给它留了一个位置。"],
+        "legs": [
+          {
+            "rows": ["HPLH", "LLFP", "FPHH", "FFHH", "PFPF", "LLHL"],
+            "example": [13, 23],
+            "pins": [
+              [23, "rocket"],
+              [13, "bloom"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [41, 43]
+              ]
+            },
+            "wind": 3
+          },
+          {
+            "rows": [".LLFP", ".LPPL", "PHPHF", "FHFHL", "FPLFP", "LFHFP"],
+            "example": [43, 44],
+            "pins": [
+              [54, "kite"],
+              [64, "bell"],
+              [32, "anchor"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["LFPFF", "PHHLL", "PFPHL", "HLPHF", "HHFLP", "FFLPF"],
+            "pins": [
+              [34, "fan"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "example": [23, 24],
+            "wind": 5
+          }
+        ]
+      },
+      {
+        "id": "star-12",
+        "name": "星星被子",
+        "passenger": "卷卷",
+        "outro": "starEnd",
+        "forward": "打开那封信",
+        "photo": ["stardusk", 6, "大家把红心、蓝花、绿叶和紫蝶拼成一床大大的被子。"],
+        "legs": [
+          {
+            "rows": ["HLHP", "FPPH", "HHFF", "LLHP", "LPFH", "FLPF"],
+            "example": [61, 62],
+            "pins": [
+              [41, "prism"],
+              [32, "shuttle"]
+            ],
+            "route": {
+              "prepare": true,
+              "wheels": [
+                [41, 62]
+              ]
+            },
+            "wind": 4
+          },
+          {
+            "rows": ["PFHLH", "HLFPL", "LLFFP", "LPHHL", "FFLPL", "HFPFP"],
+            "example": [21, 22],
+            "pins": [
+              [31, "bloom"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          },
+          {
+            "rows": [".HFF", "HFLH", "LPLL", "LPPF", "PLHH", "FFPF"],
+            "example": [12, 22],
+            "pins": [
+              [61, "shuttle"],
+              [62, "bloom"]
+            ],
+            "route": {
+              "prepare": true
+            },
+            "wind": 4
+          }
+        ]
+      }
+    ]
+  }
+]
