@@ -101,7 +101,7 @@
       "stages": ["quick", "check"],
       "cwd": "games/plush-isle/01",
       "files": ["games/plush-isle/01/src/game/*.test.ts"],
-      "argv": ["pnpm", "exec", "tsx", "--test", "--test-concurrency=2", "@files"]
+      "argv": ["pnpm", "exec", "tsx", "--test", "--test-concurrency=4", "@files"]
     },
     {
       "id": "types-plush-isle",
