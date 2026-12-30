@@ -1,11 +1,19 @@
 import {site, app, resolve, setQuery, itemLink, element, link} from './common.mjs'
 
+import {resumeLobby} from './launch.mjs'
+
+const returning = resumeLobby(location.href)
+if (returning) history.replaceState(null, '', returning.page)
 const query = new URL(location.href).searchParams
 const id = query.get('play')
 if (id) {
   const item = resolve(id, query.get('v'))
+  if (item && item.id !== id) setQuery({play:item.id, v:site.showVersions ? item.number : null})
   if (!site.showVersions && query.has('v')) setQuery({v:null})
-  if (item && ['scene','video'].includes(item.mode)) {
+  if (item?.mode === 'template') {
+    const {mountTemplate} = await import('./template.mjs')
+    mountTemplate(item)
+  } else if (item?.mode === 'video') {
     const {mountPlayer} = await import('./player.mjs')
     mountPlayer(item)
   } else {
@@ -19,4 +27,10 @@ if (id) {
 } else {
   const {mountGallery} = await import('./gallery.mjs')
   mountGallery()
+  if (returning?.card) {
+    const card = Array.from(app.querySelectorAll('[data-id]')).find(node => node.dataset.id === returning.card)
+    const opener = card?.querySelector('a')
+    opener?.focus({preventScroll:true})
+    opener?.scrollIntoView({block:'nearest'})
+  }
 }

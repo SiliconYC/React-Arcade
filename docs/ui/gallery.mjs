@@ -283,7 +283,7 @@ function updateCards(shown, moved) {
     const old = grid.children[index]
     if (old.dataset.id === item.id && old.dataset.number === String(item.number)) {
       // 播放页的返回链接要包含刚刚选中的精选项。
-      if (['scene','video'].includes(item.mode)) old.querySelector('a.card-link').href = itemUrl(item)
+      if (item.mode !== 'preview') old.querySelector('a.card-link').href = itemUrl(item)
       return
     }
     const incoming = card(item)

@@ -17,7 +17,7 @@ for (const project of site.projects) {
   const folder = String(version.number).padStart(2,'0')
   await writeFile(join(root, 'games', project.id, 'index.html'),
     `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>每日玩</title>
-<script>location.replace('./${folder}/' + location.search + location.hash)</script>
+<script>const entry=new URL('./${folder}/',location.href);entry.search=location.search;entry.hash=location.hash;location.replace(entry.href)</script>
 <a href="./${folder}/">开始游戏</a></html>\n`)
 }
 await writeFile(join(root,'index.html'), files.get('index.html').body)

@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "global": ["AGENTS.md"],
   "projects": ["games/*/??/src/game"],
   "ignore": ["games/*/??/本地/**"],
   "opaque": ["docs/games/*/??/assets/**", "docs/games/plush-isle/01/app/**", "docs/ui/**", "docs/index.html", "docs/games/*/index.html", "docs/games/*/??/index.html"],
@@ -7,7 +8,7 @@
   "collectionEnv": ["ARCADE_SITE"],
   "links": [
     {
-      "from": ["百川/橱窗/**", "docs/index.html", "docs/games/*/index.html", "docs/games/*/01/index.html", "games/*/01/package.json", "docs/games/plush-isle/01/routes.json", "docs/games/plush-isle/01/art/**", "docs/assets/banners/**", "games/plush-isle/01/src/data/campaign.json"],
+      "from": ["百川/橱窗/**", "docs/ui/**", "docs/index.html", "docs/games/*/index.html", "docs/games/*/01/index.html", "games/*/01/package.json", "docs/games/plush-isle/01/routes.json", "docs/games/plush-isle/01/art/**", "docs/assets/banners/**", "games/plush-isle/01/src/data/campaign.json"],
       "to": ["百川/橱窗/清单.test.mjs"],
       "direct": true
     },

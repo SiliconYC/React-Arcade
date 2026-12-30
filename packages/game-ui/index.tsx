@@ -11,9 +11,10 @@ import './glass.css';
 export { GameDock, type DockAction, type DockActions } from './GameDock';
 export { installTouchGuards } from './touch';
 
-// 从百川独立导出与 GitHub Pages 的游戏页都回到同一发布目录的首页。
-function lobby() {
-  return location.pathname.includes('/content/docs/games/') ? '../../../../../' : '../../../';
+import { lobbyAddress } from './lobby';
+
+export function lobby() {
+  return lobbyAddress(location.href);
 }
 
 type Result = 'victory' | 'paused' | 'defeat';
@@ -63,7 +64,7 @@ export function StartScreen(props: StartProps) {
       <div className="ui-intro">
         <div className="ui-hero">
           <img src={props.cover} alt="" />
-          <a href={lobby()}><ArrowLeft /> 每日玩</a>
+          {lobby() && <a href={lobby()}><ArrowLeft /> 每日玩</a>}
           <SoundButton {...props} />
         </div>
         <div className="ui-copy">
@@ -139,7 +140,7 @@ export function StatusPanel(props: StatusProps) {
         </div>
       </div>
       <div className="ui-tail">
-        <a href={lobby()}><GameIcon name="home" />返回大厅</a>
+        {lobby() && <a href={lobby()}><GameIcon name="home" />返回大厅</a>}
         <SoundButton {...props} />
         {won && onResume && <button className="ui-icon" aria-label="查看魔方" onClick={onResume}><GameIcon name="cross" /></button>}
       </div>

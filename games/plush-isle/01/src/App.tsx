@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GameIcon, Panel } from '@arcade/game-ui';
+import { GameIcon, Panel, lobby } from '@arcade/game-ui';
 import { BookOpen, ChevronRight, Gift, Grid2X2, Play, RotateCcw, Ribbon, Route } from 'lucide-react';
 import { files } from './art';
 import type { Sprites } from './view/sprites';
@@ -205,6 +205,7 @@ export function App({ sprites }: { sprites: Sprites }) {
         </div>
       </div>
       <GuideButton show={showGuide} />
+      {lobby() && <a className="fabric return-lobby" href={lobby()} aria-label="返回大厅"><GameIcon name="home" />每日玩</a>}
       {soundButton}
     </section>}
 

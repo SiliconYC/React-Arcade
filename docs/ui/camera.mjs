@@ -1,6 +1,6 @@
 import {button, element} from './common.mjs'
 
-// 场景可能在按下时自动暂停。保存的是手势开始前的意图，用户再操作时间轴时以新选择为准。
+// 扩展可能在按下时自动暂停。保存的是手势开始前的意图，用户再操作时间轴时以新选择为准。
 export function cameraControl(header, doc, api, wake, notify) {
   const back = button('回到运镜','recenter',restore,'return-camera',true)
   back.inert = true
@@ -22,7 +22,7 @@ export function cameraControl(header, doc, api, wake, notify) {
   }
   const listen = (type,handler) => doc.addEventListener(type,handler,{capture:true,passive:true})
   listen('pointerdown', e => {
-    if (!e.target.matches('canvas')) return
+    if (!e.target.matches('video,canvas')) return
     if (e.isPrimary) press = {id:e.pointerId,x:e.clientX,y:e.clientY,playing:api.playing()}
     else manual(press?.playing ?? api.playing())
   })
@@ -35,7 +35,7 @@ export function cameraControl(header, doc, api, wake, notify) {
     press = null
   })
   listen('wheel', e => {
-    if (e.target.matches('canvas') && !e.ctrlKey) manual(api.playing())
+    if (e.target.matches('video,canvas') && !e.ctrlKey) manual(api.playing())
   })
   async function restore() {
     if (busy) return

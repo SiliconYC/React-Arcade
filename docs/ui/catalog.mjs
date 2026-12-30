@@ -1,6 +1,14 @@
 // 清单仅保存项目及其版本。视图复用同一批对象，选择器、播放和复制始终指向同一个版本。
 export function createCatalog(site) {
   const byId = new Map()
+  const aliases = new Map((site.aliases || []).map(v => [v.from,v]))
+  // 迁移表只接收已归并的单版项目。旧的显式错误版号不能猜测为另一版。
+  function canonical(key) {
+    const [id, number] = key.split('@')
+    const moved = aliases.get(id)
+    if (!moved || (number && number !== '1')) return key
+    return number ? moved.id + '@' + moved.number : moved.id
+  }
   for (const {versions, path:projectPath, ...project} of site.projects) {
     const editions = versions.map(({title:versionTitle, ...version}) => ({
       ...project, ...version, versionTitle, projectPath
@@ -9,6 +17,12 @@ export function createCatalog(site) {
     byId.set(project.id, {primary, editions:site.showVersions ? editions : [primary]})
   }
   function resolve(id, number) {
+    const moved = aliases.get(id)
+    if (moved) {
+      if (site.showVersions && number != null && String(number) !== '1') return
+      id = moved.id
+      number = moved.number
+    }
     const project = byId.get(id)
     if (!project || !site.showVersions || number == null) return project?.primary
     return project.editions.find(v => String(v.number) === String(number))
@@ -27,7 +41,7 @@ export function createCatalog(site) {
     }
     const seen = new Set()
     for (const entry of ids ?? byId.keys()) {
-      const [id, number] = entry.split('@')
+      const [id, number] = canonical(entry).split('@')
       if (seen.has(id)) continue
       const project = byId.get(id)
       if (!project) continue
@@ -66,7 +80,7 @@ export function createCatalog(site) {
   function relatedTo(item) {
     return {models:dependencies.get(item) ?? [], usedBy:consumers.get(item) ?? []}
   }
-  return {resolve, versionsOf, select, relatedTo}
+  return {resolve, versionsOf, select, relatedTo, canonical}
 }
 
 export function editionName(item) {
@@ -86,7 +100,7 @@ export function copyInfo(site, item) {
   if (item.projectPath) paths.push('项目目录：' + item.projectPath)
   if (item.path && item.path !== item.scriptPath) paths.push('版本目录：' + item.path)
   if (item.scriptPath) paths.push('剧本目录：' + item.scriptPath)
-  if (item.url) paths.push((item.mode === 'interactive' ? '启动入口：' : '播放入口：') + (item.entryPath ?? item.url.replace(/^\.\/content\//, '')))
+  if (item.url) paths.push((item.mode === 'interactive' ? '启动入口：' : item.kind === 'model' ? '检视入口：' : '播放入口：') + (item.entryPath ?? item.url.replace(/^\.\/content\//, '')))
   const models = site.showVersions && item.models?.length
     ? ['模型依赖：' + item.models.map(model => model.id + '@' + model.number).join('、')] : []
   return [identity,edition,paths,models].filter(group => group.length).map(group => group.join('\n')).join('\n\n')

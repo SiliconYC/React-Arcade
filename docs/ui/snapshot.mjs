@@ -13,16 +13,8 @@ function copy(source) {
 }
 
 function defaultFrame(media) {
-  if (media.tagName === 'VIDEO') {
-    if (media.readyState < 2 || media.seeking) throw Error('请等待视频画面就绪后再截屏')
-    return copy(media)
-  }
-  const canvases = [...media.contentDocument.querySelectorAll('canvas')].filter(el => el.getClientRects().length)
-  if (canvases.length !== 1) throw Error('多层场景需要配置 captureFrame')
-  const source = canvases[0]
-  const gl = source.getContext('webgl2') || source.getContext('webgl')
-  if (gl && !gl.getContextAttributes()?.preserveDrawingBuffer) throw Error('此场景需要在渲染时提供 captureFrame')
-  return copy(source)
+  if (media.readyState < 2 || media.seeking) throw Error('请等待视频画面就绪后再截屏')
+  return copy(media)
 }
 
 export async function chooseFrame(media, api, item, notify) {

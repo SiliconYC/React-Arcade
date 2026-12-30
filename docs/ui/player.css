@@ -3,7 +3,7 @@
   position:fixed;inset:0;background:#24262b;color:white;isolation:isolate;
   --focus:white;--on-accent:#141417;--accent:#fafbff;
 }
-.theater :is(video,iframe){position:absolute;inset:0;display:block;width:100%;height:100%;border:none;object-fit:contain}
+.theater video{position:absolute;inset:0;display:block;width:100%;height:100%;border:none;object-fit:contain}
 .player-top,.player-bottom{
   position:absolute;left:0;right:0;z-index:2;padding-inline:max(env(safe-area-inset-left),3vw) max(env(safe-area-inset-right),3vw);
   transition:transform .34s var(--ease),opacity .3s ease;text-shadow:0 1px 5px #0005;

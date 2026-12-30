@@ -61,8 +61,7 @@ export function mountPlayer(item) {
   saveVisit(item)
   document.title = item.title + ' · ' + site.name
   const stage = element('main','theater')
-  const video = item.mode === 'video'
-  const media = element(video ? 'video' : 'iframe')
+  const media = element('video')
   media.setAttribute('aria-label',item.title)
   const url = new URL(location.href)
   url.searchParams.delete('play')
@@ -131,17 +130,15 @@ export function mountPlayer(item) {
   stage.append(media, loading, header, footer)
   app.replaceChildren(stage)
   let api, scrubbing = false, resume = false, hideTimer, active = true
-  let apiDocument, camera, drawer, noticeTimer
+  let camera, drawer, noticeTimer
   let pendingFrame = 0
 
   function wake() {
     stage.classList.remove('idle')
-    if (apiDocument) apiDocument.documentElement.removeAttribute('data-hide-cursor')
     clearTimeout(hideTimer)
     hideTimer = setTimeout(() => {
       if (scrubbing || panel.open || drawer?.open || !api || stage.querySelector(':is(button,a,input,select):focus-visible')) return
       stage.classList.add('idle')
-      if (apiDocument) apiDocument.documentElement.dataset.hideCursor = ''
     }, 2300)
   }
 
@@ -283,7 +280,7 @@ export function mountPlayer(item) {
         {x:e.clientX, y:e.clientY, playing:api?.playing(), reveal} : null
       wake()
     }, {capture:true,passive:true})
-    // 部分场景在指针按下时暂停以便转动相机。轻触唤回和双击全屏要保留按下前的播放状态。
+    // 部分影片扩展会在按下时暂停。轻触唤回和双击全屏要保留按下前的播放状态。
     doc.addEventListener('pointercancel', () => { press = null }, true)
     doc.addEventListener('click', e => {
       if (!api || !press || !e.target.matches('canvas,video')) return
@@ -324,10 +321,10 @@ export function mountPlayer(item) {
     captions.hidden = !api.captions
     stage.classList.toggle('with-captions',!!api.captions)
     rate.hidden = !api.rate
-    if (api.resetCamera) camera = cameraControl(header, apiDocument ?? document, api, wake, showNotice)
+    if (api.resetCamera) camera = cameraControl(header, document, api, wake, showNotice)
     try {
       drawer = advancedPanel(stage,settings,item,api,{
-        wake, seek, step, restore:camera?.restore, notify:showNotice, video:video ? media : null
+        wake, seek, step, restore:camera?.restore, notify:showNotice, video:media
       })
     } catch (error) {
       // 配置错误不影响基础播放、截屏和全屏。
@@ -350,41 +347,22 @@ export function mountPlayer(item) {
       button('重新加载',null, () => location.reload(),'primary',true),
       link('返回' + site.name, url.href, ''))
   }
-  if (video) {
-    media.playsInline = true
-    media.preload = 'auto'
-    media.poster = item.banner
-    media.onloadedmetadata = async () => {
-      const controller = nativeVideo(media)
-      try {
-        if (site.adapter) {
-          const {connectVideo} = await import(new URL(site.adapter,document.baseURI))
-          if (connectVideo) Object.assign(controller,await connectVideo(media,item,controller))
-        }
-      } catch (error) {
-        console.error(error)
-        showNotice('视频扩展未能加载')
+  media.playsInline = true
+  media.preload = 'auto'
+  media.poster = item.banner
+  media.onloadedmetadata = async () => {
+    const controller = nativeVideo(media)
+    try {
+      if (site.adapter) {
+        const {connectVideo} = await import(new URL(site.adapter,document.baseURI))
+        if (connectVideo) Object.assign(controller,await connectVideo(media,item,controller))
       }
-      if (!media.error) ready(controller)
+    } catch (error) {
+      console.error(error)
+      showNotice('视频扩展未能加载')
     }
-    media.onerror = failed
-  } else {
-    media.allowFullscreen = true
-    media.onload = async () => {
-      try {
-        if (!media.contentDocument || media.contentWindow.location.href === 'about:blank') return
-        apiDocument = media.contentDocument
-        const style = apiDocument.createElement('style')
-        style.textContent = 'html[data-hide-cursor],html[data-hide-cursor] *{cursor:none!important}'
-        apiDocument.head.append(style)
-        events(apiDocument)
-        const {connect} = await import(new URL(site.adapter, document.baseURI))
-        ready(await connect(media, item))
-      } catch (error) {
-        console.error(error)
-        failed()
-      }
-    }
+    if (!media.error) ready(controller)
   }
+  media.onerror = failed
   media.src = item.url
 }

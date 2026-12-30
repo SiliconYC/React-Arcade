@@ -112,6 +112,15 @@ button.round, .isle .ui-heading .ui-icon { width: 48px; height: 48px; padding: 0
 .isle button.fabric:active:enabled, .isle .ui-dock button:active:enabled { transform: translateY(3px) scale(.952); filter: brightness(.98); }
 
 .welcome { display: flex; justify-content: center; overflow: hidden; }
+.welcome .return-lobby {
+  position: absolute; top: calc(max(20px, env(safe-area-inset-top)) + 58px);
+  left: max(16px, env(safe-area-inset-left)); padding: 0 14px;
+  min-height: 42px; font-size: 14px; text-decoration: none;
+}
+.welcome .return-lobby svg { width: 17px; height: 17px; }
+@media (max-width: 700px), (max-height: 560px) {
+  .welcome .return-lobby { top: calc(var(--top) + 54px); left: max(11px, env(safe-area-inset-left)); }
+}
 .welcome .cover-balloon {
   position: absolute; top: -2.1%; width: min(58.5dvh, 115vw);
   animation: float 5.7s ease-in-out infinite;

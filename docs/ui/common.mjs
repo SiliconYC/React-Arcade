@@ -1,9 +1,10 @@
 import {createCatalog, copyInfo} from './catalog.mjs'
 export {editionName} from './catalog.mjs'
 import {icon} from './icons.mjs'
+import {gameLaunch} from './launch.mjs'
 
 export const site = JSON.parse(document.getElementById('catalog').textContent)
-export const {resolve, versionsOf, select, relatedTo} = createCatalog(site)
+export const {resolve, versionsOf, select, relatedTo, canonical} = createCatalog(site)
 export const app = document.getElementById('app')
 export const panel = document.getElementById('panel')
 export const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -27,7 +28,8 @@ export function save(key, value) {
 
 export function list(key) {
   const value = read(key, [])
-  return Array.isArray(value) ? value.filter(id => typeof id === 'string') : []
+  const entries = Array.isArray(value) ? value.filter(id => typeof id === 'string') : []
+  return [...new Set(entries.map(canonical))]
 }
 
 export function element(tag, className, ...children) {
@@ -81,8 +83,10 @@ export function targetOf(item) {
 }
 
 export function itemUrl(item) {
-  if (item.mode === 'interactive') return item.url
+  if (item.mode === 'interactive') return item.kind === 'game' ? gameLaunch(item, location.href) : item.url
   const url = new URL(location.href)
+  if (url.searchParams.get('play') !== item.id || Number(url.searchParams.get('v')) !== item.number) url.hash = ''
+  url.searchParams.delete('bc')
   url.searchParams.set('play', item.id)
   if (site.showVersions) url.searchParams.set('v', item.number)
   else url.searchParams.delete('v')
@@ -92,9 +96,13 @@ export function itemUrl(item) {
 export function itemLink(item, content, className, target = targetOf(item)) {
   const el = link(content, itemUrl(item), className, target)
   el.setAttribute('aria-label', (item.action || '打开') + ' · ' + item.title)
-  const record = () => saveVisit(item)
-  el.addEventListener('click', record)
-  el.addEventListener('auxclick', e => { if (e.button === 1) record() })
+  const record = () => {
+    // 精选轮播或更改筛选后，原来复用的卡片也要带上最新的大厅位置。
+    if (item.kind === 'game') el.href = itemUrl(item)
+    saveVisit(item)
+  }
+  if (item.mode !== 'template') el.addEventListener('click', record)
+  if (item.mode !== 'template') el.addEventListener('auxclick', e => { if (e.button === 1) record() })
   return el
 }
 
