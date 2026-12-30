@@ -48,6 +48,8 @@ pnpm scope quick --changed games/cylinder-tower/01/src/game/engine.ts
 pnpm scope check --changed games/cylinder-tower/01/src/game/engine.ts
 ```
 
+选定并暂存提交内容后运行 `pnpm scope verify`。它使用[提交约定](.test-verify.json) 自动选中相关游戏的规则、类型和浏览器检查。全局输入或该约定变化时使用完整门禁。可加 `--plan` 只预览。检查实际运行的 `ok_to_commit` 和各动作结果，紧邻提交用 `pnpm scope verify --check 回执编号` 复核。发布页面和离线包另按交付要求验证。
+
 `pnpm scope gate --target full-gate` 依次检查各包类型、规则、橱窗清单和三个游戏的浏览器交互。也可单独运行 `pnpm -r lint`、`pnpm -r test`、`node --test 百川/橱窗/清单.test.mjs` 和 `pnpm test:browser`。用 `pnpm exec playwright test --config playwright.published.config.mjs` 验证已经生成的 `docs`。
 
 共享 `packages/game-ui` 影响所有引用它的游戏。新增游戏时同步[范围声明](.test-scope.json)、浏览器规格和[网页交付流程](百川/橱窗/README.md#更新网页)。零候选或收集不一致需要核对实际入口。

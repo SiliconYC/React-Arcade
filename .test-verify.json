@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "web": {
+    "global": [
+      "full-gate"
+    ]
+  }
+}
