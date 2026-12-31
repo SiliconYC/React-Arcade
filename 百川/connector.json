@@ -7,7 +7,7 @@
   "working_directory": ".",
   "command": [
     "node",
-    "../../vitro_union/lab/A_应用/x100_开发组/x411_百川/橱窗/cli.mjs",
+    "百川/橱窗/入口.mjs",
     "serve",
     "百川/橱窗/site.mjs",
     "--port",
