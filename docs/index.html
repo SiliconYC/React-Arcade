@@ -28,17 +28,50 @@
       })
     }
   </script>
+  <style>
+    #boot{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:14px;
+      background:var(--bg,Canvas);color:var(--text,CanvasText);font:500 14px system-ui}
+    #boot [hidden]{display:none}
+    .load-mark{display:flex;align-items:center;gap:5px;height:38px;transform:skewX(-18deg)}
+    .load-mark i{height:30px;width:8px;background:var(--accent,#ed542c);border-radius:2px}
+    @media(prefers-reduced-motion:no-preference){
+      .load-mark i{animation:rivers 1.15s ease-in-out infinite}
+      .load-mark i:nth-child(2){animation-delay:.12s}
+      .load-mark i:nth-child(3){animation-delay:.24s}
+    }
+    @keyframes rivers{0%,70%,100%{opacity:.45;transform:scaleY(.68)}35%{opacity:1;transform:scaleY(1)}}
+  </style>
   <link rel="stylesheet" href="./ui/base.css">
+  <link rel="stylesheet" href="./ui/choices.css">
   <link rel="stylesheet" href="./ui/gallery.css">
   <link rel="stylesheet" href="./ui/player.css">
   <link rel="stylesheet" href="./ui/advanced.css">
   <link rel="stylesheet" href="./ui/template.css">
 </head>
 <body>
+  <div id="boot" role="status">
+    <div class="load-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span>正在打开作品库…</span>
+    <button type="button" class="chip" hidden>重新加载</button>
+  </div>
   <div id="app"></div>
   <dialog id="panel" aria-labelledby="panel-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <noscript>请启用 JavaScript 浏览作品。</noscript>
-  <script type="module" src="./ui/start.mjs"></script>
+  <noscript><style>#boot{display:none}</style>请启用 JavaScript 浏览作品。</noscript>
+  <script type="module">
+    const boot = document.getElementById('boot')
+    const retry = boot.querySelector('button')
+    retry.onclick = () => location.reload()
+    const timer = setTimeout(() => { retry.hidden = false }, 12000)
+    try {
+      await import('./ui/start.mjs')
+      boot.remove()
+    } catch (error) {
+      boot.querySelector('.load-mark').remove()
+      boot.querySelector('span').textContent = '无法加载作品库，请检查站点资源。'
+      retry.hidden = false
+      console.error(error)
+    } finally { clearTimeout(timer) }
+  </script>
 </body>
 </html>

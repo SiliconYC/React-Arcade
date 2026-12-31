@@ -30,7 +30,6 @@
 .advanced :is(input[type=text],select),.advanced .command{
   border-radius:10px;border:1px solid var(--line);background:var(--soft);height:auto;min-height:38px;padding:7px 9px;font-size:14px
 }
-.advanced select option{background:var(--surface)}
 .advanced input[type=range]{cursor:pointer;height:25px}
 .advanced output{font-size:13px;text-align:right;min-width:36px;font-variant-numeric:tabular-nums}
 .advanced .control.control-choices>span{display:block;margin:2px 0 7px}

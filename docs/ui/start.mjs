@@ -28,7 +28,7 @@ if (id) {
   const {mountGallery} = await import('./gallery.mjs')
   mountGallery()
   if (returning?.card) {
-    const card = Array.from(app.querySelectorAll('[data-id]')).find(node => node.dataset.id === returning.card)
+    const card = Array.from(app.querySelectorAll('.gallery .card[data-id]')).find(node => node.dataset.id === returning.card)
     const opener = card?.querySelector('a')
     opener?.focus({preventScroll:true})
     opener?.scrollIntoView({block:'nearest'})

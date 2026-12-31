@@ -1,11 +1,18 @@
 import {element, site, app, button, picture, link, itemLink, itemUrl, favorite, versionsOf, select, editionName, setQuery,
   list, save, read, panel, motion} from './common.mjs'
 import {details, settings} from './panels.mjs'
+import {keywords} from './catalog.mjs'
 import {icon} from './icons.mjs'
 
 const sections = [...new Set(site.projects.map(item => item.section))]
 const nav = element('nav', 'sections')
 const search = element('input')
+const clear = button('清空搜索', 'close', () => {
+  search.value = ''
+  search.focus()
+  applyQuery()
+}, 'clear-search')
+const feedback = element('span','sr-only')
 const saved = button('我的收藏', 'heart', () => changeScope('saved'))
 const recent = button('最近打开', 'history', () => changeScope('recent'))
 const config = button('显示设置', 'settings', () => settings(() => render({force:true})))
@@ -30,6 +37,63 @@ let featured = []
 let drag = null
 let animated = false
 let transitionJob
+let pending
+let composing = false
+let selected = null
+let results = []
+
+function deselect() {
+  selected?.classList.remove('highlight')
+  selected = null
+  search.removeAttribute('aria-activedescendant')
+}
+function syncSearch() {
+  clearTimeout(pending)
+  deselect()
+  search.value = state.query
+  composing = false
+}
+function applyQuery() {
+  clearTimeout(pending)
+  if (composing || state.query === search.value) return
+  state.query = search.value
+  writeRoute()
+  render()
+  // 从长列表末尾继续输入时，先回到新结果的起点。
+  if (document.activeElement === search && scrollY) window.scrollTo({top:0,behavior:'instant'})
+}
+function schedule() {
+  deselect()
+  clearTimeout(pending)
+  if (!composing) pending = setTimeout(applyQuery, 100)
+}
+function navigate(event) {
+  if (event.isComposing || composing || event.keyCode === 229 || event.altKey || event.metaKey || event.ctrlKey) return
+  if (event.key === 'Escape' && search.value) {
+    event.preventDefault()
+    clear.click()
+    return
+  }
+  if (!['ArrowDown','ArrowUp','Enter'].includes(event.key)) return
+  event.preventDefault()
+  // 在同一次按键的用户激活期内同步刷新并沿用真实入口，保留新标签、收藏与预告详情的行为。
+  applyQuery()
+  if (!results.length) return
+  if (event.key === 'Enter') {
+    if (!event.repeat) (selected ?? grid.firstElementChild).querySelector('.card-link').click()
+    return
+  }
+  const down = event.key === 'ArrowDown'
+  const last = results.length - 1
+  const index = selected ? Number(selected.dataset.index) + (down ? 1 : -1) : down ? 0 : last
+  const next = grid.children[Math.max(0, Math.min(index, last))]
+  if (selected === next) return
+  deselect()
+  selected = next
+  selected.classList.add('highlight')
+  search.setAttribute('aria-activedescendant',selected.id)
+  selected.scrollIntoView({block:'nearest',behavior:motion.matches ? 'instant' : 'smooth'})
+}
 
 function transition(change) {
   if (motion.matches || !document.startViewTransition) return change()
@@ -44,7 +108,7 @@ function readRoute() {
   state.query = params.get('q') || ''
   state.category = params.get('category') || ''
   state.lead = params.get('focus')
-  search.value = state.query
+  syncSearch()
   changeView(read('view','grid'))
 }
 function writeRoute(push = false) {
@@ -55,7 +119,7 @@ function writeRoute(push = false) {
 }
 function reset(section = state.section, scope = '') {
   Object.assign(state, {section, scope, category:'', query:'', lead:''})
-  search.value = ''
+  syncSearch()
   writeRoute(true)
   transition(() => render({force:true}))
 }
@@ -111,7 +175,7 @@ function caption(item) {
   return versionsOf(item).length > 1 ? editionName(item) : item.subtitle
 }
 
-function card(item) {
+function card(item, index) {
   const img = picture(item.banner)
   const media = element('div', 'cover', img, element('i','launch',icon(actionIcon(item),19)))
   const title = element('h3', '', item.title)
@@ -119,7 +183,11 @@ function card(item) {
   const copy = element('div', 'card-text', title, meta)
   const open = action(item, media, 'card-link')
   open.append(copy)
-  return identify(element('article','card', open, favorite(item, updateFavorites), versions(item), more(item)), item)
+  const tile = identify(element('article','card', open, favorite(item, updateFavorites), versions(item), more(item)), item)
+  tile.id = 'result-' + index
+  tile.dataset.index = index
+  tile.setAttribute('aria-label', [item.title, caption(item)].filter(Boolean).join(' · '))
+  return tile
 }
 
 function slide(item) {
@@ -199,7 +267,13 @@ async function cycle(step, offset = 0, neighborSlide = null) {
       state.lead = target.id
       writeRoute()
       for (const link of incoming.querySelectorAll('a')) link.href = itemUrl(target)
-      render({moved:true})
+      // 翻页只更新精选区和链接中的返回位置，不替换、排序或删减下方卡片。
+      updateStage(target)
+      results.forEach((item, index) => {
+        const anchor = grid.children[index].querySelector('a.card-link')
+        if (anchor) anchor.href = itemUrl(item)
+      })
+      syncHearts()
     } else incoming.remove()
   }
   animated = false
@@ -273,38 +347,18 @@ function filterButtons(categories) {
   }
 }
 
-// 精选翻页时保留位置和内容均未变化的卡片，避免整馆图片闪动或重新加载。
-function updateCards(shown, moved) {
-  if (!moved || grid.children.length !== shown.length) {
-    grid.replaceChildren(...shown.map(card))
-    return
-  }
-  shown.forEach((item,index) => {
-    const old = grid.children[index]
-    if (old.dataset.id === item.id && old.dataset.number === String(item.number)) {
-      // 播放页的返回链接要包含刚刚选中的精选项。
-      if (item.mode !== 'preview') old.querySelector('a.card-link').href = itemUrl(item)
-      return
-    }
-    const incoming = card(item)
-    old.replaceWith(incoming)
-    if (!motion.matches) incoming.animate(
-      [{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}],
-      {duration:310, easing:'cubic-bezier(.2,.74,.22,1)'})
-  })
-}
-
-function render({force = false, moved = false} = {}) {
+function render({force = false} = {}) {
+  deselect()
   const section = state.section
   const entries = site.projects.filter(item => item.section === section)
   const categories = [...new Set(entries.map(w => w.category))]
   if (!categories.includes(state.category)) state.category = ''
-  const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const terms = keywords(state.query)
   const ids = state.scope ? list(state.scope) : null
   const all = select({...state, terms, ids})
   featured = all.filter(w => w.featured)
   const lead = !ids && !terms.length && !state.category ? featured[currentIndex()] : null
-  const shown = all.filter(w => w !== lead)
+  results = all
   for (const btn of nav.children) btn.setAttribute('aria-current', section === btn.textContent ? 'page' : 'false')
   saved.setAttribute('aria-pressed', state.scope === 'saved')
   recent.setAttribute('aria-pressed', state.scope === 'recent')
@@ -313,12 +367,12 @@ function render({force = false, moved = false} = {}) {
   updateStage(lead, force)
   filterButtons(categories)
   heading.textContent = state.scope === 'saved' ? '我的收藏' : state.scope === 'recent' ? '最近打开' :
-    terms.length ? '搜索结果' : state.category || (lead ? '更多' + section : '全部' + section)
-  count.textContent = shown.length
-  tools.hidden = !!lead && !shown.length
-  updateCards(shown, moved)
-  grid.dataset.columns = Math.min(4, Math.max(2, entries.length - (lead ? 1 : 0)))
-  grid.classList.toggle('pair', Boolean(lead) && shown.length === 2)
+    terms.length ? '搜索结果' : state.category || '全部' + section
+  count.textContent = all.length
+  feedback.textContent = heading.textContent + '，' + all.length + ' 项'
+  grid.replaceChildren(...all.map(card))
+  grid.dataset.columns = Math.min(4, Math.max(2, entries.length))
+  grid.classList.toggle('pair', Boolean(lead) && all.length === 2)
   empty.hidden = all.length > 0
   if (!all.length) {
     const label = terms.length || state.category ? '没有匹配的' + section :
@@ -336,22 +390,30 @@ export function mountGallery() {
   for (const section of sections) nav.append(button(section, null, () => reset(section), 'tab', true))
   search.type = 'search'
   search.autocomplete = 'off'
-  const find = element('label','search',icon('search',18),search,element('kbd','','/'))
+  grid.id = 'results'
+  feedback.setAttribute('role','status')
+  const hint = element('span','search-help','↑↓ 选择 · 回车打开')
+  hint.id = 'search-help'
+  search.setAttribute('aria-controls', grid.id)
+  search.setAttribute('aria-describedby', hint.id)
+  search.setAttribute('aria-keyshortcuts', '/')
+  search.enterKeyHint = 'go'
+  const find = element('div','search',icon('search',18),search,clear,element('kbd','','/'),hint,feedback)
+  find.setAttribute('role','search')
+  find.onclick = event => { if (!event.target.closest('button')) search.focus() }
   const header = element('header','header',element('div','wrap top',brand,nav,
     element('div','utilities',find, saved, recent, element('i','divider'), config)))
   stage.setAttribute('aria-label', '精选')
   rail.setAttribute('aria-live', 'polite')
   stage.append(viewport, controls)
   app.append(header, element('main', 'wrap', stage, tools, grid, empty))
-  search.oninput = () => {
-    const changing = Boolean(state.query.trim()) !== Boolean(search.value.trim())
-    state.query = search.value
-    writeRoute()
-    if (changing) transition(() => render())
-    else render()
-  }
+  search.addEventListener('compositionstart', () => { composing = true; clearTimeout(pending); deselect() })
+  search.addEventListener('compositionend', () => { composing = false; schedule() })
+  search.oninput = schedule
+  search.onkeydown = navigate
+  search.onblur = deselect
   document.addEventListener('keydown', e => {
-    if (panel.open || e.target === search || e.ctrlKey || e.metaKey || e.altKey) return
+    if (e.isComposing || panel.open || e.target === search || e.ctrlKey || e.metaKey || e.altKey) return
     if (e.key === '/') { e.preventDefault(); search.focus() }
     if (stage.contains(e.target) && ['ArrowLeft','ArrowRight'].includes(e.key)) cycle(e.key === 'ArrowRight' ? 1 : -1)
   })

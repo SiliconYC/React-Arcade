@@ -11,10 +11,14 @@ export function mountTemplate(item) {
   frame.title = title
   frame.allow = 'fullscreen; autoplay'
   frame.allowFullscreen = true
-  const status = element('p', '', '正在打开' + item.title)
+  const mark = element('div','load-mark',element('i'),element('i'),element('i'))
+  mark.setAttribute('aria-hidden','true')
+  const status = element('p', '', item.kind === 'model' ? '正在装配模型…' : '正在准备画面…')
   status.setAttribute('role','status')
   const exit = link('返回' + site.name, back, 'chip')
-  const notice = element('main', 'template-notice', status, exit)
+  const notice = element('main', 'template-notice', mark, element('h1','',title), status,
+    element('div','',exit))
+  frame.inert = true
   const versions = versionsOf(item).map(v => ({
     number:v.number, title:v.versionTitle, subtitle:v.subtitle, href:itemUrl(v)
   }))
@@ -24,6 +28,8 @@ export function mountTemplate(item) {
     settled = true
     clearTimeout(timeout)
     frame.remove()
+    mark.remove()
+    status.setAttribute('role','alert')
     status.textContent = reason || '内容未能就绪'
     notice.append(button('重新打开', null, () => location.reload(), 'primary', true))
     for (const v of versions) if (v.number !== item.number) notice.append(link('第 ' + v.number + ' 版', v.href, 'chip'))
@@ -52,6 +58,7 @@ export function mountTemplate(item) {
       if (id !== item.id || number !== item.number) return fail('显示的内容与所选版本不符')
       settled = true
       clearTimeout(timeout)
+      frame.inert = false
       saveVisit(item)
       notice.remove()
       frame.focus({preventScroll:true})

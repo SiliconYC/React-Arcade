@@ -75,9 +75,9 @@ main.wrap{padding-block:clamp(22px,2.1vw,34px) 70px}
 .filters{gap:4px;overflow:auto;scrollbar-width:none;padding:3px}
 .filter{flex:none;font-size:14px;color:var(--secondary);height:34px;border-radius:10px;padding:0 14px}
 .filter[aria-pressed=true]{color:var(--accent);font-weight:650;background:color-mix(in srgb,var(--accent) 11%,transparent)}
-.view-controls{margin-left:auto;gap:2px}
-.view-controls .icon-button{border-radius:10px;width:37px;height:35px;color:var(--muted)}
-.view-controls .icon-button[aria-pressed=true]{color:var(--text);background:var(--soft)}
+.view-controls{margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:13px;background:var(--hover);gap:2px}
+.view-controls .icon-button{border-radius:9px;width:32px;height:30px;color:var(--muted)}
+.view-controls .icon-button[aria-pressed=true]{color:var(--text);background:var(--surface);box-shadow:0 1px 4px #1014211a}
 .view-controls svg{width:18px;height:18px}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(17px,1.65vw,28px);row-gap:28px}
 .gallery[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -265,3 +265,29 @@ main.wrap{padding-block:clamp(22px,2.1vw,34px) 70px}
   .utilities .icon-button:nth-of-type(1){margin-right:72px}
   .utilities .icon-button:nth-of-type(2){margin-right:36px}
 }
+
+/* 搜索框持有焦点，卡片只标出选择。长列表翻动时仍能看见输入内容。 */
+.header:has(.search input:focus){position:sticky;top:0;z-index:8;background:var(--bg);box-shadow:0 4px 20px var(--shadow)}
+.search{position:relative;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.search:focus-within{background:var(--surface)}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clear-search{width:28px;height:28px;flex:none;margin-right:-4px;border-radius:8px}
+.clear-search:hover{background:var(--hover);color:var(--text)}
+.clear-search svg{width:16px}
+.search input:placeholder-shown+.clear-search{display:none}
+.search-help{position:absolute;right:2px;top:calc(100% + 2px);font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.search input:focus~.search-help{opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.card{scroll-margin-block:112px 16px}
+.card.highlight{border-radius:15px;outline:3px solid var(--focus);outline-offset:5px;
+  background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 8%,transparent)}
+.card.highlight:has(button.card-link){outline-style:dashed}
+.card.highlight .launch{opacity:1;transform:none}
+.card.highlight h3{color:var(--focus)}
+.cover:has(img.pending),.art:has(img.pending){background:linear-gradient(110deg,var(--soft) 32%,var(--surface) 50%,var(--soft) 68%) 100% 0/280% 100%;animation:cover-light 1.6s linear infinite}
+@keyframes cover-light{to{background-position:-50% 0}}
+.cover img.pending,.art img.pending,img.unavailable{opacity:0}
+.cover:has(.unavailable)::before{content:"暂无封面";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px}
+@media(max-width:890px),(max-height:440px){.search-help{display:none}}
+@media(pointer:coarse){.view-controls .icon-button{width:38px;height:36px}.search input{font-size:16px}}
+@media(max-height:440px){.header:has(.search input:focus){position:static}.card{scroll-margin-top:12px}}

@@ -60,6 +60,9 @@ export function picture(source, eager = false) {
   img.alt = ''
   img.draggable = false
   if (!eager) img.loading = 'lazy'
+  img.classList.add('pending')
+  img.onload = () => img.classList.remove('pending')
+  img.onerror = () => img.classList.replace('pending','unavailable')
   img.src = source
   return img
 }

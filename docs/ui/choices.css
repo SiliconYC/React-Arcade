@@ -1,0 +1,46 @@
+/* 百川公共模板 · 大厅控件和整仓离线放映共用一套菜单，保留原生选择、读屏和表单事件。 */
+select{
+  --menu-fg:var(--text,var(--ink,#f4f7fb));--menu-bg:var(--surface,var(--paper,#191e25));
+  --menu-key:var(--accent,var(--key,#ff9778));--menu-edge:var(--line,#ffffff28);
+  text-overflow:ellipsis;
+}
+.player-top select{--menu-bg:#20232c;--menu-fg:#fff;--menu-key:#ffb494;--menu-edge:#ffffff25}
+select:focus-visible{outline:2px solid var(--menu-key);outline-offset:3px}
+select option{color:var(--menu-fg);background-color:var(--menu-bg)}
+@supports not (appearance:base-select){
+  select:not([multiple]):not([size]){
+    appearance:none;padding-right:30px;
+    background-image:linear-gradient(45deg,transparent 47%,currentColor 50%,currentColor 69%,transparent 72%),
+      linear-gradient(-45deg,transparent 47%,currentColor 50%,currentColor 69%,transparent 72%);
+    background-position:right 15px center,right 10px center;background-repeat:no-repeat;background-size:6px 6px
+  }
+}
+@supports (appearance:base-select){
+  select, select::picker(select){appearance:base-select}
+  select{align-items:center;gap:12px;overflow:hidden}
+  select::picker-icon{
+    content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+    margin:-3px 3px 0 auto;transform:rotate(45deg);transition:transform .2s ease
+  }
+  select:open::picker-icon{transform:translateY(3px) rotate(225deg)}
+  select:open{border-color:var(--menu-key)}
+  select::picker(select){
+    color:var(--menu-fg);background:var(--menu-bg);border:1px solid var(--menu-edge);
+    border-radius:14px;padding:5px;box-shadow:0 12px 38px #03061436,0 2px 6px #0001;
+    margin-block:5px;min-width:min(anchor-size(width),calc(100vw - 18px));
+    max-width:min(420px,calc(100vw - 18px));max-height:min(350px,58dvh);overflow:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;font:500 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;
+  }
+  select option{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:9px;
+    min-height:38px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;transition:background-color .14s}
+  select option::checkmark{
+    order:1;margin-inline-start:auto;content:"";width:7px;height:12px;flex:none;margin-right:4px;
+    border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)
+  }
+  select option:is(:hover,:focus){background:color-mix(in srgb,var(--menu-fg) 9%,var(--menu-bg))}
+  select option:focus-visible{outline:2px solid var(--menu-key);outline-offset:-2px}
+  select option:checked{color:var(--menu-key);background:color-mix(in srgb,var(--menu-key) 14%,var(--menu-bg));font-weight:680}
+  select option:disabled{cursor:default;opacity:.5}
+  @media(pointer:coarse){select option{min-height:44px}}
+  @media(prefers-reduced-motion:reduce){select::picker-icon{transition:none}}
+}

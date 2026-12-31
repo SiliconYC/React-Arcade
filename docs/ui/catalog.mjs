@@ -1,4 +1,9 @@
 // 清单仅保存项目及其版本。视图复用同一批对象，选择器、播放和复制始终指向同一个版本。
+const fold = value => value.normalize('NFKC').toLowerCase()
+export function keywords(query) {
+  return [...new Set(fold(query).split(/\s+/).filter(Boolean))]
+}
+
 export function createCatalog(site) {
   const byId = new Map()
   const aliases = new Map((site.aliases || []).map(v => [v.from,v]))
@@ -30,29 +35,59 @@ export function createCatalog(site) {
   function versionsOf(item) {
     return byId.get(item.id).editions
   }
-  function select({section, category, scope, terms, ids}) {
-    const rows = []
-    const matches = item => {
-      if (!item || item.section !== section || (category && item.category !== category)) return false
-      const words = [item.title,item.id,item.subtitle,item.category,item.tags,item.summary,item.date]
-      if (site.showVersions) words.push(item.versionTitle, item.script, '第' + item.number + '版')
-      const text = words.join(' ').toLowerCase()
-      return terms.every(term => text.includes(term))
+  // 以可见版本为索引单位。跨字段可以命中，跨版本不能凑词，也不能通过旧 ID 探出隐藏版。
+  const names = new Map()
+  for (const {from, id, number} of aliases.values()) {
+    const key = id + '@' + number
+    if (!names.has(key)) names.set(key, [])
+    names.get(key).push(from)
+  }
+  const index = new Map()
+  for (const {editions} of byId.values()) for (const item of editions) {
+    const key = item.id + '@' + item.number
+    const main = [item.title, item.id]
+    if (site.showVersions) main.push(item.versionTitle, item.script, '第' + item.number + '版', key)
+    const extra = [item.subtitle, item.category, item.tags, item.summary, item.date, names.get(key)]
+    index.set(item, {key:fold(key), main:fold(main.join(' ')), extra:fold(extra.flat().join(' '))})
+  }
+  function score(item, terms) {
+    const {key, main, extra} = index.get(item)
+    let points = 0
+    for (const term of terms) {
+      if (/^[^@]+@\d+$/.test(term)) {
+        if (!site.showVersions || term !== key) return -1
+        points++
+      } else if (main.includes(term)) points++
+      else if (!extra.includes(term)) return -1
     }
+    return points
+  }
+  function select({section, category, scope, terms = [], ids}) {
+    const words = keywords(terms.join(' '))
+    const rows = []
     const seen = new Set()
     for (const entry of ids ?? byId.keys()) {
       const [id, number] = canonical(entry).split('@')
       if (seen.has(id)) continue
       const project = byId.get(id)
-      if (!project) continue
-      const current = scope === 'recent' ? resolve(id, number) : project.primary
-      const hit = matches(current) ? current : scope !== 'recent' && project.editions.find(matches)
-      if (hit) {
-        rows.push(hit)
-        seen.add(id)
+      if (!project || project.primary.section !== section || (category && project.primary.category !== category)) continue
+      let item = scope === 'recent' ? resolve(id, number) : project.primary
+      if (!item) continue
+      let rank = score(item, words)
+      if (scope !== 'recent' && rank < words.length) {
+        for (const edition of project.editions) {
+          const next = score(edition, words)
+          if (next > rank) { rank = next; item = edition }
+          if (rank === words.length) break
+        }
       }
+      if (rank < 0) continue
+      seen.add(id)
+      rows.push({item, rank})
     }
-    return rows
+    // 同分保留登记、收藏或访问顺序，默认版同分优先。
+    if (words.length) rows.sort((a,b) => b.rank - a.rank)
+    return rows.map(row => row.item)
   }
   // 只由每版的正向声明构造。反查展开传递依赖，同一个使用方经多条路径到达也只列一次。
   const dependencies = new Map()
